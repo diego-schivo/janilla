@@ -22,7 +22,7 @@
  * Please contact Diego Schivo, diego.schivo@janilla.com or visit
  * www.janilla.com if you need additional information or have any questions.
  */
-package com.janilla.createexample;
+package com.janilla.createapp;
 
 import java.io.IOException;
 import java.nio.file.FileVisitResult;
@@ -35,7 +35,7 @@ import java.util.regex.Pattern;
 
 import com.janilla.java.Java;
 
-public class CreateExample {
+public class CreateApp {
 
 	public static void main(String[] args) throws IOException {
 		var tt = Java.linkedHashMap("blank",
@@ -64,8 +64,8 @@ public class CreateExample {
 		var r2 = r;
 
 		var d0 = Path.of("").resolve("../..").toAbsolutePath().normalize();
-		var d1 = d0.resolve("examples/" + r1[0]);
-		var d2 = d0.resolve("examples/" + r2[0]);
+		var d1 = d0.resolve("apps/" + r1[0]);
+		var d2 = d0.resolve("apps/" + r2[0]);
 
 		if (Files.exists(d2))
 			throw new RuntimeException();
@@ -135,7 +135,7 @@ public class CreateExample {
 
 		var f = d0.resolve("pom.xml");
 		var l = Files.readAllLines(f);
-		var p2 = Pattern.compile("<module>examples/(.*?)</module>");
+		var p2 = Pattern.compile("<module>apps/(.*?)</module>");
 		for (var i = l.size() - 1; i >= 0; i--) {
 			var s = l.get(i);
 			var m2 = p2.matcher(s);

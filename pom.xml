@@ -7,16 +7,16 @@
 	<version>${revision}</version>
 	<packaging>pom</packaging>
 	<modules>
-		<module>examples/acme-dashboard</module>
-		<module>examples/address-book</module>
-		<module>examples/com</module>
-		<module>examples/conduit</module>
-		<module>examples/homes</module>
-		<module>examples/new-blank</module>
-		<module>examples/new-ecommerce</module>
-		<module>examples/new-website</module>
-		<module>examples/petclinic</module>
-		<module>examples/todomvc</module>
+		<module>apps/acme-dashboard</module>
+		<module>apps/address-book</module>
+		<module>apps/com</module>
+		<module>apps/conduit</module>
+		<module>apps/homes</module>
+		<module>apps/new-blank</module>
+		<module>apps/new-ecommerce</module>
+		<module>apps/new-website</module>
+		<module>apps/petclinic</module>
+		<module>apps/todomvc</module>
 		<module>libraries/backend</module>
 		<module>libraries/base</module>
 		<module>libraries/frontend</module>
@@ -25,7 +25,7 @@
 		<module>templates/ecommerce</module>
 		<module>templates/website</module>
 		<module>tools/add-license-header</module>
-		<module>tools/create-example</module>
+		<module>tools/create-app</module>
 	</modules>
 	<properties>
 		<maven.compiler.parameters>true</maven.compiler.parameters>

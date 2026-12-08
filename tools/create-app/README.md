@@ -1,3 +1,3 @@
-# Janilla Create Example Tool
+# Janilla Create App Tool
 
-A tool for creating new examples based on Janilla templates.
+A tool for creating new apps based on Janilla templates.

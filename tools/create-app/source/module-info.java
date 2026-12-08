@@ -22,9 +22,9 @@
  * Please contact Diego Schivo, diego.schivo@janilla.com or visit
  * www.janilla.com if you need additional information or have any questions.
  */
-module com.janilla.createexample {
+module com.janilla.createapp {
 
-	exports com.janilla.createexample;
+	exports com.janilla.createapp;
 
 	requires com.janilla.base;
 

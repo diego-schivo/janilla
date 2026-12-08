@@ -2,7 +2,7 @@
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 
-	<artifactId>janilla-create-example</artifactId>
+	<artifactId>janilla-create-app</artifactId>
 	<dependencies>
 		<dependency>
 			<groupId>com.janilla</groupId>
@@ -17,7 +17,7 @@
 		<relativePath>../..</relativePath>
 	</parent>
 	<properties>
-		<exec.mainClass>com.janilla.createexample/com.janilla.createexample.CreateExample</exec.mainClass>
+		<exec.mainClass>com.janilla.createapp/com.janilla.createapp.CreateApp</exec.mainClass>
 	</properties>
 
 	<build>
@@ -38,8 +38,8 @@
 		</plugins>
 	</build>
 
-	<name>janilla-create-example</name>
-	<description>Janilla Create Example</description>
+	<name>janilla-create-app</name>
+	<description>Janilla Create App</description>
 
 	<profiles>
 		<profile>
