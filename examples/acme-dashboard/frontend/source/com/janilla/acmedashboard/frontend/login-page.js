@@ -35,41 +35,42 @@ export default class LoginPage extends WebComponent {
     }
 
     static get observedAttributes() {
-        return ["slot"];
+        return [];
     }
 
     connectedCallback() {
         super.connectedCallback();
-
         this.addEventListener("submit", this.handleSubmit);
     }
 
     disconnectedCallback() {
         this.removeEventListener("submit", this.handleSubmit);
-
         super.disconnectedCallback();
     }
 
     handleSubmit = async event => {
         event.preventDefault();
-        if (event.submitter.getAttribute("aria-disabled") === "true")
+
+        const b = event.submitter;
+        if (b.getAttribute("aria-disabled") === "true")
             return;
-        event.submitter.setAttribute("aria-disabled", "true");
+
+        b.setAttribute("aria-disabled", "true");
         try {
-            const a = this.shadowClosest("app-element");
+            const ae = this.shadowClosest("app-element");
             const d = new FormData(event.target);
-            const j = await (await fetch(`${a.customEnv.apiUrl}/users/login`, {
+            const j = await (await fetch(`${ae.customEnv.apiUrl}/users/login`, {
                 method: "POST",
                 credentials: "include",
                 headers: { "content-type": "application/json" },
                 body: JSON.stringify(Object.fromEntries(d))
             })).json();
-			const u = typeof j === "object" && j.$type === "User" ? j : null;
-            this.querySelector(".error").innerHTML = u ? "" : "Invalid credentials.";
+            const u = typeof j === "object" && j.$type === "User" ? j : null;
+            this.querySelector(".error").innerHTML = !u ? "Invalid credentials." : "";
             if (u)
-                a.navigateTo(`${a.customEnv.basePath}/dashboard`);
+                ae.navigateTo(`${ae.customEnv.basePath}/dashboard`);
         } finally {
-            event.submitter.setAttribute("aria-disabled", "false");
+            b.setAttribute("aria-disabled", "false");
         }
     }
 }

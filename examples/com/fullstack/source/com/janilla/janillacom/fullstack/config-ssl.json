@@ -63,6 +63,17 @@
 			"basePath": "",
 			"liveDemo": true
 		},
+		"homes": {
+			"api": {
+				"cors": {
+					"headers": "",
+					"origin": ""
+				},
+				"url": "https://homes.janilla.local:8443/api"
+			},
+			"basePath": "",
+			"liveDemo": true
+		},
 		"petclinic": {
 			"api": {
 				"cors": {
@@ -109,13 +120,7 @@
 			"api": {
 				"url": "https://addressbook.janilla.local:8443/api"
 			},
-			"basePath": "",
-			"httpServer": {
-				"keyStore": {
-					"password": "password",
-					"path": "~/janilla/janilla.local"
-				}
-			}
+			"basePath": ""
 		},
 		"blanktemplate": {
 			"api": {
@@ -135,33 +140,27 @@
 			},
 			"basePath": ""
 		},
+		"homes": {
+			"api": {
+				"url": "https://homes.janilla.local:8443/api"
+			},
+			"basePath": ""
+		},
 		"petclinic": {
 			"api": {
 				"url": "https://petclinic.janilla.local:8443/api"
 			},
-			"basePath": "",
-			"httpServer": {
-				"keyStore": {
-					"password": "password",
-					"path": "~/janilla/janilla.local"
-				}
-			}
+			"basePath": ""
 		},
 		"todomvc": {
 			"api": {
 				"url": "https://todomvc.janilla.local:8443/api"
 			},
-			"basePath": "",
-			"httpServer": {
-				"keyStore": {
-					"password": "password",
-					"path": "~/janilla/janilla.local"
-				}
-			}
+			"basePath": ""
 		},
 		"websitetemplate": {
 			"api": {
-				"url": "https://websitetemplate.janilla.local:8443/api"
+				"url": "https://websitetemplate.janilla.com/api"
 			},
 			"basePath": ""
 		}

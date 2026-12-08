@@ -3,7 +3,7 @@
 		"url": "http://localhost:8080/api"
 	},
 	"database": {
-		"file": "~/janilla/sample-data/com-test.db"
+		"file": "~/janilla/data/com-test.db"
 	},
 	"httpServer": {
 		"port": 8080

@@ -16,6 +16,13 @@
 		},
 		{
 			"$type": "Application",
+			"id": "homes",
+			"title": "Homes",
+			"frontend": "com.janilla.homes.frontend.HomesFrontend",
+			"backend": "com.janilla.homes.backend.HomesBackend"
+		},
+		{
+			"$type": "Application",
 			"id": "addressbook",
 			"title": "Address Book",
 			"frontend": "com.janilla.addressbook.frontend.AddressBookFrontend",
@@ -233,7 +240,7 @@
 			],
 			"meta": {
 				"$type": "Meta",
-				"title": "Janilla Website Template",
+				"title": "Janilla.com",
 				"description": "An open-source website built with Janilla.",
 				"image": {
 					"$type": "Media",

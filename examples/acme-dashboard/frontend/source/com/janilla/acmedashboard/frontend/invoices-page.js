@@ -35,12 +35,11 @@ export default class InvoicesPage extends WebComponent {
     }
 
     static get observedAttributes() {
-        return ["data-page", "data-query", "slot"];
+        return ["data-time"];
     }
 
     connectedCallback() {
         super.connectedCallback();
-
         this.addEventListener("input", this.handleInput);
         this.addEventListener("submit", this.handleSubmit);
     }
@@ -48,50 +47,52 @@ export default class InvoicesPage extends WebComponent {
     disconnectedCallback() {
         this.removeEventListener("input", this.handleInput);
         this.removeEventListener("submit", this.handleSubmit);
-
         super.disconnectedCallback();
     }
 
     async updateDisplay() {
-        const a = this.shadowClosest("app-element");
         let hs = history.state;
+        const ae = this.shadowClosest("app-element");
 
         if (!Object.hasOwn(hs, "invoices"))
             history.replaceState(hs = {
-                ...hs,
-                invoices: a.serverState.invoices
+                ...history.state,
+                invoices: ae.serverState.invoices
             }, "");
 
-        const u = new URL(`${a.customEnv.basePath}/dashboard/invoices`, location.href);
-        const q = this.dataset.query;
-        if (q)
-            u.searchParams.append("search", q);
-        const p = this.dataset.page;
+        const pp = new URLSearchParams(location.search);
+        const q = pp.get("query");
+        const p = pp.get("page");
 
         this.appendChild(this.interpolateDom({
             $template: "",
-            ...this.dataset,
-            articles: this.slot && hs.invoices ? hs.invoices.elements.map(x => ({
-                ...a.baseInput,
+            query: q,
+            articles: hs.invoices ? hs.invoices.elements.map(x => ({
+                ...ae.baseInput,
                 $template: "article",
                 ...x,
-                href: `${a.customEnv.basePath}/dashboard/invoices/${x.id}/edit`
+                href: `${ae.customEnv.basePath}/dashboard/invoices/${x.id}/edit`
             })) : Array.from({ length: 6 }).map(() => ({ $template: "article-skeleton" })),
-            rows: this.slot && hs.invoices ? hs.invoices.elements.map(x => ({
-                ...a.baseInput,
+            rows: hs.invoices ? hs.invoices.elements.map(x => ({
+                ...ae.baseInput,
                 $template: "row",
                 ...x,
-                href: `${a.customEnv.basePath}/dashboard/invoices/${x.id}/edit`
+                href: `${ae.customEnv.basePath}/dashboard/invoices/${x.id}/edit`
             })) : Array.from({ length: 6 }).map(() => ({ $template: "row-skeleton" })),
-            pagination: this.slot && hs.invoices ? {
-                href: `${u.pathname}${u.search}`,
-                page: p ?? 1,
-                pageCount: Math.ceil((hs.invoices.totalSize ?? 0) / 6)
-            } : null
+            pagination: hs.invoices ? (() => {
+                const u = new URL(`${ae.customEnv.basePath}/dashboard/invoices`, location.href);
+                if (q)
+                    u.searchParams.append("search", q);
+                return {
+                    href: `${u.pathname}${u.search}`,
+                    page: p ?? 1,
+                    pageCount: Math.ceil((hs.invoices.totalSize ?? 0) / 6)
+                };
+            })() : null
         }));
 
-        if (this.slot && !hs.invoices) {
-            const u = new URL(`${a.customEnv.apiUrl}/invoices`, a.customEnv.apiUrl.startsWith("/") ? location.href : undefined);
+        if (!hs.invoices) {
+            const u = new URL(`${ae.customEnv.apiUrl}/invoices`, ae.customEnv.apiUrl.startsWith("/") ? location.href : undefined);
             u.searchParams.append("search", q ?? "");
             u.searchParams.append("skip", p ? (p - 1) * 6 : 0);
             u.searchParams.append("limit", 6);
@@ -110,6 +111,7 @@ export default class InvoicesPage extends WebComponent {
     handleInput = event => {
         if (typeof this.inputTimeout === "number")
             clearTimeout(this.inputTimeout);
+
         const q = event.target.value;
         this.inputTimeout = setTimeout(() => {
             this.inputTimeout = undefined;

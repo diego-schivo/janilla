@@ -26,7 +26,6 @@ package com.janilla.backend.cms;
 
 import java.lang.System.Logger;
 import java.lang.System.Logger.Level;
-import java.lang.reflect.AnnotatedParameterizedType;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.lang.reflect.ParameterizedType;
@@ -91,12 +90,14 @@ public class CmsSchema extends LinkedHashMap<String, Object> {
 				o2 = Arrays.stream(t3.getEnumConstants()).map(x -> ((Enum<?>) x).name()).toList();
 			else {
 				var m2 = new LinkedHashMap<String, Map<String, Object>>();
-				JavaReflect.properties(t1).sorted(Comparator.comparingInt(x -> ii.get(x.name())))
+				JavaReflect.properties(t3).sorted(Comparator.comparingInt(x -> ii.get(x.name())))
 						.filter(x -> !A.SKIP.contains(x.name())).forEach(p -> {
+							LOGGER.log(Level.DEBUG, "p={0} ({1})", p, p.annotatedType());
+
 //							var pt1 = p.genericType();
 							var pt2 = p.type();
 							var pt3 = !pt2.getPackageName().startsWith("java.") ? diFactory.classFor(pt2) : null;
-//							IO.println("CmsSchema, pt1=" + pt1 + ", pt2=" + pt2 + ", pt3=" + pt3);
+							LOGGER.log(Level.DEBUG, "pt2={0}, pt3={1}", pt2, pt3);
 
 							var m3 = new LinkedHashMap<String, Object>();
 							m3.put("type", n.apply(pt2 == Class.class // || (pt3 != null && pt3.isEnum())
@@ -107,21 +108,28 @@ public class CmsSchema extends LinkedHashMap<String, Object> {
 							if (pt2 == List.class) {
 								var et1 = ((ParameterizedType) p.genericType()).getActualTypeArguments()[0];
 								var et2 = Java.toClass(et1);
-//								IO.println("et1=" + et1 + ", et2=" + et2);
+								LOGGER.log(Level.DEBUG, "et1={0}, et2={1}", et1, et2);
 
 //								var ta = JavaReflect.inheritedMethods((Method) p.member())
 //										.map(x -> x.getAnnotatedReturnType() instanceof AnnotatedParameterizedType apt
 //												? apt.getAnnotatedActualTypeArguments()[0].getAnnotation(Types.class)
 //												: null)
 //										.filter(x -> x != null).findFirst().orElse(null);
-								var ta = p.annotatedType() instanceof AnnotatedParameterizedType apt
-										? apt.getAnnotatedActualTypeArguments()[0].getAnnotation(
-												com.janilla.java.Type.class)
-										: null;
+//								var ta = p.annotatedType() instanceof AnnotatedParameterizedType apt
+//										? apt.getAnnotatedActualTypeArguments()[0].getAnnotation(
+//												com.janilla.java.Type.class)
+//										: null;
+								var ar = JavaReflect.inheritedReturnTypeArgumentAnnotation((Method) p.member(), 0,
+										com.janilla.java.Type.class);
+								var ta = ar != null ? ar.annotation() : null;
+								LOGGER.log(Level.DEBUG, "ta={0}", ta);
 
-								tt = !et2.getPackageName().startsWith("java.")
-										? (ta != null ? Arrays.asList(ta.value()) : List.of(et1))
-										: List.of();
+//								tt = !et2.getPackageName().startsWith("java.")
+//										? (ta != null ? Arrays.asList(ta.value()) : List.of(et1))
+//										: List.of();
+								tt = ta != null ? Arrays.asList(ta.value())
+										: !et2.getPackageName().startsWith("java.") ? List.of(et1) : List.of();
+								LOGGER.log(Level.DEBUG, "tt={0}", tt);
 								m3.put("elementTypes", tt.stream().map(n).toList());
 								if (Document.class.isAssignableFrom(et2))
 									m3.put("referenceType", n.apply(ta != null ? ta.value()[0] : et2));

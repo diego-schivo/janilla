@@ -33,6 +33,10 @@ export default class App extends WebsiteApp {
         return ["/base/app", "/blank/app", "/website/app", "app"];
     }
 
+    static get observedAttributes() {
+        return [];
+    }
+
     handleClick(event) {
         const a = event.target.closest("a");
         const h = a?.getAttribute("href");

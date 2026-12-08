@@ -33,6 +33,7 @@ import java.util.stream.Stream;
 import com.janilla.blanktemplate.frontend.BlankFrontendConfig;
 import com.janilla.blanktemplate.frontend.BlankIndexFactory;
 import com.janilla.frontend.ApiClient;
+import com.janilla.frontend.Link;
 import com.janilla.frontend.Template;
 import com.janilla.ioc.DiFactory;
 import com.janilla.web.ResourceMap;
@@ -47,6 +48,15 @@ class IndexFactoryImpl extends BlankIndexFactory<BlankFrontendConfig> {
 	@Override
 	public Template blankTemplate(String name) {
 		return template("blank/" + name);
+	}
+
+	@Override
+	protected List<Link> links() {
+		var ll = super.links();
+		for (var i = 0; i < ll.size(); i++)
+			if (ll.get(i).href().endsWith("/favicon.ico"))
+				ll.set(i, new Link("icon", "/favicon.ico", "image/x-icon"));
+		return ll;
 	}
 
 	@Override

@@ -35,50 +35,50 @@ export default class CustomersPage extends WebComponent {
     }
 
     static get observedAttributes() {
-        return ["data-query", "slot"];
+        return ["data-time"];
     }
 
     connectedCallback() {
         super.connectedCallback();
-
         this.addEventListener("input", this.handleInput);
     }
 
     disconnectedCallback() {
         this.removeEventListener("input", this.handleInput);
-
         super.disconnectedCallback();
     }
 
     async updateDisplay() {
-        const a = this.shadowClosest("app-element");
         let hs = history.state;
+        const ae = this.shadowClosest("app-element");
 
-		if (!Object.hasOwn(hs, "customers"))
-		    history.replaceState(hs = {
-		        ...hs,
-		        customers: a.serverState.customers
-		    }, "");
+        if (!Object.hasOwn(hs, "customers"))
+            history.replaceState(hs = {
+                ...history.state,
+                customers: ae.serverState.customers
+            }, "");
+
+        const pp = new URLSearchParams(location.search);
+        const q = pp.get("query");
 
         this.appendChild(this.interpolateDom({
             $template: "",
-            ...this.dataset,
-            articles: this.slot && hs.customers ? hs.customers.elements.map(x => ({
-                ...a.baseInput,
+			query: q,
+            articles: hs.customers ? hs.customers.elements.map(x => ({
+                ...ae.baseInput,
                 $template: "article",
                 ...x
             })) : Array.from({ length: 6 }).map(() => ({ $template: "article-skeleton" })),
-            rows: this.slot && hs.customers ? hs.customers.elements.map(x => ({
-                ...a.baseInput,
+            rows: hs.customers ? hs.customers.elements.map(x => ({
+                ...ae.baseInput,
                 $template: "row",
                 ...x
             })) : Array.from({ length: 6 }).map(() => ({ $template: "row-skeleton" }))
         }));
 
-        if (this.slot && !hs.customers) {
-            const u = new URL(`${a.customEnv.apiUrl}/customers`, a.customEnv.apiUrl.startsWith("/") ? location.href : undefined);
-            if (this.dataset.query)
-                u.searchParams.append("search", this.dataset.query);
+        if (!hs.customers) {
+            const u = new URL(`${ae.customEnv.apiUrl}/customers`, ae.customEnv.apiUrl.startsWith("/") ? location.href : undefined);
+			u.searchParams.append("search", q ?? "");
 
             const j = await (await fetch(u, { credentials: "include" })).json();
             history.replaceState({
@@ -93,6 +93,7 @@ export default class CustomersPage extends WebComponent {
     handleInput = event => {
         if (typeof this.inputTimeout === "number")
             clearTimeout(this.inputTimeout);
+
         const q = event.target.value;
         this.inputTimeout = setTimeout(() => {
             this.inputTimeout = undefined;

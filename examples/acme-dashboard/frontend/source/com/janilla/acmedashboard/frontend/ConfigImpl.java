@@ -24,6 +24,6 @@
  */
 package com.janilla.acmedashboard.frontend;
 
-record ConfigImpl(Api api, Download download, HttpServer httpServer, Jwt jwt, String key, Boolean liveDemo,
-		String basePath, String title) implements AcmeDashboardFrontendConfig {
+record ConfigImpl(Api api, Download download, HttpServer httpServer, Jwt jwt, String key, String basePath, String title)
+		implements AcmeDashboardFrontendConfig {
 }

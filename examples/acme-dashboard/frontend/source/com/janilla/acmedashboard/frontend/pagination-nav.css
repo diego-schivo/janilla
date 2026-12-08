@@ -23,7 +23,7 @@
  * SOFTWARE.
  */
 pagination-nav {
-  color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));
+  color: rgb(0, 0, 0);
   display: flex;
   gap: 1rem;
   justify-content: center;
@@ -69,18 +69,18 @@ pagination-nav {
     }
   
     &:not([href]) {
-      color: light-dark(rgb(209, 213, 219), rgb(46, 42, 36));
+      color: rgb(209, 213, 219);
     }
   
   
     &[href]:hover {
-      background: light-dark(rgb(243, 244, 246), rgb(12, 11, 9));
+      background: rgb(243, 244, 246);
     }
   
     &.active {
-      background: light-dark(rgb(47, 111, 235), rgb(208, 144, 20));
-      border-color: light-dark(rgb(47, 111, 235), rgb(208, 144, 20));
-      color: light-dark(rgb(255, 255, 255), rgb(0, 0, 0));
+      background: rgb(47, 111, 235);
+      border-color: rgb(47, 111, 235);
+      color: rgb(255, 255, 255);
     }
   }
   

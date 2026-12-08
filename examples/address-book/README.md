@@ -1,44 +1,43 @@
 # Janilla Address Book
 
-This is a rewrite of [React Router Address Book Tutorial](https://github.com/remix-run/react-router/tree/main/tutorials/address-book).
+A rewrite of [React Router Address Book Tutorial](https://reactrouter.com/tutorials/address-book) based on Janilla Blank Template.
 
-### View a live demo
+[Live Demo](https://addressbook.janilla.com/) · [Report Bug](https://github.com/diego-schivo/janilla/issues) · [Request Feature](https://github.com/diego-schivo/janilla/issues)
 
-Open a browser and navigate to <https://addressbook.janilla.com/>.
+---
 
-### How you can get started
+## Features
 
-> **_Note:_**  if you are unfamiliar with the terminal, you can set up the project in an IDE (section below).
+- Original app's functionality
+- Admin panel
 
-Make sure you have Java SE Platform (JDK 25) and [Apache Maven](https://maven.apache.org/install.html) installed.
+## Getting Started
 
-From the project root, run the following command to run the application:
+Follow these steps to run the project locally on your machine.
 
-```shell
-mvn compile exec:exec
-```
+### Prerequisites
 
-Then open a browser and navigate to <https://localhost:8443/>.
+- Java (v25 or higher)
+- Maven
 
-> **_Note:_**  consider checking the Disable Cache checkbox in the Network tab of the Web Developer Tools.
+### Installation
 
-### Set up the project in an IDE
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/diego-schivo/janilla.git
+   cd janilla
+   ```
 
-[Step-by-step Video Tutorial](https://youtu.be/Huyxxgd9sqE) available on [Janilla YouTube Channel](https://www.youtube.com/@janilla).
+2. **Run the app**
+   ```bash
+   mvn install -pl examples/address-book/fullstack -am
+   mvn exec:exec -pl examples/address-book/fullstack
+   ```
 
-[Eclipse IDE](https://eclipseide.org/):
+Open <http://localhost:8080> in your browser to see the app.
 
-1. download the [Eclipse Installer](https://www.eclipse.org/downloads/packages/installer)
-2. install the package for Enterprise Java and Web Developers with JRE 25
-3. launch the IDE and choose Import projects from Git (with smart import)
-4. select GitHub as the repository source, then search for `janilla-address-book` and complete the wizard
-5. open the Java class `com.janilla.addressbook.AddressBook` and launch Debug as Java Application
-6. open a browser and navigate to <https://localhost:8443/>
+Open <http://localhost:8080/admin>, then enter credentials demo-author@janilla.com/password to manage your data.
 
-> **_Note:_**  consider checking the Disable Cache checkbox in the Network tab of the Web Developer Tools.
+## License
 
-### Where you can get help
-
-Please visit [www.janilla.com](https://janilla.com/) for more information.
-
-You can use [GitHub Issues](https://github.com/diego-schivo/janilla/issues) to give or receive feedback.
+Distributed under the MIT License. See `LICENSE` for more information.

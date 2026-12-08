@@ -24,8 +24,7 @@
  */
 package com.janilla.web;
 
-public record DefaultWebAppConfig(Api api, String basePath, HttpServer httpServer, Jwt jwt, Boolean liveDemo)
-		implements WebAppConfig {
+public record DefaultWebAppConfig(Api api, String basePath, HttpServer httpServer, Jwt jwt) implements WebAppConfig {
 
 	public record DefaultApi(Cors cors, String url) implements Api {
 

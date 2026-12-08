@@ -26,6 +26,7 @@ import com.janilla.blanktemplate.frontend.BlankIndexFactory;
 import com.janilla.frontend.ApiClient;
 import com.janilla.frontend.App;
 import com.janilla.frontend.DefaultApp;
+import com.janilla.frontend.Link;
 import com.janilla.frontend.Template;
 import com.janilla.ioc.DiFactory;
 import com.janilla.web.Renderable;
@@ -66,6 +67,13 @@ class IndexFactoryImpl extends BlankIndexFactory<BlankFrontendConfig> {
 	@Override
 	public Template blankTemplate(String name) {
 		return template("blank/" + name);
+	}
+
+	@Override
+	protected List<Link> links() {
+		var ll = super.links();
+		ll.add(new Link("shortcut icon", config.basePath() + "/static/resources/images/favicon.png", "image/x-icon"));
+		return ll;
 	}
 
 	@Override

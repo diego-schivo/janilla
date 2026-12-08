@@ -32,16 +32,22 @@ export default class AboutPage extends WebComponent {
         return import.meta.url;
     }
 
-    static get observedAttributes() {
-        return ["slot"];
-    }
-
     static get templateNames() {
         return ["about"];
     }
 
+    static get observedAttributes() {
+        return ["data-time", "slot"];
+    }
+
     async updateDisplay() {
-        if (this.slot)
-            await super.updateDisplay();
+        if (!this.slot)
+            return;
+
+        const ae = this.shadowClosest("app-element");
+        this.appendChild(this.interpolateDom({
+            ...ae.baseInput,
+            $template: ""
+        }));
     }
 }

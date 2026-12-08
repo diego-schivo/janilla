@@ -22,37 +22,34 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-@import "base.css";
-@import "hero-icon.css";
-
-:host {
-  background: light-dark(rgb(249, 250, 251), rgb(6, 5, 4));
+single-card {
+  background: rgb(249, 250, 251);
   border-radius: 0.75rem;
   flex: 1;
   padding: 0.5rem;
-}
 
-div {
-  display: flex;
-  gap: 0.5rem;
-  padding: 1rem;
-}
+  div {
+    display: flex;
+    gap: 0.5rem;
+    padding: 1rem;
+  }
 
-hero-icon {
-  width: 1.25rem;
-}
+  hero-icon {
+    width: 1.25rem;
+  }
 
-h3 {
-  font-size: 0.875rem;
-  line-height: 1.25rem;
-}
+  h3 {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
 
-p {
-  background: light-dark(rgb(255, 255, 255), rgb(0, 0, 0));
-  border-radius: 0.75rem;
-  font-family: "Lusitana";
-  font-size: 1.5rem;
-  line-height: 2rem;
-  padding: 2rem 1rem;
-  text-align: center;
+  p {
+    background: rgb(255, 255, 255);
+    border-radius: 0.75rem;
+    font-family: "Lusitana";
+    font-size: 1.5rem;
+    line-height: 2rem;
+    padding: 2rem 1rem;
+    text-align: center;
+  }
 }

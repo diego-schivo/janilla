@@ -35,24 +35,26 @@ export default class BreadcrumbNav extends WebComponent {
     }
 
     static get observedAttributes() {
-        return ["data-uri"];
-    }
-
-    constructor() {
-        super();
-        this.attachShadow({ mode: "open" });
+        return ["data-time"];
     }
 
     async updateDisplay() {
-        const a = this.shadowClosest("app-element");
-        const l = this.children.length;
-        this.shadowRoot.appendChild(this.interpolateDom({
-            ...a.baseInput,
+        const ae = this.shadowClosest("app-element");
+        const il = this.shadowClosest("invoices-layout");
+
+        this.appendChild(this.interpolateDom({
             $template: "",
-            items: Array.from({ length: l }, (_, i) => ({
-                $template: i === l - 1 ? "last-item" : "item",
-                slot: `item-${i}`
-            }))
+            items: [{
+                text: "Invoices",
+                href: il.customState.mode !== "list" ? `${ae.customEnv.basePath}/dashboard/invoices` : null
+            }, ["create", "edit"].includes(il.customState.mode) ? {
+                text: `${il.customState.mode === "edit" ? "Edit" : "Create"} Invoice`,
+            } : null]
+                .filter(x => x)
+                .map(x => {
+                    x.$template = x.href ? "link" : "heading";
+					return x;
+                })
         }));
     }
 }

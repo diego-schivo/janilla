@@ -1,9 +1,7 @@
-<link href="${basePath}/single-card.css" rel="stylesheet" />
-
 <div>
   <hero-icon data-name="${icon}"></hero-icon>
   <h3>${title}</h3>
 </div>
 <p>
-  <slot></slot>
+  <intl-format data-type="${type}" data-value="${value}"></intl-format>
 </p>

@@ -60,7 +60,7 @@ latest-invoices {
       }
 
       &.skeleton span:empty {
-        background: light-dark(rgb(243, 244, 246), rgb(12, 11, 9));
+        background: rgb(243, 244, 246);
         border-radius: 0.25rem;
         display: block;
         height: 1rem;
@@ -98,7 +98,7 @@ latest-invoices {
     }
     
     &:nth-of-type(2) {
-      color: light-dark(rgb(107, 114, 128), rgb(148, 141, 127));
+      color: rgb(107, 114, 128);
     }
   }
   

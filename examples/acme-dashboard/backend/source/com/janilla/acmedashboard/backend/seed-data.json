@@ -4,37 +4,37 @@
 			"id": "d6e15727-9fe1-4961-8c5b-ea44a9bd81aa",
 			"name": "Evil Rabbit",
 			"email": "evil@rabbit.com",
-			"imageUri": "/images/customers/evil-rabbit.webp"
+			"imageUri": "/public/customers/evil-rabbit.png"
 		},
 		{
 			"id": "3958dc9e-712f-4377-85e9-fec4b6a6442a",
 			"name": "Delba de Oliveira",
 			"email": "delba@oliveira.com",
-			"imageUri": "/images/customers/delba-de-oliveira.webp"
+			"imageUri": "/public/customers/delba-de-oliveira.png"
 		},
 		{
 			"id": "3958dc9e-742f-4377-85e9-fec4b6a6442a",
 			"name": "Lee Robinson",
 			"email": "lee@robinson.com",
-			"imageUri": "/images/customers/lee-robinson.webp"
+			"imageUri": "/public/customers/lee-robinson.png"
 		},
 		{
 			"id": "76d65c26-f784-44a2-ac19-586678f7c2f2",
 			"name": "Michael Novotny",
 			"email": "michael@novotny.com",
-			"imageUri": "/images/customers/michael-novotny.webp"
+			"imageUri": "/public/customers/michael-novotny.png"
 		},
 		{
 			"id": "CC27C14A-0ACF-4F4A-A6C9-D45682C144B9",
 			"name": "Amy Burns",
 			"email": "amy@burns.com",
-			"imageUri": "/images/customers/amy-burns.webp"
+			"imageUri": "/public/customers/amy-burns.png"
 		},
 		{
 			"id": "13D07535-C59E-4157-A011-F8D2EF4E0CBB",
 			"name": "Balazs Orban",
 			"email": "balazs@orban.com",
-			"imageUri": "/images/customers/balazs-orban.webp"
+			"imageUri": "/public/customers/balazs-orban.png"
 		}
 	],
 	"invoices": [
@@ -208,7 +208,7 @@
 	"users": [
 		{
 			"$type": "User",
-			"id":  "410544b2-4001-4271-9855-fec4b6a6442a",
+			"id": "410544b2-4001-4271-9855-fec4b6a6442a",
 			"name": "User",
 			"email": "user@janillamail.com",
 			"salt": "4143d815807075ab002a5417a087927b",

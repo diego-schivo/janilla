@@ -1,42 +1,43 @@
-# TodoMVC: Janilla
+# Janilla TodoMVC
 
-## Description
+Janilla implementation of [TodoMVC App](https://todomvc.com/) based on Janilla Blank Template.
 
-This application uses Janilla to implement a todo application.
+[Live Demo](https://todomvc.janilla.com/) · [Report Bug](https://github.com/diego-schivo/janilla/issues) · [Request Feature](https://github.com/diego-schivo/janilla/issues)
 
-[Janilla](https://janilla.com/) leverages standard technologies and principles to let you develop overengineering-free equivalent of web applications relying on heavy frameworks.
+---
 
-## Live preview
+## Features
 
-```
-browser:
-1. https://todomvc.janilla.com/
-```
+- Original app's functionality
+- Admin panel
 
-## Implementation Details
+## Getting Started
 
-This implementation uses an in-memory data object that implements a simple array to hold the todos.
+Follow these steps to run the project locally on your machine.
 
-## Requirements
+### Prerequisites
 
-The only requirement is an installation of Java and Maven, to be able to compile the project and serve a local server.
+- Java (v25 or higher)
+- Maven
 
-```
-* Java (version: 25.0.1)
-* Maven (version: 3.9.12)
-```
+### Installation
 
-## Local preview
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/diego-schivo/janilla.git
+   cd janilla
+   ```
 
-```
-terminal:
-1. mvn compile
-2. mvn exec:exec
+2. **Run the app**
+   ```bash
+   mvn install -pl examples/todomvc/fullstack -am
+   mvn exec:exec -pl examples/todomvc/fullstack
+   ```
 
-browser:
-1. https://localhost:8443/
-```
+Open <http://localhost:8080> in your browser to see the app.
 
-### Set up the project in an IDE
+Open <http://localhost:8080/admin>, then enter credentials demo-author@janilla.com/password to manage your data.
 
-[Step-by-step Video Tutorial](https://youtu.be/-gPWaLrSRwE) available on [Janilla YouTube Channel](https://www.youtube.com/@janilla).
+## License
+
+Distributed under the MIT License. See `LICENSE` for more information.

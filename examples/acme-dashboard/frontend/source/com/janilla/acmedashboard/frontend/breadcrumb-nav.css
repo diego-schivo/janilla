@@ -22,18 +22,20 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-@import "base.css";
-
-:host {
+breadcrumb-nav {
   font-family: "Lusitana";
   font-size: 1.5rem;
   line-height: 2rem;
-}
 
-ol {
-  display: flex;
-}
+  a {
+    color: rgb(107, 114, 128);
+  }
 
-span {
-  margin: 0 0.75rem;
+  ol {
+    display: flex;
+  }
+
+  span {
+    margin: 0 0.75rem;
+  }
 }

@@ -22,12 +22,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-@import "base.css";
-@import "acme-logo.css";
-@import "dashboard-nav.css";
-@import "hero-icon.css";
-
-:host {
+dashboard-layout {
   display: flex;
   flex-direction: column;
   height: 100vh;
@@ -35,20 +30,20 @@
   @media (min-width: 768px) {
     flex-direction: row;
   }
-}
 
-aside {
-  @media (min-width: 768px) {
-    width: 16rem;
+  aside {
+    @media (min-width: 768px) {
+      width: 16rem;
+    }
   }
-}
 
-main {
-  flex: 1;
-  overflow-y: auto;
-  padding: 1.5rem;
-
-  @media (min-width: 768px) {
-    padding: 3rem;
+  main {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.5rem;
+  
+    @media (min-width: 768px) {
+      padding: 3rem;
+    }
   }
 }

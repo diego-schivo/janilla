@@ -63,9 +63,9 @@ public class CreateExample {
 			} while (r[i] == null);
 		var r2 = r;
 
-		var d0 = Path.of("").resolve("../../examples").toAbsolutePath().normalize();
-		var d1 = d0.resolve(r1[0]);
-		var d2 = d0.resolve(r2[0]);
+		var d0 = Path.of("").resolve("../..").toAbsolutePath().normalize();
+		var d1 = d0.resolve("examples/" + r1[0]);
+		var d2 = d0.resolve("examples/" + r2[0]);
 
 		if (Files.exists(d2))
 			throw new RuntimeException();
@@ -132,5 +132,18 @@ public class CreateExample {
 			}
 
 		});
+
+		var f = d0.resolve("pom.xml");
+		var l = Files.readAllLines(f);
+		var p2 = Pattern.compile("<module>examples/(.*?)</module>");
+		for (var i = l.size() - 1; i >= 0; i--) {
+			var s = l.get(i);
+			var m2 = p2.matcher(s);
+			if (m2.find()) {
+				l.add(i + 1, s.substring(0, m2.start(1)) + r2[0] + s.substring(m2.end(1)));
+				break;
+			}
+		}
+		Files.write(f, l);
 	}
 }

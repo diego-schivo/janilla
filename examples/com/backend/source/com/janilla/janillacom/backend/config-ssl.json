@@ -43,6 +43,10 @@
 			"basePath": "",
 			"liveDemo": true
 		},
+		"homes": {
+			"basePath": "",
+			"liveDemo": true
+		},
 		"petclinic": {
 			"basePath": "",
 			"liveDemo": true
@@ -61,7 +65,7 @@
 	},
 	"basePath": "",
 	"database": {
-		"file": "~/janilla/sample-data/janilla-com.db"
+		"file": "~/janilla/data/janilla-com.db"
 	},
 	"httpServer": {
 		"keyStore": {
@@ -84,6 +88,6 @@
 		"username": "foo.bar@example.com"
 	},
 	"upload": {
-		"directory": "~/janilla/sample-data/janilla-com-upload"
+		"directory": "~/janilla/data/janilla-com-upload"
 	}
 }

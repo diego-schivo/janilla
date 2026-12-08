@@ -32,15 +32,15 @@ import java.util.Set;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
-import com.janilla.backend.web.BackendConfig;
+import com.janilla.blanktemplate.backend.BlankBackendConfig;
 
 public class Validation {
 
-	protected final BackendConfig config;
+	protected final BlankBackendConfig config;
 
 	protected final Map<String, Set<String>> errors = new LinkedHashMap<>();
 
-	public Validation(BackendConfig config) {
+	public Validation(BlankBackendConfig config) {
 		this.config = config;
 	}
 

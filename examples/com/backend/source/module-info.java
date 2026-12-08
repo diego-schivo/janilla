@@ -34,6 +34,7 @@ module com.janilla.janillacom.backend {
 	requires com.janilla.addressbook.backend;
 	requires com.janilla.conduit.backend;
 	requires com.janilla.ecommercetemplate.backend;
+	requires com.janilla.homes.backend;
 	requires com.janilla.petclinic.backend;
 	requires com.janilla.todomvc.backend;
 }

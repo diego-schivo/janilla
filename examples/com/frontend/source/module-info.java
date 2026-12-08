@@ -34,6 +34,7 @@ module com.janilla.janillacom.frontend {
 	requires com.janilla.addressbook.frontend;
 	requires com.janilla.conduit.frontend;
 	requires com.janilla.ecommercetemplate.frontend;
+	requires com.janilla.homes.frontend;
 	requires com.janilla.petclinic.frontend;
 	requires com.janilla.todomvc.frontend;
 }

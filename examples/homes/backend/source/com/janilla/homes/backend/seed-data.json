@@ -1,0 +1,110 @@
+{
+	"locations": [
+		{
+			"name": "Acme Fresh Start Housing",
+			"city": "Chicago",
+			"state": "IL",
+			"photo": "https://angular.dev/assets/images/tutorials/common/bernard-hermant-CLKGGwIBTaY-unsplash.jpg",
+			"availableUnits": 4,
+			"wifi": true,
+			"laundry": true
+		},
+		{
+			"name": "A113 Transitional Housing",
+			"city": "Santa Monica",
+			"state": "CA",
+			"photo": "https://angular.dev/assets/images/tutorials/common/brandon-griggs-wR11KBaB86U-unsplash.jpg",
+			"availableUnits": 0,
+			"wifi": false,
+			"laundry": true
+		},
+		{
+			"name": "Warm Beds Housing Support",
+			"city": "Juneau",
+			"state": "AK",
+			"photo": "https://angular.dev/assets/images/tutorials/common/i-do-nothing-but-love-lAyXdl1-Wmc-unsplash.jpg",
+			"availableUnits": 1,
+			"wifi": false,
+			"laundry": false
+		},
+		{
+			"name": "Homesteady Housing",
+			"city": "Chicago",
+			"state": "IL",
+			"photo": "https://angular.dev/assets/images/tutorials/common/ian-macdonald-W8z6aiwfi1E-unsplash.jpg",
+			"availableUnits": 1,
+			"wifi": true,
+			"laundry": false
+		},
+		{
+			"name": "Happy Homes Group",
+			"city": "Gary",
+			"state": "IN",
+			"photo": "https://angular.dev/assets/images/tutorials/common/krzysztof-hepner-978RAXoXnH4-unsplash.jpg",
+			"availableUnits": 1,
+			"wifi": true,
+			"laundry": false
+		},
+		{
+			"name": "Hopeful Apartment Group",
+			"city": "Oakland",
+			"state": "CA",
+			"photo": "https://angular.dev/assets/images/tutorials/common/r-architecture-JvQ0Q5IkeMM-unsplash.jpg",
+			"availableUnits": 2,
+			"wifi": true,
+			"laundry": true
+		},
+		{
+			"name": "Seriously Safe Towns",
+			"city": "Oakland",
+			"state": "CA",
+			"photo": "https://angular.dev/assets/images/tutorials/common/phil-hearing-IYfp2Ixe9nM-unsplash.jpg",
+			"availableUnits": 5,
+			"wifi": true,
+			"laundry": true
+		},
+		{
+			"name": "Hopeful Housing Solutions",
+			"city": "Oakland",
+			"state": "CA",
+			"photo": "https://angular.dev/assets/images/tutorials/common/r-architecture-GGupkreKwxA-unsplash.jpg",
+			"availableUnits": 2,
+			"wifi": true,
+			"laundry": true
+		},
+		{
+			"name": "Seriously Safe Towns",
+			"city": "Oakland",
+			"state": "CA",
+			"photo": "https://angular.dev/assets/images/tutorials/common/saru-robert-9rP3mxf8qWI-unsplash.jpg",
+			"availableUnits": 10,
+			"wifi": false,
+			"laundry": false
+		},
+		{
+			"name": "Capital Safe Towns",
+			"city": "Portland",
+			"state": "OR",
+			"photo": "https://angular.dev/assets/images/tutorials/common/webaliser-_TPTXZd9mOo-unsplash.jpg",
+			"availableUnits": 6,
+			"wifi": true,
+			"laundry": true
+		}
+	],
+	"users": [
+		{
+			"$type": "User",
+			"id": 1,
+			"name": "Demo Author",
+			"email": "demo-author@janilla.com",
+			"salt": "b99966fba75e6ed4a3206da3dd888e5b",
+			"hash": "c73c5f4d61cf1f9ef10ec1a0eb7b4d49ddd8ad2bf6815b2b3bf0a07dfb795d1e32eb7a89565bb8f844f85d5cb08b400fe8ea925a1b05f6720453d766a1a6941d",
+			"roles": [
+				{
+					"$type": "UserRole",
+					"name": "ADMIN"
+				}
+			]
+		}
+	]
+}

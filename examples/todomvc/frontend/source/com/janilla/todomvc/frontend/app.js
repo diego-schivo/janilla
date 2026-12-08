@@ -32,4 +32,8 @@ export default class App extends BlankApp {
     static get templateNames() {
         return ["/base/app", "/blank/app", "app"];
     }
+	
+	static get observedAttributes() {
+	    return [];
+	}
 }

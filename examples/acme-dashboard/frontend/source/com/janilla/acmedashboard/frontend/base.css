@@ -23,17 +23,21 @@
  * SOFTWARE.
  */
 @font-face {
-  font-family: "Lusitana";
-  src: url("fonts/lusitana/Lusitana-Regular.ttf");
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcCo3FwrK3iLTcviYwY.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-  font-family: "Inter";
-  src: url("fonts/inter/Inter_18pt-Regular.ttf");
-}
-
-:root {
-  color-scheme: light dark;
+  font-family: 'Lusitana';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/lusitana/v14/CSR84z9ShvucWzsMKyhdTOI.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 a {
@@ -122,7 +126,7 @@ select,
 select {
   background: no-repeat right 0.5rem center / 1.5em 1.5em
     url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e")
-    light-dark(rgb(255, 255, 255), rgb(0, 0, 0));
+    rgb(255, 255, 255);
   cursor: pointer;
 }
 
@@ -139,7 +143,7 @@ table {
 [type="number"],
 [type="password"],
 [type="text"] {
-  background: light-dark(rgb(255, 255, 255), rgb(0, 0, 0));
+  background: rgb(255, 255, 255);
 }
 
 [type="number"] {
@@ -147,7 +151,7 @@ table {
 }
 
 [type="radio"] {
-  background: light-dark(rgb(243, 244, 246), rgb(12, 11, 9));
+  background: rgb(243, 244, 246);
   border: 1px solid rgb(209, 213, 219);
   border-radius: 100%;
   height: 1rem;
@@ -166,25 +170,25 @@ table {
   padding: 0.75rem 1.5rem;
 
   &:hover {
-    background: light-dark(rgb(37, 137, 254), rgb(218, 118, 1));
+    background: rgb(37, 137, 254);
   }
 }
 
 .primary-button {
-  background: light-dark(rgb(0, 112, 243), rgb(255, 143, 12));
-  color: light-dark(rgb(255, 255, 255), rgb(0, 0, 0));
+  background: rgb(0, 112, 243);
+  color: rgb(255, 255, 255);
 
   &:hover {
-    background: light-dark(rgb(37, 137, 254), rgb(218, 118, 1));
+    background: rgb(37, 137, 254);
   }
 }
 
 .secondary-button {
-  background: light-dark(rgb(243, 244, 246), rgb(12, 11, 9));
-  color: light-dark(rgb(75, 85, 99), rgb(180, 170, 156));
+  background: rgb(243, 244, 246);
+  color: rgb(75, 85, 99);
 
   &:hover {
-    background: light-dark(rgb(229, 231, 235), rgb(26, 24, 20));
+    background: rgb(229, 231, 235);
   }
 }
 
@@ -205,7 +209,7 @@ table {
   position: relative;
 
   hero-icon {
-    color: light-dark(rgb(107, 114, 128), rgb(148, 141, 127));
+    color: rgb(107, 114, 128);
     left: 0.75rem;
     position: absolute;
     top: 50%;
@@ -216,15 +220,9 @@ table {
 
 .error,
 [class$="-error"] {
-  color: light-dark(rgb(239, 68, 68), rgb(16, 187, 187));
+  color: rgb(239, 68, 68);
 
   &:empty {
     display: none;
-  }
-}
-
-breadcrumb-nav {
-  a {
-    color: light-dark(rgb(107, 114, 128), rgb(148, 141, 127));
   }
 }

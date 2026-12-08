@@ -34,6 +34,10 @@ export default class App extends WebComponent {
         return ["app"];
     }
 
+    static get observedAttributes() {
+        return [];
+    }
+
     get baseInput() {
         return { basePath: this.customEnv.basePath }
     }
@@ -85,21 +89,23 @@ export default class App extends WebComponent {
 
     async updateDisplaySite() {
         this.appendChild(this.interpolateDom({
+            ...this.baseInput,
             $template: "",
             site: { $template: this.customState.notFound ? "not-found" : "page" }
         }));
     }
 
     handleClick(event) {
-        if (!event.defaultPrevented) {
-            const a = event.target.shadowRoot
-                ? event.composedPath().find(x => x instanceof Element && x.matches("a"))
-                : event.target.closest("a");
-            const u = a?.href && !a.getAttribute("href").startsWith("#") && !a.target ? new URL(a.href) : null;
-            if (u?.origin === location.origin) {
-                event.preventDefault();
-                this.navigateTo(u);
-            }
+        if (event.defaultPrevented)
+            return;
+
+        const a = event.target.shadowRoot
+            ? event.composedPath().find(x => x instanceof Element && x.matches("a"))
+            : event.target.closest("a");
+        const u = a?.href && !a.getAttribute("href").startsWith("#") && !a.target ? new URL(a.href) : null;
+        if (u?.origin === location.origin) {
+            event.preventDefault();
+            this.navigateTo(u);
         }
     }
 
@@ -108,14 +114,16 @@ export default class App extends WebComponent {
         this.navigateTo();
     }
 
-    navigateTo(url) {
-        const u = typeof url === "string" ? new URL(url, url.startsWith("/") ? location.href : undefined) : url;
+    navigateTo(url, state = {}) {
+        const u = typeof url === "string"
+            ? new URL(url, url.startsWith("/") ? location.href : undefined)
+            : url;
 
-        if (!u || u.pathname !== location.pathname)
+        if (u?.pathname !== location.pathname)
             window.scrollTo(0, 0);
 
         if (u) {
-            history.pushState({}, "", `${u.pathname}${u.search}`);
+            history.pushState(state, "", u.pathname + u.search);
             dispatchEvent(new Event("statepushed"));
         }
 

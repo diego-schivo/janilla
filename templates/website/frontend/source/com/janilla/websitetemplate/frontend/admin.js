@@ -47,6 +47,8 @@ export default class Admin extends BlankAdmin {
                 return ["title", "slug", "updatedAt"];
             case "redirects":
                 return ["from"];
+            case "users":
+                return ["name", "email"];
         }
         return super.headers(entitySlug);
     }

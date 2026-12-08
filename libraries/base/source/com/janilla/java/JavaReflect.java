@@ -28,6 +28,7 @@ import java.lang.System.Logger;
 import java.lang.System.Logger.Level;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.AnnotatedElement;
+import java.lang.reflect.AnnotatedParameterizedType;
 import java.lang.reflect.Array;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
@@ -434,6 +435,23 @@ public final class JavaReflect {
 					return Stream.<Supplier<Stream<Method>>>of(() -> Stream.of(method), () -> inheritedMethods(method))
 							.flatMap(x -> x.get()).map(x -> {
 								var a = x.getAnnotatedReturnType().getAnnotation(annotationClass);
+								return a != null ? new AnnotationResult<>(a, x) : null;
+							}).filter(x -> x != null).findFirst().orElse(null);
+				});
+	}
+
+	@SuppressWarnings("unchecked")
+	public static <T extends Annotation> AnnotationResult<T> inheritedReturnTypeArgumentAnnotation(Method method,
+			int index, Class<T> annotationClass) {
+		interface A {
+			Map<Method, Map<Integer, Map<Class<?>, AnnotationResult<?>>>> RESULTS = new ConcurrentHashMap<>();
+		}
+		return (AnnotationResult<T>) A.RESULTS.computeIfAbsent(method, _ -> new ConcurrentHashMap<>())
+				.computeIfAbsent(index, _ -> new ConcurrentHashMap<>()).computeIfAbsent(annotationClass, _ -> {
+					return Stream.<Supplier<Stream<Method>>>of(() -> Stream.of(method), () -> inheritedMethods(method))
+							.flatMap(x -> x.get()).map(x -> {
+								var a = ((AnnotatedParameterizedType) x.getAnnotatedReturnType())
+										.getAnnotatedActualTypeArguments()[0].getAnnotation(annotationClass);
 								return a != null ? new AnnotationResult<>(a, x) : null;
 							}).filter(x -> x != null).findFirst().orElse(null);
 				});

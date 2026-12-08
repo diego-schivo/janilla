@@ -37,7 +37,7 @@ dashboard-nav {
 
   header {
     align-items: flex-end;
-    background-color: light-dark(rgb(0, 112, 243), rgb(255, 143, 12));
+    background-color: rgb(0, 112, 243);
     border-radius: 0.5rem;
     box-sizing: border-box;
     display: flex;
@@ -60,9 +60,9 @@ dashboard-nav {
   }
     
   li {
-    background: light-dark(rgb(249, 250, 251), rgb(6, 5, 4));
+    background: rgb(249, 250, 251);
     border-radius: 0.375rem;
-    color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));
+    color: rgb(0, 0, 0);
 
     @media (max-width: 767px) {
       &:not(:last-child) {
@@ -81,8 +81,8 @@ dashboard-nav {
     
     &.active,
     &:hover {
-      background: light-dark(rgb(224, 242, 254), rgb(31, 13, 1));
-      color: light-dark(rgb(47, 111, 235), rgb(208, 144, 20));
+      background: rgb(224, 242, 254);
+      color: rgb(47, 111, 235);
     }
   }
   

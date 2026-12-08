@@ -36,45 +36,55 @@ export default class AddressBook extends WebComponent {
         return ["address-book"];
     }
 
+    static get observedAttributes() {
+        return ["data-time"];
+    }
+
     constructor() {
         super();
-
         this.attachShadow({ mode: "open" });
     }
 
     async updateDisplay() {
-        const a = this.closest("app-element");
+        const ae = this.shadowClosest("app-element");
+        const s = this.customState;
+        {
+            const p = ae.currentPath;
+            if (p == "/about")
+                s.view = "about";
+            else if (p == "/" || p.startsWith("/contacts/"))
+                s.view = "sidebar";
+            else
+                s.view = undefined;
+        }
 
         const hs = history.state;
-        const ss = a.serverState;
-
-        const p = a.currentPath;
+        const ss = ae.serverState;
         const o = {
-            ...a.baseInput,
             $template: "",
-            sidebar: (() => {
-                const h = p === "/";
-                const c = p.match(/\/contacts\/([^/]+)(\/edit)?/);
-                return {
-                    $template: "sidebar",
-                    slot: (h || c) ? (hs.contacts || ss.contacts ? "content" : "new-content") : null,
-                    href: p + location.search,
-                    loading: (h || c) && !(hs.contacts || ss.contacts),
-                    pending: c && c[1] != (hs.contact ?? ss.contact)?.id
-                };
-            })(),
             about: {
                 $template: "about",
-                slot: p === "/about" ? "content" : null
+                slot: s.view == "about" ? "content" : null,
+                time: new Date().getTime()
+            },
+            loading: {
+                $template: "loading",
+                slot: null
+            },
+            sidebar: {
+                $template: "sidebar",
+                slot: s.view == "sidebar"
+                    ? (hs.contacts || ss.contacts ? "content" : "new-content")
+                    : null,
+                time: new Date().getTime()
             }
         };
-        o.loading = {
-            $template: "loading",
-            slot: ["sidebar", "about"].every(x => o[x].slot !== "content") ? "content" : null
-        };
 
-        const df = this.interpolateDom(o);
-        this.shadowRoot.append(...df.querySelectorAll("link, slot"));
-        this.appendChild(df);
+        if (!Object.values(o).some(x => typeof x == "object" && x.slot == "content"))
+            o.loading.slot = "content";
+
+        const f = this.interpolateDom(o);
+        this.shadowRoot.append(...f.querySelectorAll("slot"));
+        this.appendChild(f);
     }
 }

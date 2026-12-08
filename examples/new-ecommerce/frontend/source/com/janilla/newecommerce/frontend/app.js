@@ -33,4 +33,8 @@ export default class App extends EcommerceApp {
     static get templateNames() {
         return ["/base/app", "/blank/app", "/website/app", "/ecommerce/app", "app"];
     }
+
+    static get observedAttributes() {
+        return [];
+    }
 }

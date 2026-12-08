@@ -29,16 +29,15 @@ import java.time.Instant;
 import java.util.Set;
 
 import com.janilla.cms.DocumentStatus;
-import com.janilla.cms.User;
 import com.janilla.cms.UserRole;
 import com.janilla.persistence.Index;
 
 record UserImpl(Long id, @Index String username, String email, String salt, String hash, String resetPasswordToken,
 		Instant resetPasswordExpiration, Set<UserRole> roles, String bio, String image, Instant createdAt,
-		Instant updatedAt, DocumentStatus documentStatus, Instant publishedAt) implements User<Long>, ConduitUser {
+		Instant updatedAt, DocumentStatus documentStatus, Instant publishedAt) implements ConduitUser {
 
-	@Override
-	public String name() {
-		return username;
-	}
+//	@Override
+//	public String name() {
+//		return username;
+//	}
 }

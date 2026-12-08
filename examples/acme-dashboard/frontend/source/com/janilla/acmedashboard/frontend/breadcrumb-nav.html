@@ -1,19 +1,18 @@
-<link href="${basePath}/breadcrumb-nav.css" rel="stylesheet" />
 <nav aria-label="Breadcrumb">
   <ol>
     <!--${items}-->
   </ol>
 </nav>
 
-<template id="item">
+<template id="link">
   <li>
-    <slot name="${slot}"></slot>
+    <a href="${href}">${text}</a>
     <span>/</span>
   </li>
 </template>
 
-<template id="last-item">
+<template id="heading">
   <li aria-current="true">
-    <slot name="${slot}"></slot>
+    <h1>${text}</h1>
   </li>
 </template>

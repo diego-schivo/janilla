@@ -39,20 +39,21 @@ export default class CardWrapper extends WebComponent {
     }
 
     async updateDisplay() {
-        const d = this.shadowClosest("dashboard-page");
-        const hs = history.state;
         this.appendChild(this.interpolateDom({
             $template: "",
-            ...(d.slot ? hs.cards : null)
+            time: new Date().getTime()
         }));
+
         if (this.dataset.state === "loading") {
-            const a = this.shadowClosest("app-element");
-            const x = a.serverState?.cards ?? await (await fetch(`${a.customEnv.apiUrl}/dashboard/cards`,
-                { credentials: "include" })).json();
+            const ae = this.shadowClosest("app-element");
+            const j = ae.serverState?.cards
+                ?? await (await fetch(`${ae.customEnv.apiUrl}/dashboard/cards`,
+                    { credentials: "include" })).json();
             history.replaceState({
                 ...history.state,
-                cards: x
+                cards: j
             }, "");
+
             delete this.dataset.state;
         }
     }

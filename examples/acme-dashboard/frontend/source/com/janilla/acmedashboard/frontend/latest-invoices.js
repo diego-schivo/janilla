@@ -39,21 +39,22 @@ export default class LatestInvoices extends WebComponent {
     }
 
     async updateDisplay() {
-        const a = this.shadowClosest("app-element");
-        const d = this.shadowClosest("dashboard-page");
-        const hs = history.state;
+        const ae = this.shadowClosest("app-element");
+        let hs = history.state;
         this.appendChild(this.interpolateDom({
             $template: "",
-            articles: d.slot && hs.invoices ? hs.invoices.map(x => ({
-                ...a.baseInput,
+            articles: hs.invoices ? hs.invoices.map(x => ({
+                ...ae.baseInput,
                 $template: "article",
                 ...x
             })) : Array.from({ length: 6 }).map(() => ({ $template: "article-skeleton" }))
         }));
+
         if (this.dataset.state === "loading") {
-            const x = a.serverState?.invoices ?? await (await fetch(`${a.customEnv.apiUrl}/dashboard/invoices`,
-                { credentials: "include" })).json();
-            history.replaceState({
+            const x = ae.serverState?.invoices
+                ?? await (await fetch(`${ae.customEnv.apiUrl}/dashboard/invoices`,
+                    { credentials: "include" })).json();
+            history.replaceState(hs = {
                 ...history.state,
                 invoices: x
             }, "");

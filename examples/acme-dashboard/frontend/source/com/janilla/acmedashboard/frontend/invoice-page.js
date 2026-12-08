@@ -35,56 +35,60 @@ export default class InvoicePage extends WebComponent {
     }
 
     static get observedAttributes() {
-        return ["data-id", "slot"];
+        return ["data-time"];
     }
 
     connectedCallback() {
         super.connectedCallback();
-
         this.addEventListener("submit", this.handleSubmit);
     }
 
     disconnectedCallback() {
         this.removeEventListener("submit", this.handleSubmit);
-
         super.disconnectedCallback();
     }
 
     async updateDisplay() {
-        const hs = history.state;
+        const ae = this.shadowClosest("app-element");
+        const il = this.shadowClosest("invoices-layout");
+        let hs = history.state;
+
         this.appendChild(this.interpolateDom({
             $template: "",
-            ...this.dataset,
             ...hs.invoice,
-            customerOptions: this.slot && hs.invoice ? hs.invoice.customers?.map(x => ({
+            customerOptions: hs.invoice ? hs.invoice.customers?.map(x => ({
                 $template: "customer-option",
                 ...x,
                 selected: x.key == hs.invoice.customer?.id
             })) : null,
-            statusItems: this.slot && hs.invoice ? ["PENDING", "PAID"].map(x => ({
+            statusItems: hs.invoice ? ["PENDING", "PAID"].map(x => ({
                 $template: "status-item",
                 value: x,
                 checked: x === hs.invoice.status?.name
-            })) : null
+            })) : null,
+            button: {
+                $template: "button",
+                text: `${il.customState.invoiceId ? "Edit" : "Create"} Invoice`
+            }
         }));
-        if (this.slot && !Object.hasOwn(hs, "invoice")) {
-            const a = this.shadowClosest("app-element");
+
+        if (!Object.hasOwn(hs, "invoice")) {
             Promise.all([
-                this.dataset.id
-                    ? fetch(`${a.customEnv.apiUrl}/invoices/${this.dataset.id}`,
+                il.customState.invoiceId
+                    ? fetch(`${ae.customEnv.apiUrl}/invoices/${il.customState.invoiceId}`,
                         { credentials: "include" }).then(x => x.json())
                     : null,
-                fetch(`${a.customEnv.apiUrl}/customers/names`,
+                fetch(`${ae.customEnv.apiUrl}/customers/names`,
                     { credentials: "include" }).then(x => x.json())
             ]).then(([i, nn]) => {
-                history.replaceState({
+                history.replaceState(hs = {
                     ...history.state,
                     invoice: {
                         ...i,
                         customers: nn
                     }
                 }, "");
-                this.requestDisplay();
+                this.requestDisplay(0);
             });
         }
     }
@@ -95,7 +99,6 @@ export default class InvoicePage extends WebComponent {
         if (event.submitter.getAttribute("aria-disabled") === "true")
             return;
         event.submitter.setAttribute("aria-disabled", "true");
-
         try {
             const d = Array.from(new FormData(event.target)).reduce((o, [k, v]) => {
                 const o0 = o;
@@ -116,20 +119,21 @@ export default class InvoicePage extends WebComponent {
             };
             Object.entries(mm).forEach(([k, v]) => this.querySelector(`.${k}-error`).innerHTML = v.length ? `<p>${v}</p>` : "");
             const v = Object.values(mm).every(x => !x.length);
-            this.querySelector(".error").innerHTML = v ? "" : `<p>Missing Fields. Failed to ${this.dataset.title}.</p>`;
+            const il = this.shadowClosest("invoices-layout");
+            this.querySelector(".error").innerHTML = !v ? `<p>Missing Fields. Failed to ${il.customState.invoiceId ? "Edit" : "Create"} Invoice.</p>` : "";
             if (!v)
                 return;
 
-            const a = this.shadowClosest("app-element");
-            const r = await fetch(this.dataset.id ? `${a.customEnv.apiUrl}/invoices/${this.dataset.id}` : `${a.customEnv.apiUrl}/invoices`, {
-                method: this.dataset.id ? "PUT" : "POST",
+            const ae = this.shadowClosest("app-element");
+            const r = await fetch([`${ae.customEnv.apiUrl}/invoices`, il.customState.invoiceId].filter(x => x).join("/"), {
+                method: il.customState.invoiceId ? "PUT" : "POST",
                 credentials: "include",
                 headers: { "content-type": "application/json" },
                 body: JSON.stringify(d)
             });
 
             if (r.ok)
-                a.navigateTo(new URL(`${a.customEnv.basePath}/dashboard/invoices`, location.href));
+                ae.navigateTo(new URL(`${ae.customEnv.basePath}/dashboard/invoices`, location.href));
             else {
                 const t = await r.text();
                 this.querySelector(".error").innerHTML = `<p>${t}</p>`;

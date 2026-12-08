@@ -1,0 +1,46 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<artifactId>janilla-homes</artifactId>
+	<packaging>pom</packaging>
+	<parent>
+		<groupId>com.janilla</groupId>
+		<artifactId>janilla</artifactId>
+		<version>${revision}</version>
+		<relativePath>../..</relativePath>
+	</parent>
+	<modules>
+		<module>backend</module>
+		<module>base</module>
+		<module>frontend</module>
+		<module>fullstack</module>
+		<module>test</module>
+	</modules>
+
+	<name>janilla-homes</name>
+	<description>Janilla Homes</description>
+	<licenses>
+		<license>
+			<name>MIT</name>
+			<url>https://opensource.org/licenses/MIT</url>
+		</license>
+	</licenses>
+
+	<profiles>
+		<profile>
+			<id>release</id>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>org.sonatype.central</groupId>
+						<artifactId>central-publishing-maven-plugin</artifactId>
+						<configuration>
+							<skipPublishing>true</skipPublishing>
+						</configuration>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+	</profiles>
+</project>

@@ -22,6 +22,10 @@
  * Please contact Diego Schivo, diego.schivo@janilla.com or visit
  * www.janilla.com if you need additional information or have any questions.
  */
+@import "base/janilla-logo.css";
+@import "base/lucide-icon.css";
+@import "base/toaster.css";
+
 @import "admin-base.css";
 
 @import "admin-array.css";
@@ -56,7 +60,3 @@
 @import "admin-upload.css";
 @import "admin-version.css";
 @import "admin-versions.css";
-
-@import "../base/janilla-logo.css";
-@import "../base/lucide-icon.css";
-@import "../base/toaster.css";

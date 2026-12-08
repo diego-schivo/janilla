@@ -25,37 +25,41 @@
 import WebComponent from "./web-component.js";
 
 const amountFormatter = new Intl.NumberFormat("en-US", {
-	style: "currency",
-	currency: "USD"
+    style: "currency",
+    currency: "USD"
 });
 
 const dateFormatter = new Intl.DateTimeFormat("en-US", {
-	day: "numeric",
-	month: "short",
-	year: "numeric",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
 });
 
 const formatters = {
-	amount: x => amountFormatter.format(x),
-	date: x => dateFormatter.format(new Date(x))
+    amount: x => amountFormatter.format(x),
+    date: x => dateFormatter.format(new Date(x))
 };
 
 export default class IntlFormat extends WebComponent {
 
-	static get observedAttributes() {
-		return ["data-type", "data-value"];
-	}
+    static get moduleUrl() {
+        return import.meta.url;
+    }
 
-	constructor() {
-		super();
-	}
+    static get templateNames() {
+        return [];
+    }
 
-	async updateDisplay() {
-		if (!this.dataset.value) {
-			this.textContent = "";
-			return;
-		}
-		const f = this.dataset.type ? formatters[this.dataset.type] : null;
-		this.textContent = f ? f(this.dataset.value) : this.dataset.value;
-	}
+    static get observedAttributes() {
+        return ["data-type", "data-value"];
+    }
+
+    async updateDisplay() {
+        if (!this.dataset.value) {
+            this.textContent = "";
+            return;
+        }
+        const f = this.dataset.type ? formatters[this.dataset.type] : null;
+        this.textContent = f ? f(this.dataset.value) : this.dataset.value;
+    }
 }

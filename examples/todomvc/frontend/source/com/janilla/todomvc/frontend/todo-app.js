@@ -33,6 +33,10 @@ export default class TodoApp extends WebComponent {
         return ["todo-app"];
     }
 
+    static get observedAttributes() {
+        return [];
+    }
+
     connectedCallback() {
         super.connectedCallback();
 

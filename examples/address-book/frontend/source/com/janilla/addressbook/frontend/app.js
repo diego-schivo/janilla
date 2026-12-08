@@ -36,9 +36,14 @@ export default class App extends BlankApp {
         return ["/base/app", "/blank/app", "app"];
     }
 
-    async updateDisplay() {
-		const ab = this.querySelector("address-book");
-		await super.updateDisplay();
-		ab?.requestDisplay(0);
+    static get observedAttributes() {
+        return [];
+    }
+
+    contentData() {
+        return this.customState.notFound ? { $template: "not-found" } : {
+            $template: "page",
+            time: new Date().getTime()
+        };
     }
 }

@@ -54,9 +54,25 @@ class CustomerApi extends AbstractCollectionApi<UUID, Customer> {
 	@Handle(method = "GET")
 	public ListPortion<Customer2> read2(String search, Direction direction, Long skip, Long limit, Integer depth) {
 		var c = (InvoiceCrud) persistence.crud(Invoice.class);
-		return read(search, direction, skip, limit, depth)
-				.map(x -> new Customer2(x, c.count("customer", new Object[] { x.id() }),
-						c.getAmount(x.id(), InvoiceStatus.PENDING), c.getAmount(x.id(), InvoiceStatus.PAID)));
+//		return read(search, direction, skip, limit, depth)
+//				.map(x -> new Customer2(x, c.count("customer", new Object[] { x.id() }),
+//						c.getAmount(x.id(), InvoiceStatus.PENDING), c.getAmount(x.id(), InvoiceStatus.PAID)));
+
+		var d = direction != null ? direction : defaultDirection;
+		var k = skip != null ? skip.longValue() : 0;
+		var l = limit != null ? limit.longValue() : -1;
+		var p = depth != null ? depth.intValue() : defaultDepth;
+
+		var s = search != null && !search.isBlank() ? search.strip().toLowerCase() : null;
+		ListPortion<UUID> ii;
+		if (s != null) {
+			var zz = crud().filter("name", new Object[0], d).stream().map(x -> crud().read(x, 1))
+					.filter(x -> x.name().toLowerCase().contains(s)).map(x -> x.id()).toList();
+			ii = new ListPortion<>(zz.subList((int) k, Math.min((int) (k + l), zz.size())), zz.size());
+		} else
+			ii = crud().filterAndCount("name", new Object[0], d, k, l);
+		return ii.map(i -> new Customer2(crud().read(i, p), c.count("customer", new Object[] { i }),
+				c.getAmount(i, InvoiceStatus.PENDING), c.getAmount(i, InvoiceStatus.PAID)));
 	}
 
 	@Handle(method = "GET", path = "names")

@@ -43,6 +43,13 @@
 			"basePath": "/ecommercetemplate",
 			"liveDemo": true
 		},
+		"homes": {
+			"api": {
+				"url": "http://localhost:8081/homes/api"
+			},
+			"basePath": "/homes",
+			"liveDemo": true
+		},
 		"petclinic": {
 			"api": {
 				"url": "http://localhost:8081/petclinic/api"
@@ -64,7 +71,7 @@
 	},
 	"basePath": "",
 	"database": {
-		"file": "~/janilla/sample-data/com.db"
+		"file": "~/janilla/data/com.db"
 	},
 	"httpServer": {
 		"port": 8081
@@ -81,6 +88,6 @@
 		"username": "foo.bar@example.com"
 	},
 	"upload": {
-		"directory": "~/janilla/sample-data/com-upload"
+		"directory": "~/janilla/data/com-upload"
 	}
 }

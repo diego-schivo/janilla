@@ -48,7 +48,7 @@ export default class HeroIcon extends WebComponent {
             return;
 
         const a = this.shadowClosest("app-element");
-        documents[s.name] ??= fetch(`${a.customEnv.basePath}/images/heroicons/${s.name}.svg`)
+        documents[s.name] ??= fetch(`${a.customEnv.basePath}/public/icons/${s.name}.svg`)
             .then(x => x.text()).then(x => {
                 x = x.replace("#0F172A", "currentColor");
                 return parser.parseFromString(x, "image/svg+xml");

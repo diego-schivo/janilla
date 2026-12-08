@@ -8,7 +8,7 @@
 	},
 	"basePath": "",
 	"database": {
-		"file": "~/janilla/sample-data/address-book.db"
+		"file": "~/janilla/data/address-book.db"
 	},
 	"httpServer": {
 		"port": 8081

@@ -1,5 +1,7 @@
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
+
 	<artifactId>janilla-todomvc-fullstack</artifactId>
 	<dependencies>
 		<dependency>
@@ -25,30 +27,27 @@
 		<relativePath>..</relativePath>
 	</parent>
 	<properties>
-		<exec.mainClass>com.janilla.todomvc.fullstack.TodoMvcFullstack</exec.mainClass>
+		<exec.mainClass>com.janilla.todomvc.fullstack/com.janilla.todomvc.fullstack.TodoMvcFullstack</exec.mainClass>
 	</properties>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>exec-maven-plugin</artifactId>
+				<configuration>
+					<executable>java</executable>
+					<arguments>
+						<argument>--module-path</argument>
+						<modulepath />
+						<argument>--module</argument>
+						<argument>${exec.mainClass}</argument>
+					</arguments>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+
 	<name>janilla-todomvc-fullstack</name>
 	<description>Janilla TodoMVC Fullstack</description>
-	<profiles>
-		<profile>
-			<id>execute</id>
-			<build>
-				<plugins>
-					<plugin>
-						<groupId>org.codehaus.mojo</groupId>
-						<artifactId>exec-maven-plugin</artifactId>
-						<configuration>
-							<executable>java</executable>
-							<arguments>
-								<argument>--module-path</argument>
-								<modulepath />
-								<argument>--module</argument>
-								<argument>com.janilla.todomvc.fullstack/com.janilla.todomvc.fullstack.TodoMvcFullstack</argument>
-							</arguments>
-						</configuration>
-					</plugin>
-				</plugins>
-			</build>
-		</profile>
-	</profiles>
 </project>

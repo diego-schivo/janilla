@@ -64,7 +64,8 @@ export default class AdminRichText extends WebComponent {
             items: ["type", "heading-1", "heading-2", "heading-3", "heading-4", "bold", "italic", "underline", "link"].map(x => ({
                 $template: "item",
                 name: x,
-                class: ["bold", "italic", "underline"].includes(x) && document.queryCommandState(x) ? "active" : null
+                class: ["bold", "italic", "underline"].includes(x) && document.queryCommandState(x) ? "active" : null,
+				icon: x === "bold" ? "letter-b" : x
             })),
 			input: {
 				$template: "input",

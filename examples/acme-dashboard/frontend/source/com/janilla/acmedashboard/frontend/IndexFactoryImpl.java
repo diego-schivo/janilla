@@ -31,6 +31,7 @@ import java.util.stream.Stream;
 import com.janilla.blanktemplate.frontend.BlankFrontendConfig;
 import com.janilla.blanktemplate.frontend.BlankIndexFactory;
 import com.janilla.frontend.ApiClient;
+import com.janilla.frontend.Link;
 import com.janilla.frontend.Template;
 import com.janilla.ioc.DiFactory;
 import com.janilla.web.ResourceMap;
@@ -48,13 +49,22 @@ class IndexFactoryImpl extends BlankIndexFactory<BlankFrontendConfig> {
 	}
 
 	@Override
+	protected List<Link> links() {
+		var ll = super.links();
+		for (var i = 0; i < ll.size(); i++)
+			if (ll.get(i).href().endsWith("/favicon.ico"))
+				ll.set(i, new Link("icon", "/app/favicon.ico", "image/x-icon"));
+		return ll;
+	}
+
+	@Override
 	protected void putImports(Map<String, String> map) {
 		super.putImports(map);
 
-		Stream.of("acme-dashboard", "acme-logo", "app", "breadcrumb-nav", "card-wrapper", "customers-page",
-				"dashboard-page", "dashboard-layout", "dashboard-nav", "hero-icon", "invoice-page", "invoice-status",
-				"invoices-layout", "invoices-page", "latest-invoices", "login-page", "pagination-nav", "revenue-chart",
-				"single-card", "welcome-page").forEach(x -> map.put(x, config.basePath() + "/" + x + ".js"));
+		Stream.of("acme-logo", "app", "breadcrumb-nav", "card-wrapper", "customers-page", "dashboard-page",
+				"dashboard-layout", "dashboard-nav", "hero-icon", "invoice-page", "invoice-status", "invoices-layout",
+				"invoices-page", "latest-invoices", "login-page", "pagination-nav", "revenue-chart", "single-card",
+				"welcome-page").forEach(x -> map.put(x, config.basePath() + "/" + x + ".js"));
 	}
 
 	@Override
@@ -66,9 +76,9 @@ class IndexFactoryImpl extends BlankIndexFactory<BlankFrontendConfig> {
 	protected void addTemplates(List<Template> list) {
 		super.addTemplates(list);
 
-		Stream.of("acme-dashboard", "acme-logo", "app", "breadcrumb-nav", "card-wrapper", "customers-page",
-				"dashboard-page", "dashboard-layout", "dashboard-nav", "hero-icon", "invoice-page", "invoice-status",
-				"invoices-layout", "invoices-page", "latest-invoices", "login-page", "pagination-nav", "revenue-chart",
-				"single-card", "welcome-page").map(this::template).forEach(list::add);
+		Stream.of("acme-logo", "app", "breadcrumb-nav", "card-wrapper", "customers-page", "dashboard-page",
+				"dashboard-layout", "dashboard-nav", "hero-icon", "invoice-page", "invoice-status", "invoices-layout",
+				"invoices-page", "latest-invoices", "login-page", "pagination-nav", "revenue-chart", "single-card",
+				"welcome-page").map(this::template).forEach(list::add);
 	}
 }

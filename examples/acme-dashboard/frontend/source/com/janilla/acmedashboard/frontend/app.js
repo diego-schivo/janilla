@@ -34,9 +34,27 @@ export default class App extends BlankApp {
         return ["/base/app", "/blank/app", "app"];
     }
 
-    async updateDisplay() {
-        const ad = this.querySelector("acme-dashboard");
-        await super.updateDisplay();
-        ad?.requestDisplay(0);
+    static get observedAttributes() {
+        return [];
+    }
+
+    async updateDisplaySite() {
+        if (this.currentPath === "/" && this.customState.user)
+            this.navigateTo(`${this.customEnv.basePath}/dashboard`);
+        else
+            await super.updateDisplaySite();
+    }
+
+    contentData() {
+        const p = this.currentPath;
+        return {
+            $template: "page",
+            welcome: p === "/" ? { $template: "welcome" } : null,
+            login: p === "/login" ? { $template: "login" } : null,
+            dashboard: p.split("/")[1] === "dashboard" ? {
+                $template: "dashboard",
+                time: new Date().getTime()
+            } : null
+        };
     }
 }

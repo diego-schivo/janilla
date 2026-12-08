@@ -8,7 +8,7 @@
 	},
 	"basePath": "",
 	"database": {
-		"file": "~/janilla/sample-data/todomvc.db"
+		"file": "~/janilla/data/todomvc.db"
 	},
 	"httpServer": {
 		"port": 8081
@@ -17,5 +17,5 @@
 		"cookie": "todomvc-token",
 		"key": "secretkey"
 	},
-	"liveDemo": false
+	"liveDemo": true
 }

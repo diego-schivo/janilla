@@ -39,26 +39,27 @@ export default class RevenueChart extends WebComponent {
     }
 
     async updateDisplay() {
-        const d = this.shadowClosest("dashboard-page");
-        const hs = history.state;
-        var k = d.slot && hs.revenue ? Math.ceil(Math.max(...hs.revenue.map(x => x.revenue)) / 1000) : 0;
+        let hs = history.state;
+        var k = hs.revenue ? Math.ceil(Math.max(...hs.revenue.map(x => x.revenue)) / 1000) : 0;
         this.appendChild(this.interpolateDom({
             $template: "",
-            y: d.slot && hs.revenue ? Array.from({ length: k + 1 }, (_, i) => ({
+            y: hs.revenue ? Array.from({ length: k + 1 }, (_, i) => ({
                 $template: "y",
                 y: `$${i}K`
             })) : null,
-            x: d.slot && hs.revenue ? hs.revenue.map(x => ({
+            x: hs.revenue ? hs.revenue.map(x => ({
                 $template: "x",
                 ...x,
                 style: `height: ${x.revenue / (1000 * k) * 100}%`
             })) : null
         }));
+
         if (this.dataset.state === "loading") {
-            const a = this.shadowClosest("app-element");
-            const x = a.serverState?.revenue ?? await (await fetch(`${a.customEnv.apiUrl}/dashboard/revenue`,
-                { credentials: "include" })).json();
-            history.replaceState({
+            const ae = this.shadowClosest("app-element");
+            const x = ae.serverState?.revenue
+                ?? await (await fetch(`${ae.customEnv.apiUrl}/dashboard/revenue`,
+                    { credentials: "include" })).json();
+            history.replaceState(hs = {
                 ...history.state,
                 revenue: x
             }, "");

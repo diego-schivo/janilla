@@ -28,6 +28,7 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.channels.FileChannel;
 import java.nio.file.Files;
+import java.nio.file.OpenOption;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.util.List;
@@ -66,10 +67,16 @@ public class PersistenceBuilder {
 		try {
 			var d = Files.createDirectories(databaseFile.getParent());
 			var f1 = d.resolve(n1);
+			var oo1 = !Files.exists(f1)
+					? new OpenOption[] { StandardOpenOption.CREATE, StandardOpenOption.READ, StandardOpenOption.WRITE }
+					: Files.isWritable(f1) ? new OpenOption[] { StandardOpenOption.READ, StandardOpenOption.WRITE }
+							: new OpenOption[] { StandardOpenOption.READ };
 			var f2 = d.resolve(n2);
-			ch = new TransactionalByteChannel(
-					FileChannel.open(f1, StandardOpenOption.CREATE, StandardOpenOption.READ, StandardOpenOption.WRITE),
-					FileChannel.open(f2, StandardOpenOption.CREATE, StandardOpenOption.READ, StandardOpenOption.WRITE));
+			var oo2 = !Files.exists(f2)
+					? new OpenOption[] { StandardOpenOption.CREATE, StandardOpenOption.READ, StandardOpenOption.WRITE }
+					: Files.isWritable(f2) ? new OpenOption[] { StandardOpenOption.READ, StandardOpenOption.WRITE }
+							: new OpenOption[] { StandardOpenOption.READ };
+			ch = new TransactionalByteChannel(FileChannel.open(f1, oo1), FileChannel.open(f2, oo2));
 		} catch (IOException e) {
 			throw new UncheckedIOException(e);
 		}

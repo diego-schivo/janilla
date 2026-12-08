@@ -19,7 +19,7 @@ package com.janilla.petclinic.backend;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-import com.janilla.backend.web.BackendConfig;
+import com.janilla.blanktemplate.backend.BlankBackendConfig;
 import com.janilla.blanktemplate.backend.BlankPersistenceBuilder;
 
 /**
@@ -27,7 +27,7 @@ import com.janilla.blanktemplate.backend.BlankPersistenceBuilder;
  */
 class PersistenceBuilderImpl extends BlankPersistenceBuilder {
 
-	PersistenceBuilderImpl(Path databaseFile, BackendConfig config) {
+	PersistenceBuilderImpl(Path databaseFile, BlankBackendConfig config) {
 		super(databaseFile, config);
 	}
 

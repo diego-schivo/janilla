@@ -1,0 +1,35 @@
+<article>
+  <img
+    class="listing-photo"
+    src="${photo}"
+    alt="Exterior photo of ${name}"
+    crossorigin
+    loading="lazy"
+  />
+  <section class="listing-description">
+    <h2 class="listing-heading">${name}</h2>
+    <p class="listing-location">${city}, ${state}</p>
+  </section>
+  <section class="listing-features">
+    <h2 class="section-heading">About this housing location</h2>
+    <ul>
+      <li>Units available: ${availableUnits}</li>
+      <li>Does this location have wifi: ${wifi}</li>
+      <li>Does this location have laundry: ${laundry}</li>
+    </ul>
+  </section>
+  <section class="listing-apply">
+    <h2 class="section-heading">Apply now to live here</h2>
+    <form>
+      <label for="first-name">First Name</label>
+      <input id="first-name" type="text" name="firstName" />
+
+      <label for="last-name">Last Name</label>
+      <input id="last-name" type="text" name="lastName" />
+
+      <label for="email">Email</label>
+      <input id="email" type="email" name="email" />
+      <button type="submit" class="primary">Apply now</button>
+    </form>
+  </section>
+</article>

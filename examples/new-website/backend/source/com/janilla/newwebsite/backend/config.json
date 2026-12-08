@@ -8,7 +8,7 @@
 	},
 	"basePath": "",
 	"database": {
-		"file": "~/janilla/sample-data/new-website.db"
+		"file": "~/janilla/data/new-website.db"
 	},
 	"httpServer": {
 		"port": 8081
@@ -25,6 +25,6 @@
 		"username": "foo.bar@example.com"
 	},
 	"upload": {
-		"directory": "~/janilla/sample-data/new-website-upload"
+		"directory": "~/janilla/data/new-website-upload"
 	}
 }

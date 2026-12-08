@@ -37,111 +37,106 @@ export default class ContactPage extends WebComponent {
     }
 
     static get observedAttributes() {
-        return ["data-id", "data-loading", "slot"];
+        return ["data-time", "slot"];
     }
 
     connectedCallback() {
         super.connectedCallback();
-
         this.addEventListener("submit", this.handleSubmit);
     }
 
     disconnectedCallback() {
         this.removeEventListener("submit", this.handleSubmit);
-
         super.disconnectedCallback();
     }
 
     async updateDisplay() {
-        if (this.slot) {
-            let hs = history.state;
-            const a = this.closest("app-element");
+        if (!this.slot)
+            return;
 
-            if (!Object.hasOwn(hs, "contact"))
-                history.replaceState(hs = {
-                    ...hs,
-                    contact: a.serverState.contact
-                }, "");
-
+        let hs = history.state;
+        {
+            const c = hs.contact;
             this.appendChild(this.interpolateDom({
                 $template: "",
-                ...hs.contact,
-                name: hs.contact ? {
-                    $template: hs.contact.full ? "name" : "no-name",
-                    ...hs.contact
+                ...c,
+                name: c ? {
+                    $template: c.full ? "name" : "no-name",
+                    ...c
                 } : null,
-                twitter: hs.contact?.twitter ? {
+                twitter: c?.twitter ? {
                     $template: "twitter",
-                    ...hs.contact
+                    ...c
                 } : null,
-                notes: hs.contact?.notes ? {
+                notes: c?.notes ? {
                     $template: "notes",
-                    ...hs.contact
-                } : null
+                    ...c
+                } : null,
+                time: new Date().getTime()
             }));
+        }
 
-            if (!hs.contact || this.dataset.id != hs.contact.id) {
-                const c = await (await fetch(`${a.customEnv.apiUrl}/contacts/${this.dataset.id}`)).json();
-
-                history.replaceState({
-                    ...history.state,
-                    contact: c
-                }, "");
-
-                a.navigateTo();
-            }
-        } else
-            history.replaceState(Object.fromEntries(Object.entries(history.state)
-                .filter(([k, _]) => k !== "contact")), "");
+        const sl = this.shadowClosest("sidebar-layout");
+        const ae = this.shadowClosest("app-element");
+        if (sl.customState.id != hs.contact?.id) {
+            const j = await (await fetch(`${ae.customEnv.apiUrl}/contacts/${sl.customState.id}`)).json();
+            history.replaceState(hs = {
+                ...history.state,
+                contact: j
+            }, "");
+            ae.navigateTo();
+        }
     }
 
     handleSubmit = async event => {
         event.preventDefault();
         event.stopPropagation();
 
+        const ae = this.shadowClosest("app-element");
         const hs = history.state;
-        const a = this.closest("app-element");
-
-        switch (event.target.method) {
-            case "get":
-                const u = new URL(`${a.customEnv.basePath}/contacts/${hs.contact.id}/edit`, location.href);
-                const q = new URLSearchParams(location.search).get("q");
-                if (q)
-                    u.searchParams.append("q", q);
-                a.navigateTo(u);
-                break;
-
-            case "post":
-                if (confirm("Please confirm you want to delete this record.")) {
-                    const r = await fetch(`${a.customEnv.apiUrl}/contacts/${hs.contact.id}`, { method: "DELETE" });
-                    if (r.ok)
-                        a.navigateTo(new URL("/", location.href));
-                    else
-                        alert(await r.text());
+        if (event.target.method == "post") {
+            if (confirm("Please confirm you want to delete this record.")) {
+                const r = await fetch(`${ae.customEnv.apiUrl}/contacts/${hs.contact.id}`, { method: "DELETE" });
+                if (r.ok)
+                    ae.navigateTo(ae.customEnv.basePath + "/", {
+                        ...history.state,
+                        contactsDirty: true
+                    });
+                else {
+                    const t = await r.text();
+                    alert(t);
                 }
-                break;
-        }
+            }
+        } else
+            ae.navigateTo(`${ae.customEnv.basePath}/contacts/${hs.contact.id}/edit`, hs);
     }
 
-    async toggleFavorite(favorite) {
+    async toggleFavorite() {
         const hs = history.state;
-        const a = this.closest("app-element");
-
-        const f = hs.contact.favorite;
-        hs.contact.favorite = favorite;
+        const c = hs.contact;
+        c.favorite = !c.favorite;
         this.requestDisplay(0);
 
-        const r = await fetch(`${a.customEnv.apiUrl}/contacts/${hs.contact.id}`, {
+        const ae = this.shadowClosest("app-element");
+        const r = await fetch(`${ae.customEnv.apiUrl}/contacts/${c.id}`, {
             method: "PATCH",
             headers: { "content-type": "application/json" },
-            body: JSON.stringify({ favorite })
+            body: JSON.stringify({ favorite: c.favorite })
         });
 
-        if (r.ok)
-            a.navigateTo(new URL("/", location.href));
-        else {
-            alert(await r.text());
-            hs.contact.favorite = f;
+        if (r.ok) {
+            const j = await r.json();
+            history.replaceState({
+                ...history.state,
+                contact: j,
+                contactsDirty: true
+            }, "");
+            ae.navigateTo();
+        } else {
+            const t = await r.text();
+            alert(t);
+
+            c.favorite = !c.favorite;
             this.requestDisplay(0);
         }
     }

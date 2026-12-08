@@ -26,6 +26,8 @@ package com.janilla.blanktemplate.frontend;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.lang.System.Logger;
+import java.lang.System.Logger.Level;
 import java.net.URI;
 import java.nio.channels.Channels;
 import java.nio.channels.ReadableByteChannel;
@@ -49,6 +51,8 @@ import com.janilla.web.ZipEntryResource;
 
 public class DownloadResourcesProvider implements ResourcesProvider {
 
+	private static final Logger LOGGER = System.getLogger(DownloadResourcesProvider.class.getName());
+
 	protected final String url;
 
 	protected final BlankFrontendConfig config;
@@ -60,61 +64,27 @@ public class DownloadResourcesProvider implements ResourcesProvider {
 
 	@Override
 	public Map<String, Resource> getResources() {
-		Path d;
-		{
-			var s = config.download().directory();
-			if (s.startsWith("~"))
-				s = System.getProperty("user.home") + s.substring(1);
+		var f = file();
+		if (!Files.exists(f))
+			download();
 
-			var p = Path.of(s);
-			if (!Files.exists(p))
-				try {
-					Files.createDirectories(p);
-				} catch (IOException e) {
-					throw new UncheckedIOException(e);
-				}
-			d = p;
-		}
-
-		var n = url.substring(url.lastIndexOf('/') + 1);
-		var f = d.resolve(n);
-		if (!Files.exists(f)) {
-			var l = url;
-			do {
-				SSLContext c;
-				try {
-					c = SSLContext.getDefault();
-				} catch (NoSuchAlgorithmException e) {
-					throw new RuntimeException(e);
-				}
-				l = new DefaultHttpClient(c).send(new DefaultHttpRequest("GET", URI.create(l)), rs -> {
-					if (rs.getHeaderValue(":status").equals("302"))
-						return rs.getHeaderValue("location");
-					try {
-						Files.copy(Channels.newInputStream((ReadableByteChannel) rs.getBody()), f);
-						return null;
-					} catch (IOException e) {
-						throw new UncheckedIOException(e);
-					}
-				});
-			} while (l != null);
-		}
-		Resource r0;
+		Resource r;
 		try {
-			r0 = new FileResource(f.toString(), Files.size(f));
+			r = new FileResource(f.toString(), Files.size(f));
 		} catch (IOException e) {
 			throw new UncheckedIOException(e);
 		}
 
-		var fs = Java.zipFileSystem(URI.create("jar:" + r0.uri()));
+		var fs = Java.zipFileSystem(URI.create("jar:" + r.uri()));
 		try (var pp = Files.walk(fs.getPath("/"))) {
-			return pp.filter(Files::isRegularFile).collect(Collectors.toMap(x -> x.toString(), x -> {
-				try {
-					return new ZipEntryResource(r0, x.toString(), Files.size(x));
-				} catch (IOException e) {
-					throw new UncheckedIOException(e);
-				}
-			}, (_, x) -> x, LinkedHashMap::new));
+			return pp.filter(Files::isRegularFile).peek(x -> LOGGER.log(Level.DEBUG, "x={0}", x))
+					.collect(Collectors.toMap(x -> x.toString(), x -> {
+						try {
+							return new ZipEntryResource(r, x.toString(), Files.size(x));
+						} catch (IOException e) {
+							throw new UncheckedIOException(e);
+						}
+					}, (_, x) -> x, LinkedHashMap::new));
 		} catch (IOException e) {
 			throw new UncheckedIOException(e);
 		}
@@ -135,5 +105,56 @@ public class DownloadResourcesProvider implements ResourcesProvider {
 			return false;
 		var other = (DownloadResourcesProvider) obj;
 		return Objects.equals(url, other.url);
+	}
+
+	protected Path file() {
+		Path d;
+		{
+			var s = config.download().directory();
+			if (s.startsWith("~"))
+				s = System.getProperty("user.home") + s.substring(1);
+
+			var p = Path.of(s);
+			if (!Files.exists(p))
+				try {
+					Files.createDirectories(p);
+				} catch (IOException e) {
+					throw new UncheckedIOException(e);
+				}
+			d = p;
+		}
+
+		return d.resolve(fileName());
+	}
+
+	protected String fileName() {
+		return url.substring(url.lastIndexOf('/') + 1);
+	}
+
+	protected void download() {
+		download(url, file());
+	}
+
+	protected void download(String uri, Path file) {
+		SSLContext c;
+		try {
+			c = SSLContext.getDefault();
+		} catch (NoSuchAlgorithmException e) {
+			throw new RuntimeException(e);
+		}
+		var rq = new DefaultHttpRequest("GET", URI.create(uri));
+		var l = new DefaultHttpClient(c).send(rq, rs -> {
+			if (rs.getHeaderValue(":status").equals("302"))
+				return rs.getHeaderValue("location");
+
+			try {
+				Files.copy(Channels.newInputStream((ReadableByteChannel) rs.getBody()), file);
+			} catch (IOException e) {
+				throw new UncheckedIOException(e);
+			}
+			return null;
+		});
+		if (l != null)
+			download(l, file);
 	}
 }

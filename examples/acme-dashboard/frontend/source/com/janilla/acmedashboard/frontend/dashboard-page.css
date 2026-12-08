@@ -73,7 +73,7 @@ dashboard-page {
       }
     
       > div {
-        background: light-dark(rgb(249, 250, 251), rgb(6, 5, 4));
+        background: rgb(249, 250, 251);
         display: flex;
         flex-direction: column;
         flex-grow: 1;
@@ -83,14 +83,14 @@ dashboard-page {
         line-height: 1.25rem;
     
         > :first-child {
-          background: light-dark(rgb(255, 255, 255), rgb(0, 0, 0));
+          background: rgb(255, 255, 255);
         }
       }
     }
     
     footer {
       align-items: center;
-      color: light-dark(rgb(107, 114, 128), rgb(148, 141, 127));
+      color: rgb(107, 114, 128);
       display: flex;
       gap: 0.5rem;
       padding: 0.5rem 0;

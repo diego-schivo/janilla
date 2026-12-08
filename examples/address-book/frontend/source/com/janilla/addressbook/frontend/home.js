@@ -37,11 +37,13 @@ export default class Home extends WebComponent {
     }
 
     static get observedAttributes() {
-        return ["slot"];
+        return ["data-time", "slot"];
     }
 
     async updateDisplay() {
-        if (this.slot)
-            await super.updateDisplay();
+        if (!this.slot)
+            return;
+
+        await super.updateDisplay();
     }
 }

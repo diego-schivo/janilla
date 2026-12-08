@@ -33,4 +33,8 @@ export default class JanillaLogo extends WebComponent {
     static get templateNames() {
         return ["janilla-logo"];
     }
+
+    static get observedAttributes() {
+        return [];
+    }
 }

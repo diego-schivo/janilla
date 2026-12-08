@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="${basePath}/cms/admin.css" />
+<link rel="stylesheet" href="${basePath}/admin.css" />
 <!--${navToggler}-->
 <div>
   <!--${aside}-->
@@ -36,7 +36,7 @@
       <lucide-icon data-name="chevron-up"></lucide-icon>
     </label>
     <ul>
-      <!--${links}-->
+      <!--${items}-->
     </ul>
   </li>
 </template>
@@ -44,6 +44,12 @@
 <template id="link">
   <li>
     <a href="${basePath}${uri}">${text}</a>
+  </li>
+</template>
+
+<template id="span">
+  <li>
+    <span>${text}</span>
   </li>
 </template>
 

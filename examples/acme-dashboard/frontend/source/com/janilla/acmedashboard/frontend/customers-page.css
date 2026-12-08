@@ -37,7 +37,7 @@ customers-page {
   }
   
   section {
-    background: light-dark(rgb(249, 250, 251), rgb(6, 5, 4));
+    background: rgb(249, 250, 251);
     border-radius: 0.5rem;
     padding: 0.5rem;
 
@@ -61,13 +61,13 @@ customers-page {
     }
 
     article {
-      background: light-dark(rgb(255, 255, 255), rgb(0, 0, 0));
+      background: rgb(255, 255, 255);
       border-radius: 0.375rem;
       padding: 1rem;
 
       &.skeleton {
         span:empty {
-          background: light-dark(rgb(243, 244, 246), rgb(12, 11, 9));
+          background: rgb(243, 244, 246);
           border-radius: 0.25rem;
           display: block;
           height: 1.5rem;
@@ -111,7 +111,7 @@ customers-page {
         }
     
         > :nth-child(3) {
-          color: light-dark(rgb(107, 114, 128), rgb(148, 141, 127));
+          color: rgb(107, 114, 128);
           font-size: 0.875rem;
           grid-area: c;
           line-height: 1.25rem;
@@ -160,7 +160,7 @@ customers-page {
     }
     
     tbody {
-      background: light-dark(rgb(255, 255, 255), rgb(0, 0, 0));
+      background: rgb(255, 255, 255);
     }
   
     tr {
@@ -170,7 +170,7 @@ customers-page {
 
       &.skeleton {
         span:empty {
-          background: light-dark(rgb(243, 244, 246), rgb(12, 11, 9));
+          background: rgb(243, 244, 246);
           border-radius: 0.25rem;
           display: block;
           height: 1.5rem;

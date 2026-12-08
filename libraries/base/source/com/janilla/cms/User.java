@@ -33,8 +33,6 @@ import com.janilla.persistence.Store;
 @Store
 public interface User<ID extends Comparable<ID>> extends Document<ID> {
 
-	String name();
-
 	@Index
 	String email();
 
@@ -48,4 +46,5 @@ public interface User<ID extends Comparable<ID>> extends Document<ID> {
 	Instant resetPasswordExpiration();
 
 	Set<UserRole> roles();
+
 }

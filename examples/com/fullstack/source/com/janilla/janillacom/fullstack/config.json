@@ -63,6 +63,17 @@
 			"basePath": "/ecommercetemplate",
 			"liveDemo": true
 		},
+		"homes": {
+			"api": {
+				"cors": {
+					"headers": "",
+					"origin": ""
+				},
+				"url": "http://localhost:8080/homes/api"
+			},
+			"basePath": "/homes",
+			"liveDemo": true
+		},
 		"petclinic": {
 			"api": {
 				"cors": {
@@ -128,6 +139,12 @@
 				"url": "http://localhost:8080/ecommercetemplate/api"
 			},
 			"basePath": "/ecommercetemplate"
+		},
+		"homes": {
+			"api": {
+				"url": "http://localhost:8080/homes/api"
+			},
+			"basePath": "/homes"
 		},
 		"petclinic": {
 			"api": {

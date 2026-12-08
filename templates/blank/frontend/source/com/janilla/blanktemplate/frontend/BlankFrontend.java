@@ -45,7 +45,7 @@ import com.janilla.web.WebApp;
 
 public class BlankFrontend<C extends BlankFrontendConfig, D extends BlankDomain> extends AbstractFrontend<C, D> {
 
-	protected static final String LUCIDE_ICONS_DOWNLOAD = "https://github.com/lucide-icons/lucide/releases/download/1.14.0/lucide-icons-1.14.0.zip";
+	protected static final String LUCIDE_ICONS_DOWNLOAD = "https://github.com/lucide-icons/lucide/releases/download/1.87.0/lucide-icons-1.87.0.zip";
 
 	private static final Logger LOGGER = System.getLogger(BlankFrontend.class.getName());
 

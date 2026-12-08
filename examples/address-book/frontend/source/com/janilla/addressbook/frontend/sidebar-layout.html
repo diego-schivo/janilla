@@ -1,25 +1,10 @@
 <link rel="stylesheet" href="${basePath}/style.css" />
 <div id="sidebar">
   <h1>
-    <a href="${basePath}/about">React Router Contacts</a>
+    <a href="${basePath}/about">Janilla Contacts</a>
   </h1>
   <div>
-    <form id="search-form" role="search">
-      <input
-        aria-label="Search contacts"
-        class="${search.input.class}"
-        value="${search.input.value}"
-        id="q"
-        name="q"
-        placeholder="Search"
-        type="search"
-      />
-      <div
-        aria-hidden
-        hidden="${search.spinner.hidden}"
-        id="search-spinner">
-      </div>
-    </form>
+    <!--${search}-->
     <form method="post">
       <button type="submit">New</button>
     </form>
@@ -36,6 +21,25 @@
 <!--${contact}-->
 <!--${editContact}-->
 
+<template id="search">
+  <form id="search-form" role="search">
+    <input
+      aria-label="Search contacts"
+      class="${input.class}"
+      value="${input.value}"
+      id="q"
+      name="q"
+      placeholder="Search"
+      type="search"
+    />
+    <div
+      aria-hidden
+      hidden="${spinner.hidden}"
+      id="search-spinner">
+    </div>
+  </form>
+</template>
+
 <template id="contacts">
   <ul>
     <!--${items}-->
@@ -50,7 +54,7 @@
 
 <template id="item">
   <li>
-    <a href="${basePath}${href}" class="${class}"><!--${name}--><!--${favorite}--></a>
+    <a href="${href}" class="${class}"><!--${name}--><!--${favorite}--></a>
   </li>
 </template>
 
@@ -61,13 +65,13 @@
 <template id="favorite"><span>★</span></template>
 
 <template id="home">
-  <home-element slot="${slot}"></home-element>
+  <home-element slot="${slot}" data-time="${time}"></home-element>
 </template>
 
 <template id="contact">
-  <contact-element slot="${slot}" data-loading="${loading}" data-id="${id}"></contact-element>
+  <contact-element slot="${slot}" data-time="${time}"></contact-element>
 </template>
 
 <template id="edit-contact">
-  <edit-contact slot="${slot}" data-loading="${loading}" data-id="${id}"></edit-contact>
+  <edit-contact slot="${slot}" data-time="${time}"></edit-contact>
 </template>

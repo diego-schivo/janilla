@@ -33,4 +33,8 @@ export default class App extends WebsiteApp {
     static get templateNames() {
         return ["/base/app", "/blank/app", "/website/app", "app"];
     }
+
+    static get observedAttributes() {
+        return [];
+    }
 }

@@ -26,7 +26,10 @@ package com.janilla.frontend;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.lang.System.Logger;
+import java.lang.System.Logger.Level;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -40,6 +43,8 @@ import com.janilla.web.ResourceMap;
 
 public class DefaultIndexFactory<C extends FrontendConfig> implements IndexFactory {
 
+	private static final Logger LOGGER = System.getLogger(DefaultIndexFactory.class.getName());
+
 	protected final C config;
 
 	protected final DiFactory diFactory;
@@ -47,8 +52,6 @@ public class DefaultIndexFactory<C extends FrontendConfig> implements IndexFacto
 	protected final ResourceMap resourceMap;
 
 	protected Map<String, String> imports;
-
-	protected List<Script> scripts;
 
 	protected List<Template> templates;
 
@@ -63,17 +66,18 @@ public class DefaultIndexFactory<C extends FrontendConfig> implements IndexFacto
 		var aa = new HashMap<String, Object>();
 		putIndexInitArgs(aa);
 		var i = diFactory.newInstance(diFactory.classFor(Index.class), aa);
-//		IO.println("DefaultIndexFactory.newIndex, i=" + i);
+		LOGGER.log(Level.DEBUG, "i={0}", i);
 
 		return i;
 	}
 
 	protected void putIndexInitArgs(Map<String, Object> args) {
 		args.put("app", newApp());
+		args.put("links", links());
 		args.put("imports", imports());
 		args.put("basePath", config.basePath());
 		args.put("scripts", scripts());
-		args.put("templates", templates());
+		args.put("templates", new ArrayList<>(templates()));
 		args.put("title", config.title());
 	}
 
@@ -103,12 +107,19 @@ public class DefaultIndexFactory<C extends FrontendConfig> implements IndexFacto
 		return new LinkedHashMap<String, Object>();
 	}
 
+	protected List<Link> links() {
+		var ll = new ArrayList<Link>();
+		ll.add(new Link("stylesheet", config.basePath() + "/style.css", null));
+		return ll;
+	}
+
 	protected Map<String, String> imports() {
 		if (imports == null)
 			synchronized (this) {
 				if (imports == null) {
-					imports = new LinkedHashMap<String, String>();
-					putImports(imports);
+					var m = new LinkedHashMap<String, String>();
+					putImports(m);
+					imports = Collections.unmodifiableMap(m);
 				}
 			}
 
@@ -125,15 +136,19 @@ public class DefaultIndexFactory<C extends FrontendConfig> implements IndexFacto
 	}
 
 	protected List<Script> scripts() {
-		return new ArrayList<>();
+		var ss = new ArrayList<Script>();
+		ss.add(new Script(null, "importmap", Map.of("imports", imports())));
+		ss.add(new Script(config.basePath() + "/script.js", "module", null));
+		return ss;
 	}
 
 	protected List<Template> templates() {
 		if (templates == null)
 			synchronized (this) {
 				if (templates == null) {
-					templates = new ArrayList<Template>();
-					addTemplates(templates);
+					var tt = new ArrayList<Template>();
+					addTemplates(tt);
+					templates = Collections.unmodifiableList(tt);
 				}
 			}
 

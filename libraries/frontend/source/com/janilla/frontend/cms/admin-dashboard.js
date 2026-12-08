@@ -46,19 +46,20 @@ export default class AdminDashboard extends WebComponent {
 
     async updateDisplay() {
         document.title = "Dashboard - Janilla";
-        const a = this.shadowClosest("admin-element");
+		const a = this.shadowClosest("app-element");
+        const a2 = this.shadowClosest("admin-element");
         this.appendChild(this.interpolateDom({
             $template: "",
-            groups: a.dashboardGroups().map(g => ({
+            groups: a2.dashboardGroups().map(g => ({
                 $template: "group",
                 title: g.split(/(?=[A-Z])/).map(x => x.charAt(0).toUpperCase() + x.substring(1)).join(" "),
-                cards: Object.entries(a.customState.schema[a.customState.schema["Data"][g].type]).map(([k, v]) => {
+                cards: Object.entries(a2.customState.schema[a2.customState.schema["Data"][g].type]).map(([k, v]) => {
                     return {
 						...a.baseInput,
                         $template: "card",
                         uri: `/admin/${g === "globals" ? g : "collections"}/${k.split(/(?=[A-Z])/).map(x => x.toLowerCase()).join("-")}`,
                         text: k.split(/(?=[A-Z])/).map(x => x.charAt(0).toUpperCase() + x.substring(1)).join(" "),
-                        button: g !== "globals" && !a.isReadOnly(v.elementTypes[0]) ? {
+                        button: g !== "globals" && !a2.isReadOnly(v.elementTypes[0]) ? {
                             $template: "button",
                             type: v.elementTypes[0]
                         } : null

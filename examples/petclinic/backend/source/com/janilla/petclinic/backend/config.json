@@ -8,7 +8,7 @@
 	},
 	"basePath": "",
 	"database": {
-		"file": "~/janilla/sample-data/petclinic.db"
+		"file": "~/janilla/data/petclinic.db"
 	},
 	"httpServer": {
 		"port": 8081

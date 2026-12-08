@@ -37,35 +37,34 @@ export default class ToggleFavorite extends WebComponent {
     }
 
     static get observedAttributes() {
-        return ["data-checked"];
+        return ["data-time"];
     }
 
     connectedCallback() {
         super.connectedCallback();
-
         this.addEventListener("submit", this.handleSubmit);
     }
 
     disconnectedCallback() {
         this.removeEventListener("submit", this.handleSubmit);
-
         super.disconnectedCallback();
     }
 
     async updateDisplay() {
-        const f = this.dataset.checked !== undefined;
+		const c = history.state.contact;
         this.appendChild(this.interpolateDom({
             $template: "",
-            label: f ? "Remove from favorites" : "Add to favorites",
-            value: (!f).toString(),
-            text: f ? "★" : "☆"
+            label: c?.favorite ? "Remove from favorites" : "Add to favorites",
+            value: (!c?.favorite).toString(),
+            text: c?.favorite ? "★" : "☆"
         }));
     }
 
-    handleSubmit = event => {
+    handleSubmit = async event => {
         event.preventDefault();
         event.stopPropagation();
 
-        this.closest("contact-element").toggleFavorite(this.dataset.checked === undefined);
+        const ce = this.shadowClosest("contact-element");
+		await ce.toggleFavorite();
     }
 }

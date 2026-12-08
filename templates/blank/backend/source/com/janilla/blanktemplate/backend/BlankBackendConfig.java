@@ -29,6 +29,8 @@ import com.janilla.blanktemplate.BlankConfig;
 
 public interface BlankBackendConfig extends BackendConfig, BlankConfig {
 
+	Boolean liveDemo();
+
 	Upload upload();
 
 	interface Upload {

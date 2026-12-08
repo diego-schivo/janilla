@@ -58,7 +58,7 @@ public class DefaultResourceHandlerFactory extends AbstractHttpHandlerFactory im
 	public HttpHandler newHandler(Object input) {
 		var p = input instanceof HttpRequest r ? webAppPath(r) : null;
 		var r = resourceMap != null && p != null ? resourceMap.get(p) : null;
-//		IO.println("p=" + p + ", r=" + r);
+		LOGGER.log(Level.DEBUG, "p={0}, r={1}", p, r);
 		return r != null ? x -> {
 			handle(r, x);
 			return true;

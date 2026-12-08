@@ -31,13 +31,13 @@ import java.lang.System.Logger.Level;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 
+import com.janilla.addressbook.AddressBookDomain;
 import com.janilla.blanktemplate.frontend.BlankFrontend;
 import com.janilla.http.HttpClient;
 import com.janilla.ioc.DiFactory;
 import com.janilla.ioc.Ioc;
 import com.janilla.java.Java;
 import com.janilla.java.SimpleLogger;
-import com.janilla.addressbook.AddressBookDomain;
 import com.janilla.web.PackageResourcesProvider;
 import com.janilla.web.WebApp;
 
@@ -81,5 +81,7 @@ public class AddressBookFrontend extends BlankFrontend<AddressBookFrontendConfig
 
 		resourcesProviders.put(new PackageResourcesProvider("com.janilla.blanktemplate.frontend"), "/blank");
 		resourcesProviders.put(new PackageResourcesProvider("com.janilla.addressbook.frontend"), "");
+
+		resourcesProviders.put(diFactory.newInstance(OriginalResourcesProvider.class), "");
 	}
 }

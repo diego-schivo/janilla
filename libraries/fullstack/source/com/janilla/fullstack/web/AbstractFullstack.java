@@ -46,7 +46,9 @@ public abstract class AbstractFullstack<C extends FullstackConfig, D extends Dom
 
 	protected static Stream<Class<?>> diTypes(Class<?> class1) {
 		try {
-			return (Stream<Class<?>>) JavaInvoke.methodHandle(class1.getDeclaredMethod("diTypes")).invoke();
+			@SuppressWarnings("unchecked")
+			var tt = (Stream<Class<?>>) JavaInvoke.methodHandle(class1.getDeclaredMethod("diTypes")).invoke();
+			return tt;
 		} catch (Throwable e) {
 			throw e instanceof RuntimeException x ? x : new RuntimeException(e);
 		}

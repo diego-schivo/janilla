@@ -77,7 +77,7 @@ public class BlankBackendInvocationHandlerFactory extends DefaultInvocationHandl
 			((UserHttpExchange<?>) exchange).requireSessionEmail();
 
 		var p = webAppPath(rq);
-		if (config.liveDemo()) {
+		if (((BlankBackendConfig) config).liveDemo()) {
 			if (rq.getHeaderValue(":method").equals("GET") || userLoginLogout.contains(p))
 				;
 			else

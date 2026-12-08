@@ -1,88 +1,43 @@
-# ![RealWorld Example App](logo.png)
+# Janilla Conduit
 
-> ### [Janilla](https://janilla.com/) codebase containing real world examples (CRUD, auth, advanced patterns, etc) that adheres to the [RealWorld](https://github.com/gothinkster/realworld) spec and API.
+Janilla implementation of [RealWorld example app](https://github.com/realworld-apps/realworld) based on Janilla Blank Template.
 
+[Live Demo](https://conduit.janilla.com/) · [Report Bug](https://github.com/diego-schivo/janilla/issues) · [Request Feature](https://github.com/diego-schivo/janilla/issues)
 
-### [Demo](https://conduit.janilla.com/)&nbsp;&nbsp;&nbsp;&nbsp;[RealWorld](https://github.com/gothinkster/realworld)&nbsp;&nbsp;&nbsp;&nbsp;[Janilla](https://github.com/diego-schivo/janilla)
+---
 
+## Features
 
-This codebase was created to demonstrate a fully fledged fullstack application built with **Janilla** including CRUD operations, authentication, routing, pagination, and more.
+- Original app's functionality
+- Admin panel
 
-We've gone to great lengths to adhere to the **Janilla** community styleguides & best practices.
+## Getting Started
 
-For more information on how to this works with other frontends/backends, head over to the [RealWorld](https://github.com/gothinkster/realworld) repo.
+Follow these steps to run the project locally on your machine.
 
+### Prerequisites
 
-# How it works
+- Java (v25 or higher)
+- Maven
 
-The codebase is organized as this:
+### Installation
 
-1. `backend` is the web application implementing the [Backend Specs](https://docs.realworld.show/specifications/backend/introduction/)
-2. `frontend` is the web application implementing the [Frontend Specs](https://docs.realworld.show/specifications/frontend/templates/)
-3. `fullstack` is a single web app running both backend and frontend
-4. `testing` is a web app running end-to-end tests
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/diego-schivo/janilla.git
+   cd janilla
+   ```
 
-# Getting started
+2. **Run the app**
+   ```bash
+   mvn install -pl examples/conduit/fullstack -am
+   mvn exec:exec -pl examples/conduit/fullstack
+   ```
 
-You can view a live demo over at <https://conduit.janilla.com/>.
+Open <http://localhost:8080> in your browser to see the app.
 
-### Run the project locally
+Open <http://localhost:8080/admin>, then enter credentials demo-author@janilla.com/password to manage your data.
 
-> **_Note:_**  if you are unfamiliar with the terminal, you can set up the project in an IDE (section below).
+## License
 
-Make sure you have Java SE Platform (JDK 25) and [Apache Maven](https://maven.apache.org/install.html) installed.
-
-From the project root, run the following command to run the fullstack application:
-
-```shell
-mvn compile exec:exec -pl fullstack
-```
-
-Then open a browser and navigate to <https://localhost:8443/> (APIs use the same port 8443).
-
-> **_Note:_**  consider checking the Disable Cache checkbox in the Network tab of the Web Developer Tools.
-
-Alternatively, you can run the backend and frontend applications separately:
-
-```shell
-mvn compile exec:exec -pl backend
-```
-
-```shell
-mvn compile exec:exec -pl frontend
-```
-
-Then navigate to <https://localhost:8443/> (the API port is 8444).  
-
-If you want to change the API URL, simply edit the `configuration.properties` files located in the source package of each module.
-
-### Set up the project in an IDE
-
-[Step-by-step Video Tutorial](https://youtu.be/SwDbc8XPk-U) available on [Janilla YouTube Channel](https://www.youtube.com/@janilla).
-
-[Eclipse IDE](https://eclipseide.org/):
-
-1. download the [Eclipse Installer](https://www.eclipse.org/downloads/packages/installer)
-2. install the package for Enterprise Java and Web Developers with JRE 25
-3. launch the IDE and choose Import projects from Git (with smart import)
-4. select GitHub as the repository source, then search for `janilla-conduit fork:true` and complete the wizard
-5. open the Java class `com.janilla.conduit.fullstack.ConduitFullstack` and launch Debug as Java Application
-6. open a browser and navigate to <https://localhost:8443/>
-
-### Seed the database
-
-All project data gets stored into a file: if this file does not exist at startup, the application populates the database with random data.
-
-You can change the file location and turn off seeding by editing the `configuration.properties` file.
-
-### Testing
-
-Run the following command:
-
-```shell
-mvn compile exec:exec -pl testing
-```
-
-or launch the Java class `com.janilla.conduit.testing.ConduitTesting` from the IDE.
-
-Then navigate to <https://localhost:8443/>, select some tests and click Run, then wait for test color to change to either green (test succeeded) or red (test failed).
+Distributed under the MIT License. See `LICENSE` for more information.

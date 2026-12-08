@@ -24,6 +24,20 @@
  */
 import WebComponent from "base/web-component";
 
+const icons = ({
+    paidAmount: "banknotes",
+    pendingAmount: "clock",
+    invoiceCount: "inbox",
+    customerCount: "user-group"
+});
+
+const titles = ({
+    paidAmount: "Collected",
+    pendingAmount: "Pending",
+    invoiceCount: "Total Invoices",
+    customerCount: "Total Customers"
+});
+
 export default class SingleCard extends WebComponent {
 
     static get moduleUrl() {
@@ -34,24 +48,18 @@ export default class SingleCard extends WebComponent {
         return ["single-card"];
     }
 
-    constructor() {
-        super();
-        this.attachShadow({ mode: "open" });
+    static get observedAttributes() {
+        return ["data-name", "data-time"];
     }
 
     async updateDisplay() {
-        const a = this.shadowClosest("app-element");
-        const x = ({
-            collected: "banknotes",
-            pending: "clock",
-            invoices: "inbox",
-            customers: "user-group"
-        })[this.dataset.type];
-        this.shadowRoot.appendChild(this.interpolateDom({
-            ...a.baseInput,
+        const hs = history.state;
+        this.appendChild(this.interpolateDom({
             $template: "",
-            ...this.dataset,
-            icon: x
+            icon: icons[this.dataset.name],
+            title: titles[this.dataset.name],
+            type: ["paidAmount", "pendingAmount"].includes(this.dataset.name) ? "amount" : null,
+            value: hs.cards?.[this.dataset.name]
         }));
     }
 }

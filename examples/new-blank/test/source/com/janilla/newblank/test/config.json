@@ -3,7 +3,7 @@
 		"url": "http://localhost:8080/api"
 	},
 	"database": {
-		"file": "~/janilla/sample-data/new-blank-test.db"
+		"file": "~/janilla/data/new-blank-test.db"
 	},
 	"httpServer": {
 		"port": 8080

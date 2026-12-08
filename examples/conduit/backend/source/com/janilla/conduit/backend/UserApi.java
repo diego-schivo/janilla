@@ -39,14 +39,16 @@ import com.janilla.backend.cms.UserHttpExchange;
 import com.janilla.backend.persistence.Persistence;
 import com.janilla.backend.web.BackendConfig;
 import com.janilla.blanktemplate.BlankDomain;
+import com.janilla.blanktemplate.backend.BlankBackendConfig;
 import com.janilla.blanktemplate.backend.BlankUserApi;
 import com.janilla.cms.User;
+import com.janilla.conduit.ConduitUser;
 import com.janilla.http.HttpExchange;
 import com.janilla.ioc.DiFactory;
-import com.janilla.java.Scope;
 import com.janilla.java.Converter;
 import com.janilla.java.Copier;
 import com.janilla.java.Direction;
+import com.janilla.java.Scope;
 import com.janilla.json.Jwt;
 import com.janilla.web.Handle;
 
@@ -107,7 +109,7 @@ class UserApi extends BlankUserApi {
 			v.isSafe("password", u.password);
 		v.orThrow();
 
-		if (config.liveDemo()) {
+		if (((BlankBackendConfig) config).liveDemo()) {
 			var c = userCrud().count();
 			if (c >= 1000)
 				throw new ValidationException("existing users", "are too many (" + c + ")");
@@ -132,7 +134,7 @@ class UserApi extends BlankUserApi {
 		var u = update.user;
 		var v = diFactory.newInstance(diFactory.classFor(Validation.class));
 		if (u.username != null && !u.username.isBlank() && v.isSafe("username", u.username)
-				&& !u.username.equals(user().name())) {
+				&& !u.username.equals(user().username())) {
 			var x = userCrud().read(userCrud().find("username", new Object[] { u.username }));
 			v.hasNotBeenTaken("username", x);
 		}
@@ -184,8 +186,8 @@ class UserApi extends BlankUserApi {
 		return copier.copy(Map.of("hash", f.formatHex(h), "salt", f.formatHex(s)), user);
 	}
 
-	protected User<?> user() {
-		return ((UserHttpExchange<?>) HttpExchange.SCOPED.get()).sessionUser();
+	protected ConduitUser user() {
+		return (ConduitUser) ((UserHttpExchange<?>) HttpExchange.SCOPED.get()).sessionUser();
 	}
 
 	@SuppressWarnings("unchecked")

@@ -22,7 +22,6 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-import AcmeDashboard from "acme-dashboard";
 import AcmeLogo from "acme-logo";
 import Admin from "blank/admin";
 import AdminArray from "cms/admin-array";
@@ -85,7 +84,6 @@ import SingleCard from "single-card";
 import Toaster from "base/toaster";
 import WelcomePage from "welcome-page";
 
-customElements.define("acme-dashboard", AcmeDashboard);
 customElements.define("acme-logo", AcmeLogo);
 customElements.define("admin-array", AdminArray);
 customElements.define("admin-bar", AdminBar);

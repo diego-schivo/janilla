@@ -24,6 +24,8 @@
  */
 package com.janilla.web;
 
+import java.lang.System.Logger;
+import java.lang.System.Logger.Level;
 import java.util.ArrayList;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -35,6 +37,8 @@ public class HtmlRenderer<T> extends Renderer<T> {
 			String.join("|", "[\\w-]+=\"([^\"]*?\\$\\{.*?\\}.*?)\"", "<!--(\\$\\{.*?\\})-->", "(\\$\\{.*?\\})"));
 
 	protected static final Pattern PLACEHOLDER = Pattern.compile("\\$\\{(.*?)\\}");
+
+	private static final Logger LOGGER = System.getLogger(HtmlRenderer.class.getName());
 
 	protected final HtmlEvaluator evaluator;
 
@@ -48,7 +52,8 @@ public class HtmlRenderer<T> extends Renderer<T> {
 		return ATTRIBUTE_COMMENT_TEXT.matcher(in1).replaceAll(mr1 -> {
 			var i = IntStream.rangeClosed(1, mr1.groupCount()).filter(x -> mr1.group(x) != null).findFirst().getAsInt();
 			var in2 = mr1.group(i);
-//			IO.println(x.group() + " " + i);
+			LOGGER.log(Level.DEBUG, "i={0}, in2={1}", i, in2);
+
 			var av = new AnnotatedValue(null, value);
 			var oo = new ArrayList<>();
 			var s = PLACEHOLDER.matcher(in2).replaceAll(mr2 -> {
@@ -58,15 +63,21 @@ public class HtmlRenderer<T> extends Renderer<T> {
 							.replace("\"", "&quot;");
 				return Matcher.quoteReplacement(x);
 			});
+			LOGGER.log(Level.DEBUG, "oo={0}, s={1}", oo, s);
+
 //			IO.println(s2);
 			if (i == 1) {
 				var g = mr1.group();
 				var g1 = mr1.group(1);
-				if (oo.size() == 1 && oo.getFirst() instanceof Boolean b) {
-					if (!b)
+				if (oo.size() == 1) {
+					if (oo.getFirst() == null)
 						return "";
-					if (g1.startsWith("${") && g1.indexOf("}") == g1.length() - 1)
-						s = "";
+					if (oo.getFirst() instanceof Boolean b) {
+						if (!b)
+							return "";
+						if (g1.startsWith("${") && g1.indexOf("}") == g1.length() - 1)
+							s = "";
+					}
 				}
 				var o = mr1.start(1) - mr1.start();
 				s = g.substring(0, o) + s + g.substring(o + g1.length());

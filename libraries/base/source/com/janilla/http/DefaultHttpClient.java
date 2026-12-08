@@ -27,12 +27,15 @@ package com.janilla.http;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.lang.System.Logger;
+import java.lang.System.Logger.Level;
 import java.net.InetSocketAddress;
 import java.nio.ByteBuffer;
 import java.nio.channels.Channels;
 import java.nio.channels.ReadableByteChannel;
 import java.nio.channels.SocketChannel;
 import java.security.GeneralSecurityException;
+import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -45,6 +48,8 @@ import com.janilla.net.SimpleTransfer;
 import com.janilla.net.Transfer;
 
 public class DefaultHttpClient implements HttpClient {
+
+	private static final Logger LOGGER = System.getLogger(DefaultHttpClient.class.getName());
 
 	public static SSLContext sslContext(String protocol) {
 		try {
@@ -69,7 +74,8 @@ public class DefaultHttpClient implements HttpClient {
 
 	@Override
 	public <R> R send(HttpRequest request, Function<HttpResponse, R> function) {
-//		IO.println("DefaultHttpClient.send, " + request.getHeaderValue(":method") + " " + request.getUri());
+		LOGGER.log(Level.INFO, "{0} {1}", request.getHeaderValue(":method"), request.getUri());
+
 		try (var ch = SocketChannel.open()) {
 			{
 				var a = request.getHeaderValue(":authority");
@@ -78,21 +84,32 @@ public class DefaultHttpClient implements HttpClient {
 
 				var i = a.indexOf(':');
 				var h = i != -1 ? a.substring(0, i) : a;
-				var p = i != -1 ? Integer.parseInt(a.substring(i + 1)) : (a.startsWith("https:") ? 443 : 80);
-//				IO.println("DefaultHttpClient.send, h=" + h + ", p=" + p);
+				var p = i != -1 ? Integer.parseInt(a.substring(i + 1))
+						: (request.getHeaderValue(":scheme").equals("https") ? 443 : 80);
+				LOGGER.log(Level.DEBUG, "h={0}, p={1}", h, p);
 				ch.connect(new InetSocketAddress(h, p));
 			}
 
 			Transfer t;
-			if (sslContext != null) {
-				var en = sslContext.createSSLEngine();
-				en.setUseClientMode(true);
-				var pp = en.getSSLParameters();
-				pp.setApplicationProtocols(new String[] { "h2" });
-				en.setSSLParameters(pp);
-				t = new SecureTransfer(ch, en);
-			} else
-				t = new SimpleTransfer(ch);
+			{
+				SSLContext c;
+				try {
+					c = sslContext != null ? sslContext
+							: request.getHeaderValue(":scheme").equals("https") ? SSLContext.getDefault() : null;
+				} catch (NoSuchAlgorithmException e) {
+					throw new RuntimeException(e);
+				}
+
+				if (c != null) {
+					var en = c.createSSLEngine();
+					en.setUseClientMode(true);
+					var pp = en.getSSLParameters();
+					pp.setApplicationProtocols(new String[] { "h2" });
+					en.setSSLParameters(pp);
+					t = new SecureTransfer(ch, en);
+				} else
+					t = new SimpleTransfer(ch);
+			}
 
 			FrameTransfer t2;
 			var rs = new DefaultHttpResponse();

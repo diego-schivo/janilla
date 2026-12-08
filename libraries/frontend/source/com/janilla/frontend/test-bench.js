@@ -27,6 +27,10 @@ import tests from "/tests.js";
 
 export default class TestBench extends WebComponent {
 
+    static get moduleUrl() {
+        return import.meta.url;
+    }
+
     static get templateNames() {
         return ["test-bench"];
     }

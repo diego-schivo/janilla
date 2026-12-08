@@ -24,10 +24,6 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-:root {
-  color-scheme: light dark;
-}
-
 html {
   box-sizing: border-box;
 }
@@ -55,7 +51,7 @@ body {
   height: 100%;
   margin: 0;
   line-height: 1.5;
-  color: light-dark(#121212, #ededed);
+  color: #121212;
 }
 textarea,
 input,
@@ -66,12 +62,12 @@ button {
   border-radius: 8px;
   padding: 0.5rem 0.75rem;
   box-shadow: 0 0px 1px hsla(0, 0%, 0%, 0.2), 0 1px 2px hsla(0, 0%, 0%, 0.2);
-  background-color: light-dark(white, black);
+  background-color: white;
   line-height: 1.5;
   margin: 0;
 }
 button {
-  color: light-dark(#3992ff, #c66d00);
+  color: #3992ff;
   font-weight: 500;
 }
 
@@ -103,15 +99,15 @@ button:active {
   padding: 0;
 }
 #contact h1 form button[value="true"] {
-  color: light-dark(#a4a4a4, #5b5b5b);
+  color: #a4a4a4;
 }
 #contact h1 form button[value="true"]:hover,
 #contact h1 form button[value="false"] {
-  color: light-dark(#eeb004, #114ffb);
+  color: #eeb004;
 }
 
 form[action$="destroy"] button {
-  color: light-dark(#f44250, #0bbdaf);
+  color: #f44250;
 }
 
 .sr-only {
@@ -127,15 +123,21 @@ form[action$="destroy"] button {
 }
 
 /*body {*/
-sidebar-layout {
+app-element {
   display: flex;
   height: 100%;
   width: 100%;
 }
 
+address-book,
+sidebar-layout {
+	display: flex;
+	flex: 1 0 0;
+}
+
 #sidebar {
   width: 22rem;
-  background-color: light-dark(#f7f7f7, #080808);
+  background-color: #f7f7f7;
   border-right: solid 1px #e3e3e3;
   display: flex;
   flex-direction: column;
@@ -159,7 +161,7 @@ sidebar-layout {
 }
 
 #sidebar h1 a {
-  color: light-dark(#3992ff, #c66d00);
+  color: #3992ff;
   text-decoration: none;
 }
 
@@ -229,14 +231,14 @@ sidebar-layout {
 
 #sidebar nav a span {
   float: right;
-  color: light-dark(#eeb004, #114ffb);
+  color: #eeb004;
 }
 #sidebar nav a.active span {
   color: inherit;
 }
 
 i {
-  color: light-dark(#818181, #7e7e7e);
+  color: #818181;
 }
 #sidebar nav .active i {
   color: inherit;
@@ -268,12 +270,12 @@ i {
 }
 
 #sidebar nav a:hover {
-  background: light-dark(#e3e3e3, #1c1c1c);
+  background: #e3e3e3;
 }
 
 #sidebar nav a.active {
   background: hsl(224, 98%, 58%);
-  color: light-dark(white, black);
+  color: white;
 }
 
 #sidebar nav a.pending {
@@ -283,13 +285,13 @@ i {
 
 @keyframes progress {
   0% {
-    background: light-dark(#e3e3e3, #1c1c1c);
+    background: #e3e3e3;
   }
   50% {
     background: hsla(224, 98%, 58%, 0.5);
   }
   100% {
-    background: light-dark(#e3e3e3, #1c1c1c);
+    background: #e3e3e3;
   }
 }
 
@@ -333,7 +335,7 @@ i {
 #contact a[href*="twitter"] {
   display: flex;
   font-size: 1.5rem;
-  color: light-dark(#3992ff, #c66d00);
+  color: #3992ff;
   text-decoration: none;
 }
 #contact a[href*="twitter"]:hover {
@@ -343,7 +345,7 @@ i {
 #contact img {
   width: 12rem;
   height: 12rem;
-  background: light-dark(#c8c8c8, #373737);
+  background: #c8c8c8;
   margin-right: 2rem;
   border-radius: 1.5rem;
   object-fit: cover;
@@ -411,7 +413,7 @@ i {
 #index-page {
   margin: 2rem auto;
   text-align: center;
-  color: light-dark(#818181, #7e7e7e);
+  color: #818181;
 }
 
 #index-page a {
@@ -419,7 +421,7 @@ i {
 }
 
 #index-page a:hover {
-  color: light-dark(#121212, #ededed);
+  color: #121212;
 }
 
 #index-page:before {

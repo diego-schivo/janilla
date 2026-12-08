@@ -37,176 +37,185 @@ export default class SidebarLayout extends WebComponent {
     }
 
     static get observedAttributes() {
-        return ["data-href", "data-loading", "data-pending", "slot"];
+        return ["data-time", "slot"];
     }
 
     constructor() {
         super();
-
         this.attachShadow({ mode: "open" });
     }
 
     connectedCallback() {
         super.connectedCallback();
-
-        this.shadowRoot.addEventListener("submit", this.handleSubmit);
+        this.shadowRoot.addEventListener("click", this.handleClick);
         this.shadowRoot.addEventListener("input", this.handleInput);
+        this.shadowRoot.addEventListener("submit", this.handleSubmit);
     }
 
     disconnectedCallback() {
-        this.shadowRoot.removeEventListener("submit", this.handleSubmit);
+        this.shadowRoot.removeEventListener("click", this.handleClick);
         this.shadowRoot.removeEventListener("input", this.handleInput);
-
+        this.shadowRoot.removeEventListener("submit", this.handleSubmit);
         super.disconnectedCallback();
     }
 
     async updateDisplay() {
-        if (this.slot) {
-            let hs = history.state;
-            const a = this.closest("app-element");
+        if (!this.slot)
+            return;
 
-            if (!Object.hasOwn(hs, "contacts"))
-                history.replaceState(hs = {
-                    ...hs,
-                    contacts: a.serverState.contacts
-                }, "");
+        let hs = history.state;
+        const ae = this.shadowClosest("app-element");
+        if (!hs.contacts && ae.serverState.contacts)
+            history.replaceState(hs = {
+                ...hs,
+                contacts: ae.serverState.contacts
+            }, "");
 
-            if (!Object.hasOwn(hs, "contact"))
-                history.replaceState(hs = {
-                    ...hs,
-                    contact: a.serverState.contact
-                }, "");
+        if (!hs.contact && ae.serverState.contact)
+            history.replaceState(hs = {
+                ...hs,
+                contact: ae.serverState.contact
+            }, "");
 
-            const p = a.currentPath;
-            const c = p.match(/\/contacts\/([^/]+)(\/edit)?/);
-            const q = new URLSearchParams(location.search).get("q");
-            const o = {
-                ...a.baseInput,
-                $template: "",
-                search: (() => {
-                    const l = q && this.dataset.loading != null;
-                    return {
-                        input: {
-                            class: l ? "loading" : null,
-                            value: q
-                        },
-                        spinner: { hidden: !l }
-                    };
-                })(),
-                contacts: {
-                    $template: hs.contacts?.length ? "contacts" : "no-contacts",
-                    items: hs.contacts?.map(x => ({
-                        $template: "item",
-                        ...x,
-                        href: (() => {
-                            const u = new URL(`${a.customEnv.basePath}/contacts/${x.id}`, location.href);
-                            if (q)
-                                u.searchParams.append("q", q);
-                            return u.pathname + u.search;
-                        })(),
-                        class: x.id === hs.contact?.id ? "active"
-                            : (p + "/").startsWith(`/contacts/${x.id}/`) ? "pending" : null,
-                        name: {
-                            $template: x.full ? "name" : "no-name",
-                            ...x
-                        },
-                        favorite: x.favorite ? { $template: "favorite" } : null
-                    }))
+        const s = this.customState;
+        {
+            const p = ae.currentPath;
+            const m = p.match(/\/contacts\/([^/]+)(\/edit)?/);
+            s.id = m?.[1];
+            s.edit = m?.[2];
+
+            const pp = new URLSearchParams(location.search);
+            s.q = pp.get("q");
+        }
+
+        const f = this.interpolateDom({
+            ...ae.baseInput,
+            $template: "",
+            search: {
+                $template: "search",
+                input: {
+                    class: s.q != hs.q ? "loading" : null,
+                    value: s.q
                 },
-                home: {
-                    $template: "home",
-                    slot: !(c && hs.contact) ? "content" : null
-                },
-                contact: (() => {
-                    const x = {
-                        $template: "contact",
-                        slot: c && !c[2] ? (hs.contact ? "content" : "new-content") : null
-                    };
-                    if (x.slot) {
-                        x.id = c[1];
-                        x.loading = x.id != hs.contact?.id;
-                    }
-                    return x;
-                })(),
-                editContact: (() => {
-                    const x = {
-                        $template: "edit-contact",
-                        slot: c && c[2] ? (hs.contact ? "content" : "new-content") : null
-                    };
-                    if (x.slot) {
-                        x.id = c[1];
-                        x.loading = x.id != hs.contact?.id;
-                    }
-                    return x;
-                })()
-            };
-            o.detail = { class: ["contact", "editContact"].some(x => o[x].loading) ? "loading" : null };
-
-            const df = this.interpolateDom(o);
-            this.shadowRoot.append(...df.querySelectorAll("link, #sidebar, #detail"));
-            this.appendChild(df);
-
-            if (!hs.contacts) {
-                const u = new URL(`${a.customEnv.apiUrl}/contacts`, location.href);
-                if (q)
-                    u.searchParams.append("query", q);
-                const cc = (await (await fetch(u)).json()).elements;
-
-                history.replaceState({
-                    ...history.state,
-                    contacts: cc
-                }, "");
-
-                a.navigateTo();
+                spinner: { hidden: s.q == hs.q }
+            },
+            contacts: {
+                $template: hs.contacts?.length ? "contacts" : "no-contacts",
+                items: hs.contacts?.map(x => ({
+                    $template: "item",
+                    ...x,
+                    href: `${ae.customEnv.basePath}/contacts/${x.id}`,
+                    class: x.id == hs.contact?.id ? "active"
+                        : x.id == s.id ? "pending" : null,
+                    name: {
+                        $template: x.full ? "name" : "no-name",
+                        ...x
+                    },
+                    favorite: x.favorite ? { $template: "favorite" } : null
+                }))
+            },
+            detail: { class: s.id && s.id != hs.contact?.id ? "loading" : null },
+            home: {
+                $template: "home",
+                slot: !hs.contact || !s.id ? "content" : null,
+                time: new Date().getTime()
+            },
+            contact: {
+                $template: "contact",
+                slot: s.id && !s.edit ? (hs.contact ? "content" : "new-content") : null,
+                time: new Date().getTime()
+            },
+            editContact: {
+                $template: "edit-contact",
+                slot: s.id && s.edit ? (hs.contact ? "content" : "new-content") : null,
+                time: new Date().getTime()
             }
-        } else
-            history.replaceState(Object.fromEntries(Object.entries(history.state)
-                .filter(([k, _]) => k !== "contacts")), "");
+        });
+        this.shadowRoot.append(...f.querySelectorAll("link, #sidebar, #detail"));
+        this.appendChild(f);
+
+        if (!hs.contacts || hs.contactsDirty || s.q != hs.q) {
+            const u = new URL(`${ae.customEnv.apiUrl}/contacts`, location.href);
+            if (s.q)
+                u.searchParams.append("search", s.q);
+            const j = await (await fetch(u)).json();
+
+            history.replaceState(hs = {
+                ...history.state,
+                contacts: j.elements,
+                contactsDirty: undefined,
+                q: s.q
+            }, "");
+            ae.navigateTo();
+        }
+    }
+
+    handleClick = event => {
+        const el = event.target.closest("a");
+        if (!el)
+            return;
+
+        event.preventDefault();
+
+        const ae = this.shadowClosest("app-element");
+		const hs = history.state;
+        ae.navigateTo(el.href, {
+			contacts: hs.contacts,
+			contact: hs.contact
+		});
     }
 
     handleInput = event => {
         const el = event.target.closest("#q");
-        if (el) {
-            const q = el.value;
-            const q0 = new URLSearchParams(location.search).get("q");
-            if (q != q0) {
-                if (typeof this.inputTimeout === "number")
-                    clearTimeout(this.inputTimeout);
-                this.inputTimeout = setTimeout(() => {
-                    delete this.customState.contacts;
-                    const u = new URL(location.href);
-                    u.searchParams.set("q", q);
-                    if (!q0)
-                        history.pushState(history.state, "", u.pathname + u.search);
-                    else
-                        history.replaceState(history.state, "", u.pathname + u.search);
-                    dispatchEvent(new CustomEvent("popstate"));
-                }, 500);
-            }
+        if (!el)
+            return;
+
+        const s = this.customState;
+        if (typeof s.timeout == "number") {
+            clearTimeout(s.timeout);
+            s.timeout = undefined;
         }
+
+        const q1 = new URLSearchParams(location.search).get("q");
+        const q2 = el.value;
+        if (q1 == q2)
+            return;
+
+        s.timeout = setTimeout(() => {
+			const ae = this.shadowClosest("app-element");
+            const u = new URL(ae.customEnv.basePath + "/", location.href);
+            u.searchParams.set("q", q2);
+            history[q1 ? "replaceState" : "pushState"](history.state, "", u.pathname + u.search);
+
+            ae.navigateTo();
+        }, 500);
     }
 
     handleSubmit = async event => {
         const el = event.target.closest("#sidebar");
-        if (el) {
-            event.preventDefault();
-            event.stopPropagation();
-            const a = this.closest("app-element");
-            const r = await fetch(`${a.customEnv.apiUrl}/contacts`, {
-                method: "POST",
-                headers: { "content-type": "application/json" },
-                body: JSON.stringify({})
+        if (!el)
+            return;
+
+        event.preventDefault();
+        event.stopPropagation();
+
+        const ae = this.shadowClosest("app-element");
+        const r = await fetch(`${ae.customEnv.apiUrl}/contacts`, {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({})
+        });
+
+        if (r.ok) {
+            const j = await r.json();
+            ae.navigateTo(`${ae.customEnv.basePath}/contacts/${j.id}/edit`, {
+                ...history.state,
+                contact: j,
+                contactsDirty: true
             });
-            if (r.ok) {
-                const c = await r.json();
-                delete this.customState.contacts;
-                history.pushState({
-                    ...history.state,
-                    contact: c
-                }, "", `${a.customEnv.basePath}/contacts/${c.id}/edit`);
-                dispatchEvent(new CustomEvent("popstate"));
-            } else
-                alert(await r.text());
+        } else {
+            const t = await r.text();
+            alert(t);
         }
     }
 }

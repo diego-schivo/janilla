@@ -29,13 +29,13 @@ import java.lang.System.Logger.Level;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 
+import com.janilla.acmedashboard.AcmeDashboardDomain;
 import com.janilla.blanktemplate.frontend.BlankFrontend;
 import com.janilla.http.HttpClient;
 import com.janilla.ioc.DiFactory;
 import com.janilla.ioc.Ioc;
 import com.janilla.java.Java;
 import com.janilla.java.SimpleLogger;
-import com.janilla.acmedashboard.AcmeDashboardDomain;
 import com.janilla.web.PackageResourcesProvider;
 import com.janilla.web.WebApp;
 
@@ -79,5 +79,7 @@ public class AcmeDashboardFrontend extends BlankFrontend<AcmeDashboardFrontendCo
 
 		resourcesProviders.put(new PackageResourcesProvider("com.janilla.blanktemplate.frontend"), "/blank");
 		resourcesProviders.put(new PackageResourcesProvider("com.janilla.acmedashboard.frontend"), "");
+
+		resourcesProviders.put(diFactory.newInstance(OriginalResourcesProvider.class), "");
 	}
 }

@@ -3,38 +3,68 @@
 
 # Janilla
 
-### What it does
+Zero-dependency headless CMS inspired by [Payload](https://payloadcms.com/), built for Plain Java and Vanilla JS rich-content apps.
 
-This zero-dependencies Java library collection provides a [solution stack](https://en.wikipedia.org/wiki/Solution_stack) to develop web applications and more.
+[Official Website](https://janilla.com/) · [Report Bug](https://github.com/diego-schivo/janilla/issues) · [Request Feature](https://github.com/diego-schivo/janilla/discussions)
 
-### Why it is useful
+---
 
-Janilla aims to facilitate creating lightweight, overengineering-free web applications that are straightforward to write, clean to read and easy to debug.
- 
-If you are familiar with modern [Java SE](https://docs.oracle.com/en/java/javase/25/index.html) and [MDN Web Docs](https://developer.mozilla.org/), then you already have most of the skills you need to start your new project with Janilla.
+## Features
 
-### How you can get started
+- Completely free and open-source
+- Versions and drafts
+- Block-based layout builder
+- Customizable Vanilla JS admin
 
-You can add Janilla libraries as dependencies to your project by copy/pasting the snippets from [Maven Central](https://central.sonatype.com/namespace/com.janilla).
+## Tech Stack
 
-We provide several example applications showing how to use the stack: 
+- **Frontend:** Plain Java, Vanilla JS, HTML, CSS
+- **Backend:** Plain Java
+- **Database:** Plain Java rewrite of SQLite
 
-- [TodoMVC implementation](https://github.com/diego-schivo/janilla/tree/main/examples/todomvc)
-- [Spring Petclinic porting](https://github.com/diego-schivo/janilla/tree/main/examples/petclinic)
-- [React Router Address Book Tutorial porting](https://github.com/diego-schivo/janilla/tree/main/examples/address-book)
-- [Next.js App Router Course porting](https://github.com/diego-schivo/janilla/tree/main/examples/acme-dashboard)
-- [RealWorld Conduit implementation](https://github.com/diego-schivo/janilla/tree/main/examples/conduit)
-- [Payload Blank Template porting](https://github.com/diego-schivo/janilla/tree/main/templates/blank)
-- [Payload Website Template porting](https://github.com/diego-schivo/janilla/tree/main/templates/website)
-- [Payload Ecommerce Template porting](https://github.com/diego-schivo/janilla/tree/main/templates/ecommerce)
-- [Janilla.com website](https://github.com/diego-schivo/janilla/tree/main/examples/com)
+## Getting Started
 
-### Where you can get help
+Follow these steps to run the project locally on your machine.
 
-Please visit [www.janilla.com](https://janilla.com/) for more information.
+### Prerequisites
 
-You can use [GitHub Issues](https://github.com/diego-schivo/janilla/issues) to give or receive feedback.
+- Java (v25 or higher)
+- Maven
 
-### Who maintains and contributes to Janilla
+### Installation
 
-Janilla was created and is actively developed by [Diego Schivo](https://github.com/diego-schivo).
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/diego-schivo/janilla.git
+   cd janilla
+   ```
+
+2. **Install modules**
+   ```bash
+   mvn install
+   ```
+
+3. **Create a new app**
+   ```bash
+   mvn exec:exec -pl tools/create-example
+   ```
+
+4. **Run the app**
+   ```bash
+   mvn install -pl examples/foo-bar/fullstack -am
+   mvn exec:exec -pl examples/foo-bar/fullstack
+   ```
+
+Open <http://localhost:8080> in your browser to see the app.
+
+## Contributing
+
+1. Fork the Project
+2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the Branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+## License
+
+Distributed under the GNU General Public License v2.0 only with the Classpath 2.0 linking exception. See `LICENSE` and `ADDITIONAL_LICENSE_INFO` for more information.

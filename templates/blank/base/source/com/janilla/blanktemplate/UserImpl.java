@@ -31,7 +31,7 @@ import com.janilla.cms.DocumentStatus;
 import com.janilla.cms.User;
 import com.janilla.cms.UserRole;
 
-record UserImpl(Long id, String name, String email, String salt, String hash, String resetPasswordToken,
+record UserImpl(Long id, String email, String salt, String hash, String resetPasswordToken,
 		Instant resetPasswordExpiration, Set<UserRole> roles, Instant createdAt, Instant updatedAt,
 		DocumentStatus documentStatus, Instant publishedAt) implements User<Long> {
 }

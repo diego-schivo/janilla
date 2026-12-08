@@ -37,76 +37,88 @@ export default class EditContact extends WebComponent {
     }
 
     static get observedAttributes() {
-        return ["data-id", "data-loading", "slot"];
+        return ["data-time", "slot"];
     }
 
     connectedCallback() {
         super.connectedCallback();
-
-        this.addEventListener("submit", this.handleSubmit);
         this.addEventListener("click", this.handleClick);
+        this.addEventListener("submit", this.handleSubmit);
     }
 
     disconnectedCallback() {
-        this.removeEventListener("submit", this.handleSubmit);
         this.removeEventListener("click", this.handleClick);
-
+        this.removeEventListener("submit", this.handleSubmit);
         super.disconnectedCallback();
     }
 
     async updateDisplay() {
-        if (this.slot) {
-            let hs = history.state;
-            const a = this.closest("app-element");
-
-            if (!Object.hasOwn(hs, "contact"))
+        let hs = history.state;
+        if (!this.slot) {
+            /*
+            if (hs.contact)
                 history.replaceState(hs = {
                     ...hs,
-                    contact: a.serverState.contact
+                    contact: undefined
                 }, "");
+            */
+            return;
+        }
 
-            this.appendChild(this.interpolateDom({
-                $template: "",
-                ...hs.contact
-            }));
+        const ae = this.shadowClosest("app-element");
+        if (!hs.contact && ae.serverState.contact)
+            history.replaceState(hs = {
+                ...hs,
+                contact: ae.serverState.contact
+            }, "");
 
-            if (!hs.contact || this.dataset.id != hs.contact.id) {
-                const c = await (await fetch(`${a.customEnv.apiUrl}/contacts/${this.dataset.id}`)).json();
+        this.appendChild(this.interpolateDom({
+            $template: "",
+            ...hs.contact
+        }));
 
-                history.replaceState({
-                    ...history.state,
-                    contact: c
-                }, "");
+        const sl = this.shadowClosest("sidebar-layout");
+        if (sl.customState.id != hs.contact?.id) {
+            const j = await (await fetch(`${ae.customEnv.apiUrl}/contacts/${sl.customState.id}`)).json();
 
-                a.navigateTo();
-            }
-        } else
-            history.replaceState(Object.fromEntries(Object.entries(history.state)
-                .filter(([k, _]) => k !== "contact")), "");
+            history.replaceState(hs = {
+                ...history.state,
+                contact: j
+            }, "");
+            ae.navigateTo();
+        }
     }
 
     handleClick = event => {
-        if (event.target.matches('[type="button"]')) {
-            event.stopPropagation();
-            history.back();
-        }
+        if (!event.target.matches('[type="button"]'))
+            return;
+
+        event.stopPropagation();
+        history.back();
     }
 
     handleSubmit = async event => {
         event.preventDefault();
         event.stopPropagation();
 
+        const ae = this.shadowClosest("app-element");
         const hs = history.state;
-        const a = this.closest("app-element");
-
-        const r = await fetch(`${a.customEnv.apiUrl}/contacts/${hs.contact.id}`, {
+        const r = await fetch(`${ae.customEnv.apiUrl}/contacts/${hs.contact.id}`, {
             method: "PUT",
             headers: { "content-type": "application/json" },
             body: JSON.stringify(Object.fromEntries(new FormData(event.target)))
         });
-        if (r.ok)
-            a.navigateTo(new URL(`${a.customEnv.basePath}/contacts/${hs.contact.id}`, location.href));
-        else
-            alert(await r.text());
+        if (r.ok) {
+            const u = new URL(`${ae.customEnv.basePath}/contacts/${hs.contact.id}`, location.href);
+            const j = await r.json();
+            ae.navigateTo(u, {
+                ...history.state,
+                contact: j,
+                contactsDirty: true
+            });
+        } else {
+            const t = await r.text();
+            alert(t);
+        }
     }
 }

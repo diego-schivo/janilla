@@ -38,6 +38,12 @@
 			},
 			"basePath": "/ecommercetemplate"
 		},
+		"homes": {
+			"api": {
+				"url": "http://localhost:8081/homes/api"
+			},
+			"basePath": "/homes"
+		},
 		"petclinic": {
 			"api": {
 				"url": "http://localhost:8081/petclinic/api"

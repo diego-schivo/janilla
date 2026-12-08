@@ -35,14 +35,13 @@ export default class WelcomePage extends WebComponent {
     }
 
     static get observedAttributes() {
-        return ["slot"];
+        return [];
     }
 
     async updateDisplay() {
-        const a = this.shadowClosest("app-element");
-
+        const ae = this.shadowClosest("app-element");
         this.appendChild(this.interpolateDom({
-            ...a.baseInput,
+            ...ae.baseInput,
             $template: ""
         }));
     }

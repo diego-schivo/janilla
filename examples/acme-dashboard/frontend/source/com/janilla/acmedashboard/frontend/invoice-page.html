@@ -30,7 +30,7 @@
   </section>
   <section>
     <a href="/dashboard/invoices" class="secondary-button">Cancel</a>
-    <button class="primary-button" aria-disabled="false">${title}</button>
+    <!--${button}-->
   </section>
 </form>
 
@@ -45,4 +45,8 @@
       <invoice-status data-value="${value}"></invoice-status>
     </label>
   </li>
+</template>
+
+<template id="button">
+  <button class="primary-button" aria-disabled="false">${text}</button>
 </template>

@@ -1,0 +1,20 @@
+<template id="site">
+  <main>
+    <a href="${basePath}/">
+      <header class="brand-name">
+        <img class="brand-logo" src="${basePath}/public/logo.svg" alt="logo" aria-hidden="true" loading="lazy" />
+      </header>
+    </a>
+    <section class="content">
+      <!--${content}-->
+    </section>
+  </main>
+</template>
+
+<template id="home">
+  <home-element></home-element>
+</template>
+
+<template id="details">
+  <details-element data-id="${id}"></details-element>
+</template>

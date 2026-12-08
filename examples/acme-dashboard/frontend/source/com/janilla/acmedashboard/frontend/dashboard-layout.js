@@ -35,42 +35,27 @@ export default class DashboardLayout extends WebComponent {
     }
 
     static get observedAttributes() {
-        return ["data-uri", "slot"];
-    }
-
-    constructor() {
-        super();
-        this.attachShadow({ mode: "open" });
+        return ["data-time"];
     }
 
     async updateDisplay() {
-        const a = this.shadowClosest("app-element");
-        const p = a.currentPath;
-        const pp = new URLSearchParams(location.search);
-        const f = this.interpolateDom({
-			...a.baseInput,
+        const ae = this.shadowClosest("app-element");
+        const p = ae.currentPath;
+        this.appendChild(this.interpolateDom({
+            ...ae.baseInput,
             $template: "",
-            dashboard: {
+            dashboard: p === "/dashboard" ? {
                 $template: "dashboard",
-                slot: p === "/dashboard" ? "content" : null
-            },
-            invoices: (() => {
-                const nn = p.split("/");
-                const x = {
-                    $template: "invoices",
-                    slot: nn[1] === "dashboard" && nn[2] === "invoices" ? "content" : null
-                };
-                if (x.slot)
-                    x.uri = p + location.search;
-                return x;
-            })(),
-            customers: {
+                time: new Date().getTime()
+            } : null,
+            invoices: p === "/dashboard/invoices" || p.startsWith("/dashboard/invoices/") ? {
+                $template: "invoices",
+                time: new Date().getTime()
+            } : null,
+            customers: p === "/dashboard/customers" ? {
                 $template: "customers",
-                slot: p === "/dashboard/customers" ? "content" : null,
-                query: pp.get("query")
-            }
-        });
-        this.shadowRoot.append(...f.querySelectorAll("link, aside, main"));
-        this.appendChild(f);
+                time: new Date().getTime()
+            } : null
+        }));
     }
 }

@@ -35,6 +35,10 @@ export default class App extends BlankApp {
         return ["/base/app", "/blank/app", "app"];
     }
 
+    static get observedAttributes() {
+        return [];
+    }
+
     get apiHeaders() {
         const u = this.currentUser;
         return u?.token ? { Authorization: `Token ${u.token}` } : {};

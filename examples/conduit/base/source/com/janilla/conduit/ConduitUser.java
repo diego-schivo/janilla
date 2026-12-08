@@ -25,7 +25,9 @@
  */
 package com.janilla.conduit;
 
-public interface ConduitUser {
+import com.janilla.cms.User;
+
+public interface ConduitUser extends User<Long> {
 
 	String bio();
 

@@ -74,5 +74,7 @@ public class PetclinicFrontend extends BlankFrontend<PetclinicFrontendConfig, Pe
 
 		resourcesProviders.put(new PackageResourcesProvider("com.janilla.blanktemplate.frontend"), "/blank");
 		resourcesProviders.put(new PackageResourcesProvider("com.janilla.petclinic.frontend"), "");
+
+		resourcesProviders.put(diFactory.newInstance(StaticResourcesProvider.class), "/static");
 	}
 }

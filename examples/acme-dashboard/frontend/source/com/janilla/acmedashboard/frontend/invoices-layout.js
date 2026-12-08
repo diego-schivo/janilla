@@ -35,47 +35,32 @@ export default class InvoicesLayout extends WebComponent {
     }
 
     static get observedAttributes() {
-        return ["data-uri", "slot"];
-    }
-
-    constructor() {
-        super();
-        this.attachShadow({ mode: "open" });
+        return ["data-time"];
     }
 
     async updateDisplay() {
-        const a = this.shadowClosest("app-element");
-        const p = a.currentPath;
-        const pp = new URLSearchParams(location.search);
-        const o = {
-            ...a.baseInput,
+        const ae = this.shadowClosest("app-element");
+        const s = this.customState;
+
+        {
+            const p = ae.currentPath;
+            const m = p === "/dashboard/invoices/create" ? [] : p.match(/\/dashboard\/invoices\/([^/]+)\/edit/);
+            s.mode = m ? (m[1] ? "edit" : "create") : "list";
+            s.invoiceId = m?.[1];
+        }
+
+        this.appendChild(this.interpolateDom({
+            ...ae.baseInput,
             $template: "",
-            ...this.dataset,
-            invoices: {
+            time: new Date().getTime(),
+            invoices: s.mode === "list" ? {
                 $template: "invoices",
-                slot: p === "/dashboard/invoices" ? "content" : null,
-                title: "Invoices",
-                href: "/dashboard/invoices",
-                query: pp.get("query"),
-                page: pp.get("page")
-            },
-            invoice: (() => {
-                const m = p === "/dashboard/invoices/create" ? [] : p?.match(/\/dashboard\/invoices\/([^/]+)\/edit/);
-                return {
-                    $template: "invoice",
-                    slot: m ? "content" : null,
-                    title: m ? (m[1] ? "Edit Invoice" : "Create Invoice") : null,
-                    id: m?.[1]
-                };
-            })()
-        };
-        o.breadcrumbItems = [o.invoices, o.invoice].slice(0, o.invoice.slot ? 2 : 1).map((x, i, xx) => ({
-            ...x,
-            $template: i < xx.length - 1 ? "breadcrumb-link" : "breadcrumb-heading",
-            slot: `item-${i}`
+                time: new Date().getTime()
+            } : null,
+            invoice: ["create", "edit"].includes(s.mode) ? {
+                $template: "invoice",
+				time: new Date().getTime()
+            } : null
         }));
-        const f = this.interpolateDom(o);
-        this.shadowRoot.append(...f.querySelectorAll("link, breadcrumb-nav, slot"));
-        this.appendChild(f);
     }
 }

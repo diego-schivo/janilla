@@ -38,6 +38,12 @@
 			},
 			"basePath": ""
 		},
+		"homes": {
+			"api": {
+				"url": "https://homes.janilla.local:8444/api"
+			},
+			"basePath": ""
+		},
 		"petclinic": {
 			"api": {
 				"url": "https://petclinic.janilla.local:8444/api"

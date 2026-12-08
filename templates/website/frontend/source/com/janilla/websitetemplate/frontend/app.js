@@ -36,6 +36,10 @@ export default class App extends BlankApp {
         return ["/base/app", "/blank/app", "app"];
     }
 
+    static get observedAttributes() {
+        return [];
+    }
+
     get colorScheme() {
         return this.customState.colorScheme;
     }
@@ -82,9 +86,9 @@ export default class App extends BlankApp {
             colorScheme: this.colorScheme ?? "light dark",
             before: this.currentUser?.roles?.some(x => x.name === "ADMIN") ? { $template: "admin-bar" } : null,
             header: {
-				$template: "header",
-				path: this.currentPath
-			},
+                $template: "header",
+                path: this.currentPath
+            },
             footer: { $template: "footer" }
         };
     }

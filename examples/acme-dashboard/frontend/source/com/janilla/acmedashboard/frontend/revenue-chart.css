@@ -24,7 +24,7 @@
  */
 revenue-chart {
   .chart {
-    color: light-dark(rgb(156, 163, 175), rgb(99, 92, 80));
+    color: rgb(156, 163, 175);
     display: flex;
     gap: 0.75rem;
   
@@ -54,7 +54,7 @@ revenue-chart {
     }
   
     div {
-      background: light-dark(rgb(147, 197, 253), rgb(108, 58, 2));
+      background: rgb(147, 197, 253);
       border-radius: 0.375rem;
     }
     

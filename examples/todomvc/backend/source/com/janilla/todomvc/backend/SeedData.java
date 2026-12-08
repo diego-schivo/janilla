@@ -25,7 +25,8 @@ package com.janilla.todomvc.backend;
 
 import java.util.List;
 
+import com.janilla.cms.User;
 import com.janilla.todomvc.TodoItem;
 
-public record SeedData(List<TodoItem> todoItems) {
+public record SeedData(List<TodoItem> todoItems, List<User<?>> users) {
 }

@@ -1,22 +1,20 @@
-<link href="${basePath}/dashboard-layout.css" rel="stylesheet" />
 <aside>
   <dashboard-nav></dashboard-nav>
 </aside>
 <main>
-  <slot name="content"></slot>
+  <!--${dashboard}-->
+  <!--${invoices}-->
+  <!--${customers}-->
 </main>
-<!--${dashboard}-->
-<!--${invoices}-->
-<!--${customers}-->
 
 <template id="dashboard">
-  <dashboard-page slot="${slot}"></dashboard-page>
+  <dashboard-page data-time="${time}"></dashboard-page>
 </template>
 
 <template id="invoices">
-  <invoices-layout slot="${slot}" data-uri="${uri}"></invoices-layout>
+  <invoices-layout data-time="${time}"></invoices-layout>
 </template>
 
 <template id="customers">
-  <customers-page slot="${slot}" data-query="${query}"></customers-page>
+  <customers-page data-time="${time}"></customers-page>
 </template>

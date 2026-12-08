@@ -28,6 +28,5 @@ import java.util.Map;
 import com.janilla.janillacom.AppResolution;
 
 record ConfigImpl(Api api, AppResolution appResolution, Download download, Map<String, ?> frontends,
-		HttpServer httpServer, Jwt jwt, String key, Boolean liveDemo, String basePath, String title)
-		implements JanillaFrontendConfig {
+		HttpServer httpServer, Jwt jwt, String key, String basePath, String title) implements JanillaFrontendConfig {
 }

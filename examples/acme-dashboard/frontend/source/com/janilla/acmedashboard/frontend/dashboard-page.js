@@ -35,7 +35,7 @@ export default class DashboardPage extends WebComponent {
     }
 
     static get observedAttributes() {
-        return ["slot"];
+        return [];
     }
 
     async updateDisplay() {
@@ -44,21 +44,15 @@ export default class DashboardPage extends WebComponent {
             $template: "",
             cards: {
                 $template: "cards",
-                state: this.slot
-                    ? Object.hasOwn(hs, "cards") ? undefined : "loading"
-                    : "disabled"
+                state: !Object.hasOwn(hs, "cards") ? "loading" : undefined
             },
             revenue: {
                 $template: "revenue",
-                state: this.slot
-                    ? Object.hasOwn(hs, "revenue") ? undefined : "loading"
-                    : "disabled"
+                state: !Object.hasOwn(hs, "revenue") ? "loading" : undefined
             },
             invoices: {
                 $template: "invoices",
-                state: this.slot
-                    ? Object.hasOwn(hs, "invoices") ? undefined : "loading"
-                    : "disabled"
+                state: !Object.hasOwn(hs, "invoices") ? "loading" : undefined
             }
         }));
     }

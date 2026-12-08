@@ -42,7 +42,7 @@ import com.janilla.websitetemplate.WebsiteDomain;
 
 public class WebsiteFrontend<C extends WebsiteFrontendConfig, D extends WebsiteDomain> extends BlankFrontend<C, D> {
 
-	protected static final String GEIST_FONT_DOWNLOAD = "https://github.com/vercel/geist-font/releases/download/1.8.0/geist-font-1.8.0.zip";
+	protected static final String GEIST_FONT_DOWNLOAD = "https://github.com/vercel/geist-font/releases/download/v1.9.2/geist-font-v1.9.2.zip";
 
 	private static final Logger LOGGER = System.getLogger(WebsiteFrontend.class.getName());
 
@@ -71,7 +71,7 @@ public class WebsiteFrontend<C extends WebsiteFrontendConfig, D extends WebsiteD
 		super.putResourcePrefixes();
 		resourcesProviders.put(new PackageResourcesProvider("com.janilla.blanktemplate.frontend"), "/blank");
 		resourcesProviders.put(new PackageResourcesProvider("com.janilla.websitetemplate.frontend"), "");
-		resourcesProviders.put(diFactory.newInstance(DownloadResourcesProvider.class, Map.of("url", GEIST_FONT_DOWNLOAD)),
-				"");
+		resourcesProviders
+				.put(diFactory.newInstance(DownloadResourcesProvider.class, Map.of("url", GEIST_FONT_DOWNLOAD)), "");
 	}
 }

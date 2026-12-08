@@ -24,5 +24,8 @@
  */
 package com.janilla.frontend;
 
-public record Script(String url) {
+import com.janilla.web.JsonRenderer;
+import com.janilla.web.Render;
+
+public record Script(String src, String type, @Render(renderer = JsonRenderer.class) Object content) {
 }
