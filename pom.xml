@@ -9,7 +9,6 @@
 	<modules>
 		<module>apps/acme-dashboard</module>
 		<module>apps/address-book</module>
-		<module>apps/com</module>
 		<module>apps/conduit</module>
 		<module>apps/homes</module>
 		<module>apps/new-blank</module>

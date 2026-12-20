@@ -43,8 +43,8 @@ import javax.net.ssl.SSLEngine;
 
 public abstract class AbstractServer implements Server {
 
-//	protected static final Duration CONNECTION_TIMEOUT = Duration.ofSeconds(10);
-	protected static final Duration CONNECTION_TIMEOUT = Duration.ofMinutes(10); // debug
+	protected static final Duration CONNECTION_TIMEOUT = Duration.ofSeconds(10);
+//	protected static final Duration CONNECTION_TIMEOUT = Duration.ofMinutes(10); // debug
 
 	private static final Logger LOGGER = System.getLogger(AbstractServer.class.getName());
 

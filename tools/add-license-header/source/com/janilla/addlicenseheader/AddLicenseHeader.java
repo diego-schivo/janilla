@@ -269,7 +269,6 @@ public class AddLicenseHeader {
 				Map.ofEntries(Map.entry("", GPL2.split("\n")),
 						Map.entry(Path.of("apps/acme-dashboard"), MIT_ACME_DASHBOARD.split("\n")),
 						Map.entry(Path.of("apps/address-book"), MIT_ADDRESS_BOOK.split("\n")),
-						Map.entry(Path.of("apps/com"), MIT.split("\n")),
 						Map.entry(Path.of("apps/conduit"), MIT_CONDUIT.split("\n")),
 						Map.entry(Path.of("apps/homes"), MIT_HOMES.split("\n")),
 						Map.entry(Path.of("apps/new-blank"), MIT_PAYLOAD.split("\n")),

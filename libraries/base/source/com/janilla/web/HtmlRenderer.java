@@ -70,8 +70,10 @@ public class HtmlRenderer<T> extends Renderer<T> {
 				var g = mr1.group();
 				var g1 = mr1.group(1);
 				if (oo.size() == 1) {
-					if (oo.getFirst() == null)
-						return "";
+					if (oo.getFirst() == null) {
+						if (g1.startsWith("${") && g1.indexOf("}") == g1.length() - 1)
+							return "";
+					}
 					if (oo.getFirst() instanceof Boolean b) {
 						if (!b)
 							return "";
