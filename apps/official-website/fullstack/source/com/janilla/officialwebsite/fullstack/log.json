@@ -1,0 +1,7 @@
+{
+	"com.janilla.fullstack.web.AbstractFullstack": "DEBUG",
+	"com.janilla.http.DirectHttpClient": "DEBUG",
+	"com.janilla.officialwebsite.AppResolution": "INFO",
+	"com.janilla.officialwebsite.frontend.ExceptionHandlerFactoryImpl": "DEBUG",
+	"com.janilla.officialwebsite.fullstack.JanillaWebsiteFullstack": "INFO"
+}

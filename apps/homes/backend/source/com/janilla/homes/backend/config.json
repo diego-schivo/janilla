@@ -17,5 +17,8 @@
 		"cookie": "homes-token",
 		"key": "secretkey"
 	},
-	"liveDemo": false
+	"liveDemo": false,
+	"upload": {
+		"directory": "~/janilla/data/homes-upload"
+	}
 }

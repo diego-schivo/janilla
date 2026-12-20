@@ -9,6 +9,10 @@
 	"httpServer": {
 		"port": 8080
 	},
+	"jwt": {
+		"cookie": "address-book-token",
+		"key": "secretkey"
+	},
 	"key": "address-book",
 	"title": "Address Book"
 }

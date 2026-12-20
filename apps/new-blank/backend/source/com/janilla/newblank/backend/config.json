@@ -17,5 +17,8 @@
 		"cookie": "new-blank-token",
 		"key": "secretkey"
 	},
-	"liveDemo": false
+	"liveDemo": false,
+	"upload": {
+		"directory": "~/janilla/data/new-blank-upload"
+	}
 }

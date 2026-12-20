@@ -28,12 +28,18 @@ import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.lang.System.Logger;
+import java.lang.System.Logger.Level;
 import java.nio.channels.Channels;
 import java.util.function.Function;
 
 import javax.net.ssl.SSLContext;
 
+import com.janilla.net.Server;
+
 public class DirectHttpClient extends DefaultHttpClient {
+
+	private static final Logger LOGGER = System.getLogger(DirectHttpClient.class.getName());
 
 	protected final HttpServer server;
 
@@ -44,13 +50,21 @@ public class DirectHttpClient extends DefaultHttpClient {
 
 	@Override
 	public <R> R send(HttpRequest request, Function<HttpResponse, R> function) {
-//		IO.println("DirectHttpClient.send, " + request.getHeaderValue(":method") + " " + request.getUri());
+		if (LOGGER.isLoggable(Level.DEBUG))
+			LOGGER.log(Level.DEBUG, "{0} {1}", request.getHeaderValue(":method"), request.getUri());
+
 		var rs0 = new DefaultHttpResponse();
 		var o = new ByteArrayOutputStream();
 		try (var rs = rs0) {
 			rs.setBody(Channels.newChannel(o));
-//			IO.println("DirectHttpClient.send, this=" + this + ", server=" + server);
-			server.exchange(request, rs);
+
+			try {
+				Thread.startVirtualThread(
+						() -> ScopedValue.where(Server.SCOPED, server).run(() -> server.exchange(request, rs))).join();
+			} catch (InterruptedException e) {
+				throw new RuntimeException(e);
+			}
+
 		} catch (IOException e) {
 			throw new UncheckedIOException(e);
 		}

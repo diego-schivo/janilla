@@ -34,14 +34,19 @@ export default class Hero extends WebComponent {
         return ["hero"];
     }
 
+    static get observedAttributes() {
+        return [];
+    }
+
     async updateDisplay() {
         const a = this.closest("app-element");
         const d = this.closest(".page").findData(this.dataset.path);
 
         this.appendChild(this.interpolateDom({
             $template: "",
+			...d,
             background: d.media ? `background-image: url("${d.media.uri}")` : null,
-			richText: d.richText, //.replace(/\${href\('(.*?)'\)}/g, `${a.customEnv.basePath}$1`),
+            richText: d.richText, //.replace(/\${href\('(.*?)'\)}/g, `${a.customEnv.basePath}$1`),
             links: d.links?.length ? {
                 $template: "links",
                 items: d.links.map(x => ({

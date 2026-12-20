@@ -85,8 +85,7 @@ public class DefaultIndexFactory<C extends FrontendConfig> implements IndexFacto
 		var aa = new HashMap<String, Object>();
 		putAppInitArgs(aa);
 		var a = diFactory.newInstance(diFactory.classFor(App.class), aa);
-//		IO.println("DefaultIndexFactory.newApp, a=" + a);
-
+		LOGGER.log(Level.DEBUG, "a={0}", a);
 		return a;
 	}
 

@@ -34,6 +34,10 @@ export default class MediaBlock extends WebComponent {
         return ["media-block"];
     }
 
+    static get observedAttributes() {
+        return [];
+    }
+
     async updateDisplay() {
         const d = this.closest(".page").findData(this.dataset.path);
         this.appendChild(this.interpolateDom({

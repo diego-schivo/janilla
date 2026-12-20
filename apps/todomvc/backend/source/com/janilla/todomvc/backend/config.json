@@ -17,5 +17,8 @@
 		"cookie": "todomvc-token",
 		"key": "secretkey"
 	},
-	"liveDemo": true
+	"liveDemo": false,
+	"upload": {
+		"directory": "~/janilla/data/todomvc-upload"
+	}
 }

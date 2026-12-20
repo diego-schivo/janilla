@@ -184,9 +184,10 @@ public class DefaultHttpServer extends AbstractServer implements HttpServer {
 
 					ll.clear();
 					ll.add("HTTP/1.1 " + rs.getHeaderValue(":status") + " OK");
-					for (var h : rs.getHeaders())
-						if (!h.name().startsWith(":"))
-							ll.add(h.toLine());
+					if (rs.getHeaders() != null)
+						for (var h : rs.getHeaders())
+							if (!h.name().startsWith(":"))
+								ll.add(h.toLine());
 					ll.add("");
 					for (var l : ll) {
 						transfer.out().put((l + "\r\n").getBytes());
@@ -398,6 +399,7 @@ public class DefaultHttpServer extends AbstractServer implements HttpServer {
 
 	protected HttpExchange createExchange(HttpRequest request, HttpResponse response) {
 		var c = diFactory != null ? diFactory.classFor(HttpExchange.class) : null;
+		LOGGER.log(Level.DEBUG, "c={0}", c);
 		return c != null ? diFactory.newInstance(c, Map.of("request", request, "response", response))
 				: new DefaultHttpExchange(request, response);
 	}

@@ -26,5 +26,5 @@ package com.janilla.todomvc.frontend;
 import com.janilla.blanktemplate.frontend.BlankFrontendConfig;
 import com.janilla.todomvc.TodoMvcConfig;
 
-public interface TodoMvcFrontendConfig extends BlankFrontendConfig, TodoMvcConfig {
+public interface TodoMvcFrontendConfig extends TodoMvcConfig, BlankFrontendConfig {
 }

@@ -34,14 +34,16 @@ import com.janilla.http.HttpExchange;
 import com.janilla.http.HttpHandler;
 import com.janilla.http.HttpRequest;
 import com.janilla.http.HttpResponse;
+import com.janilla.ioc.DiFactory;
 import com.janilla.janillacom.JanillaDomain;
 
 class HttpServerImpl extends DefaultHttpServer {
 
 	protected final JanillaBackend backend;
 
-	public HttpServerImpl(SocketAddress endpoint, SSLContext sslContext, HttpHandler handler, JanillaBackend backend) {
-		super(endpoint, sslContext, handler);
+	public HttpServerImpl(SocketAddress endpoint, SSLContext sslContext, HttpHandler handler, DiFactory diFactory,
+			JanillaBackend backend) {
+		super(endpoint, sslContext, handler, diFactory);
 		this.backend = backend;
 	}
 

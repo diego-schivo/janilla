@@ -29,20 +29,14 @@ import java.io.UncheckedIOException;
 import java.lang.System.Logger;
 import java.lang.System.Logger.Level;
 import java.net.URI;
-import java.nio.channels.Channels;
-import java.nio.channels.ReadableByteChannel;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.security.NoSuchAlgorithmException;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
-import javax.net.ssl.SSLContext;
-
-import com.janilla.http.DefaultHttpClient;
-import com.janilla.http.DefaultHttpRequest;
+import com.janilla.blanktemplate.BlankDomain;
 import com.janilla.java.Java;
 import com.janilla.web.FileResource;
 import com.janilla.web.Resource;
@@ -57,9 +51,12 @@ public class DownloadResourcesProvider implements ResourcesProvider {
 
 	protected final BlankFrontendConfig config;
 
-	public DownloadResourcesProvider(String url, BlankFrontendConfig config) {
+	protected final BlankDomain domain;
+
+	public DownloadResourcesProvider(String url, BlankFrontendConfig config, BlankDomain domain) {
 		this.url = url;
 		this.config = config;
+		this.domain = domain;
 	}
 
 	@Override
@@ -132,29 +129,6 @@ public class DownloadResourcesProvider implements ResourcesProvider {
 	}
 
 	protected void download() {
-		download(url, file());
-	}
-
-	protected void download(String uri, Path file) {
-		SSLContext c;
-		try {
-			c = SSLContext.getDefault();
-		} catch (NoSuchAlgorithmException e) {
-			throw new RuntimeException(e);
-		}
-		var rq = new DefaultHttpRequest("GET", URI.create(uri));
-		var l = new DefaultHttpClient(c).send(rq, rs -> {
-			if (rs.getHeaderValue(":status").equals("302"))
-				return rs.getHeaderValue("location");
-
-			try {
-				Files.copy(Channels.newInputStream((ReadableByteChannel) rs.getBody()), file);
-			} catch (IOException e) {
-				throw new UncheckedIOException(e);
-			}
-			return null;
-		});
-		if (l != null)
-			download(l, file);
+		domain.download(url, file());
 	}
 }

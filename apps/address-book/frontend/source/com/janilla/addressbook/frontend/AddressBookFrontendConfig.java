@@ -26,8 +26,8 @@
  */
 package com.janilla.addressbook.frontend;
 
-import com.janilla.blanktemplate.frontend.BlankFrontendConfig;
 import com.janilla.addressbook.AddressBookConfig;
+import com.janilla.blanktemplate.frontend.BlankFrontendConfig;
 
-public interface AddressBookFrontendConfig extends BlankFrontendConfig, AddressBookConfig {
+public interface AddressBookFrontendConfig extends AddressBookConfig, BlankFrontendConfig {
 }

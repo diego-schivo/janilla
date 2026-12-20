@@ -248,7 +248,7 @@
 			"id": 1,
 			"file": {
 				"$type": "File",
-				"name": "tshirt-white.webp"
+				"name": "tshirt-white.png"
 			},
 			"alt": "White tshirt with the Payload logo on the front",
 			"caption": "<p>Photo by <a href=\"https://unsplash.com/@kirp\" rel=\"noopener noreferrer\" target=\"_blank\">Andrew Kliatskyi</a> on Unsplash.</p>"
@@ -258,7 +258,7 @@
 			"id": 2,
 			"file": {
 				"$type": "File",
-				"name": "hat-logo.webp"
+				"name": "hat-logo.png"
 			},
 			"alt": "Black hat with the Payload logo on the front",
 			"caption": "<p>Photo by <a href=\"https://unsplash.com/@kirp\" rel=\"noopener noreferrer\" target=\"_blank\">Andrew Kliatskyi</a> on Unsplash.</p>"
@@ -277,7 +277,7 @@
 			"id": 4,
 			"file": {
 				"$type": "File",
-				"name": "tshirt-black.webp"
+				"name": "tshirt-black.png"
 			},
 			"alt": "Black tshirt with the Payload logo on the front",
 			"caption": "<p>Photo by <a href=\"https://unsplash.com/@kirp\" rel=\"noopener noreferrer\" target=\"_blank\">Andrew Kliatskyi</a> on Unsplash.</p>"

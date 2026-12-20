@@ -34,6 +34,10 @@ export default class ThemeSelector extends WebComponent {
         return ["theme-selector"];
     }
 
+    static get observedAttributes() {
+        return [];
+    }
+
     connectedCallback() {
         super.connectedCallback();
         this.addEventListener("change", this.handleChange);

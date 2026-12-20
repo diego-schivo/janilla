@@ -26,6 +26,7 @@ package com.janilla.acmedashboard.backend;
 
 import java.util.List;
 
+import com.janilla.acmedashboard.AcmeDashboardDomain;
 import com.janilla.backend.sqlite.SqliteDatabase;
 import com.janilla.backend.sqlite.TableColumn;
 import com.janilla.blanktemplate.backend.BlankPersistence;
@@ -33,11 +34,11 @@ import com.janilla.ioc.DiFactory;
 import com.janilla.java.Copier;
 import com.janilla.persistence.Entity;
 
-class PersistenceImpl extends BlankPersistence<AcmeDashboardBackendConfig> {
+class PersistenceImpl extends BlankPersistence<AcmeDashboardBackendConfig, AcmeDashboardDomain> {
 
 	public PersistenceImpl(SqliteDatabase database, List<Class<? extends Entity<?>>> storables, DiFactory diFactory,
-			AcmeDashboardBackendConfig config, Class<?> seedDataClass, Copier copier) {
-		super(database, storables, diFactory, config, seedDataClass, copier);
+			AcmeDashboardBackendConfig config, AcmeDashboardDomain domain, Class<?> seedDataClass, Copier copier) {
+		super(database, storables, diFactory, config, domain, seedDataClass, copier);
 	}
 
 	@Override

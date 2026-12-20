@@ -34,6 +34,10 @@ export default class FormBlock extends WebComponent {
         return ["form-block"];
     }
 
+    static get observedAttributes() {
+        return [];
+    }
+
     connectedCallback() {
         super.connectedCallback();
         this.addEventListener("submit", this.handleSubmit);

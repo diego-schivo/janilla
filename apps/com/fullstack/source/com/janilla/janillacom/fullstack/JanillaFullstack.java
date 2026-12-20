@@ -33,7 +33,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 
-import com.janilla.http.HttpExchange;
+import com.janilla.http.HttpRequest;
 import com.janilla.ioc.DiFactory;
 import com.janilla.ioc.Ioc;
 import com.janilla.janillacom.JanillaDomain;
@@ -118,8 +118,8 @@ public class JanillaFullstack extends WebsiteFullstack<ConfigImpl, JanillaDomain
 	}
 
 	@Override
-	protected WebApp<?, ?> webApp(HttpExchange exchange) {
-		var p = exchange.request().getPath();
+	protected WebApp<?, ?> webApp(HttpRequest request) {
+		var p = request.getPath();
 		var a = p.contains("/api/") ? backend : frontend;
 //		IO.println("AbstractFullstack.newHttpHandler, p=" + p + ", a=" + a);
 		return a;

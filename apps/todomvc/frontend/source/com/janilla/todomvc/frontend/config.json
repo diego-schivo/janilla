@@ -9,6 +9,10 @@
 	"httpServer": {
 		"port": 8080
 	},
+	"jwt": {
+		"cookie": "todomvc-token",
+		"key": "secretkey"
+	},
 	"key": "todomvc",
 	"title": "TodoMVC: Janilla"
 }

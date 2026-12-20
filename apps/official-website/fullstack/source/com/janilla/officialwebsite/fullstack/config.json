@@ -1,0 +1,171 @@
+{
+	"api": {
+		"cors": {
+			"headers": "",
+			"origin": ""
+		},
+		"url": "http://localhost:8080/api"
+	},
+	"appResolution": "BY_PATH",
+	"backends": {
+		"acmedashboard": {
+			"api": {
+				"cors": {
+					"headers": "",
+					"origin": ""
+				},
+				"url": "http://localhost:8080/acmedashboard/api"
+			},
+			"basePath": "/acmedashboard",
+			"liveDemo": true
+		},
+		"addressbook": {
+			"api": {
+				"cors": {
+					"headers": "",
+					"origin": ""
+				},
+				"url": "http://localhost:8080/addressbook/api"
+			},
+			"basePath": "/addressbook",
+			"liveDemo": true
+		},
+		"blanktemplate": {
+			"api": {
+				"cors": {
+					"headers": "",
+					"origin": ""
+				},
+				"url": "http://localhost:8080/blanktemplate/api"
+			},
+			"basePath": "/blanktemplate",
+			"liveDemo": true
+		},
+		"conduit": {
+			"api": {
+				"cors": {
+					"headers": "",
+					"origin": ""
+				},
+				"url": "http://localhost:8080/conduit/api"
+			},
+			"basePath": "/conduit",
+			"liveDemo": true
+		},
+		"ecommercetemplate": {
+			"api": {
+				"cors": {
+					"headers": "",
+					"origin": ""
+				},
+				"url": "http://localhost:8080/ecommercetemplate/api"
+			},
+			"basePath": "/ecommercetemplate",
+			"liveDemo": true
+		},
+		"homes": {
+			"api": {
+				"cors": {
+					"headers": "",
+					"origin": ""
+				},
+				"url": "http://localhost:8080/homes/api"
+			},
+			"basePath": "/homes",
+			"liveDemo": true
+		},
+		"petclinic": {
+			"api": {
+				"cors": {
+					"headers": "",
+					"origin": ""
+				},
+				"url": "http://localhost:8080/petclinic/api"
+			},
+			"basePath": "/petclinic",
+			"liveDemo": true
+		},
+		"todomvc": {
+			"api": {
+				"cors": {
+					"headers": "",
+					"origin": ""
+				},
+				"url": "http://localhost:8080/todomvc/api"
+			},
+			"basePath": "/todomvc",
+			"liveDemo": true
+		},
+		"websitetemplate": {
+			"api": {
+				"cors": {
+					"headers": "",
+					"origin": ""
+				},
+				"url": "http://localhost:8080/websitetemplate/api"
+			},
+			"basePath": "/websitetemplate",
+			"liveDemo": true
+		}
+	},
+	"basePath": "",
+	"frontends": {
+		"acmedashboard": {
+			"api": {
+				"url": "http://localhost:8080/acmedashboard/api"
+			},
+			"basePath": "/acmedashboard"
+		},
+		"addressbook": {
+			"api": {
+				"url": "http://localhost:8080/addressbook/api"
+			},
+			"basePath": "/addressbook"
+		},
+		"blanktemplate": {
+			"api": {
+				"url": "http://localhost:8080/blanktemplate/api"
+			},
+			"basePath": "/blanktemplate"
+		},
+		"conduit": {
+			"api": {
+				"url": "http://localhost:8080/conduit/api"
+			},
+			"basePath": "/conduit"
+		},
+		"ecommercetemplate": {
+			"api": {
+				"url": "http://localhost:8080/ecommercetemplate/api"
+			},
+			"basePath": "/ecommercetemplate"
+		},
+		"homes": {
+			"api": {
+				"url": "http://localhost:8080/homes/api"
+			},
+			"basePath": "/homes"
+		},
+		"petclinic": {
+			"api": {
+				"url": "http://localhost:8080/petclinic/api"
+			},
+			"basePath": "/petclinic"
+		},
+		"todomvc": {
+			"api": {
+				"url": "http://localhost:8080/todomvc/api"
+			},
+			"basePath": "/todomvc"
+		},
+		"websitetemplate": {
+			"api": {
+				"url": "http://localhost:8080/websitetemplate/api"
+			},
+			"basePath": "/websitetemplate"
+		}
+	},
+	"httpServer": {
+		"port": 8080
+	}
+}

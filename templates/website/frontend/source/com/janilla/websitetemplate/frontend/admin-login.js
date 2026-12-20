@@ -33,4 +33,8 @@ export default class AdminLogin extends CmsAdminLogin {
     static get templateNames() {
         return ["/cms/admin-login", "admin-login"];
     }
+
+    static get observedAttributes() {
+        return [];
+    }
 }

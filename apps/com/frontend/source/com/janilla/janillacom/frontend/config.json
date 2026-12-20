@@ -66,6 +66,10 @@
 	"httpServer": {
 		"port": 8080
 	},
+	"jwt": {
+		"cookie": "com-token",
+		"key": "secretkey"
+	},
 	"key": "com",
 	"title": "Janilla.com"
 }

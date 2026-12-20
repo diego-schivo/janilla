@@ -24,8 +24,8 @@
  */
 package com.janilla.acmedashboard.backend;
 
-import com.janilla.blanktemplate.backend.BlankBackendConfig;
 import com.janilla.acmedashboard.AcmeDashboardConfig;
+import com.janilla.blanktemplate.backend.BlankBackendConfig;
 
-public interface AcmeDashboardBackendConfig extends BlankBackendConfig, AcmeDashboardConfig {
+public interface AcmeDashboardBackendConfig extends AcmeDashboardConfig, BlankBackendConfig {
 }

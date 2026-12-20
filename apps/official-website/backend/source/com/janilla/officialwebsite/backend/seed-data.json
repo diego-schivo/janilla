@@ -1,0 +1,883 @@
+{
+	"apps": [
+		{
+			"$type": "App",
+			"id": "todomvc",
+			"title": "TodoMVC",
+			"frontend": "com.janilla.todomvc.frontend.TodoMvcFrontend",
+			"backend": "com.janilla.todomvc.backend.TodoMvcBackend"
+		},
+		{
+			"$type": "App",
+			"id": "petclinic",
+			"title": "PetClinic",
+			"frontend": "com.janilla.petclinic.frontend.PetclinicFrontend",
+			"backend": "com.janilla.petclinic.backend.PetclinicBackend"
+		},
+		{
+			"$type": "App",
+			"id": "homes",
+			"title": "Homes",
+			"frontend": "com.janilla.homes.frontend.HomesFrontend",
+			"backend": "com.janilla.homes.backend.HomesBackend"
+		},
+		{
+			"$type": "App",
+			"id": "addressbook",
+			"title": "Address Book",
+			"frontend": "com.janilla.addressbook.frontend.AddressBookFrontend",
+			"backend": "com.janilla.addressbook.backend.AddressBookBackend"
+		},
+		{
+			"$type": "App",
+			"id": "acmedashboard",
+			"title": "Acme Dashboard",
+			"frontend": "com.janilla.acmedashboard.frontend.AcmeDashboardFrontend",
+			"backend": "com.janilla.acmedashboard.backend.AcmeDashboardBackend"
+		},
+		{
+			"$type": "App",
+			"id": "conduit",
+			"title": "RealWorld Conduit",
+			"frontend": "com.janilla.conduit.frontend.ConduitFrontend",
+			"backend": "com.janilla.conduit.backend.ConduitBackend"
+		},
+		{
+			"$type": "App",
+			"id": "blanktemplate",
+			"title": "Blank Template",
+			"frontend": "com.janilla.blanktemplate.frontend.BlankFrontend",
+			"backend": "com.janilla.blanktemplate.backend.BlankBackend"
+		},
+		{
+			"$type": "App",
+			"id": "websitetemplate",
+			"title": "Website Template",
+			"frontend": "com.janilla.websitetemplate.frontend.WebsiteFrontend",
+			"backend": "com.janilla.websitetemplate.backend.WebsiteBackend"
+		},
+		{
+			"$type": "App",
+			"id": "ecommercetemplate",
+			"title": "Ecommerce Template",
+			"frontend": "com.janilla.ecommercetemplate.frontend.EcommerceFrontend",
+			"backend": "com.janilla.ecommercetemplate.backend.EcommerceBackend"
+		}
+	],
+	"categories": [
+		{
+			"$type": "Category",
+			"id": 1,
+			"title": "Technology",
+			"slug": "technology"
+		},
+		{
+			"$type": "Category",
+			"id": 2,
+			"title": "News",
+			"slug": "news"
+		},
+		{
+			"$type": "Category",
+			"id": 3,
+			"title": "Finance",
+			"slug": "finance"
+		},
+		{
+			"$type": "Category",
+			"id": 4,
+			"title": "Design",
+			"slug": "design"
+		},
+		{
+			"$type": "Category",
+			"id": 5,
+			"title": "Software",
+			"slug": "software"
+		},
+		{
+			"$type": "Category",
+			"id": 6,
+			"title": "Engineering",
+			"slug": "engineering"
+		}
+	],
+	"footer": {
+		"$type": "Footer",
+		"id": 1,
+		"navItems": [
+			{
+				"$type": "Link",
+				"type": {
+					"$type": "LinkType",
+					"name": "CUSTOM"
+				},
+				"uri": "/admin",
+				"text": "Admin"
+			},
+			{
+				"$type": "Link",
+				"type": {
+					"$type": "LinkType",
+					"name": "CUSTOM"
+				},
+				"uri": "https://github.com/diego-schivo/janilla/tree/main/templates/website",
+				"text": "Source Code"
+			},
+			{
+				"$type": "Link",
+				"type": {
+					"$type": "LinkType",
+					"name": "CUSTOM"
+				},
+				"uri": "https://janilla.com/",
+				"text": "Janilla"
+			}
+		]
+	},
+	"formSubmissions": [],
+	"forms": [
+		{
+			"$type": "Form",
+			"id": 1,
+			"title": "Contact Form",
+			"fields": [
+				{
+					"$type": "TextField",
+					"name": "full-name",
+					"label": "Full Name",
+					"width": 100,
+					"required": true
+				},
+				{
+					"$type": "EmailField",
+					"name": "email",
+					"label": "Email",
+					"width": 100,
+					"required": true
+				},
+				{
+					"$type": "NumberField",
+					"name": "phone",
+					"label": "Phone",
+					"width": 100,
+					"required": false
+				},
+				{
+					"$type": "TextAreaField",
+					"name": "message",
+					"label": "Message",
+					"width": 100,
+					"required": true
+				}
+			],
+			"submitButtonLabel": "Submit",
+			"confirmationType": {
+				"$type": "FormConfirmationType",
+				"name": "MESSAGE"
+			},
+			"confirmationMessage": "<h2>The contact form has been submitted successfully.</h2>",
+			"emails": [
+				{
+					"$type": "Email",
+					"emailTo": "${email}",
+					"cc": "",
+					"bcc": "",
+					"replyTo": "",
+					"emailFrom": "\"Janilla\" <diego.schivo@janilla.com>",
+					"subject": "You've received a new message.",
+					"message": "Your contact form submission was successfully received."
+				}
+			]
+		}
+	],
+	"header": {
+		"$type": "Header",
+		"id": 1,
+		"navItems": [
+			{
+				"$type": "Link",
+				"type": {
+					"$type": "LinkType",
+					"name": "CUSTOM"
+				},
+				"uri": "#highlights",
+				"text": "Highlights"
+			},
+			{
+				"$type": "Link",
+				"type": {
+					"$type": "LinkType",
+					"name": "CUSTOM"
+				},
+				"uri": "#showcase",
+				"text": "Showcase"
+			},
+			{
+				"$type": "Link",
+				"type": {
+					"$type": "LinkType",
+					"name": "CUSTOM"
+				},
+				"uri": "https://github.com/diego-schivo/janilla/blob/main/README.md",
+				"text": "Docs",
+				"newTab": true
+			},
+			{
+				"$type": "Link",
+				"type": {
+					"$type": "LinkType",
+					"name": "CUSTOM"
+				},
+				"uri": "https://github.com/diego-schivo/janilla",
+				"text": "GitHub",
+				"newTab": true
+			}
+		]
+	},
+	"media": [
+		{
+			"$type": "Media",
+			"id": 1,
+			"file": {
+				"$type": "File",
+				"name": "image-post1.webp"
+			},
+			"alt": "Curving abstract shapes with an orange and blue gradient",
+			"caption": "<p>Photo by <a href=\"https://unsplash.com/@kirp\" rel=\"noopener noreferrer\" target=\"_blank\">Andrew Kliatskyi</a> on Unsplash.</p>"
+		},
+		{
+			"$type": "Media",
+			"id": 2,
+			"file": {
+				"$type": "File",
+				"name": "image-post2.webp"
+			},
+			"alt": "Curving abstract shapes with an orange and blue gradient",
+			"caption": "<p>Photo by <a href=\"https://unsplash.com/@kirp\" rel=\"noopener noreferrer\" target=\"_blank\">Andrew Kliatskyi</a> on Unsplash.</p>"
+		},
+		{
+			"$type": "Media",
+			"id": 3,
+			"file": {
+				"$type": "File",
+				"name": "image-post3.webp"
+			},
+			"alt": "Curving abstract shapes with an orange and blue gradient",
+			"caption": "<p>Photo by <a href=\"https://unsplash.com/@kirp\" rel=\"noopener noreferrer\" target=\"_blank\">Andrew Kliatskyi</a> on Unsplash.</p>"
+		},
+		{
+			"$type": "Media",
+			"id": 4,
+			"file": {
+				"$type": "File",
+				"name": "image-hero1.webp"
+			},
+			"alt": "Straight metallic shapes with a blue gradient",
+			"caption": ""
+		}
+	],
+	"pages": [
+		{
+			"$type": "Page",
+			"id": 1,
+			"title": "Home",
+			"hero": {
+				"$type": "Hero",
+				"type": {
+					"$type": "HeroType",
+					"name": "HIGH_IMPACT"
+				},
+				"richText": "<h1>The Vanilla Java Foundation for the Lightweight Web.</h1><p>Janilla builds directly on Java SE and standard web APIs so you can create overengineering-free equivalents of complex web apps, without heavy frameworks or bloat.</p>",
+				"quickstartCommand": "mvn exec:exec -pl tools/create-app",
+				"links": [
+					{
+						"$type": "Link",
+						"type": {
+							"$type": "LinkType",
+							"name": "CUSTOM"
+						},
+						"uri": "https://github.com/diego-schivo/janilla/blob/main/README.md",
+						"text": "Get Started",
+						"appearance": {
+							"$type": "LinkAppearance",
+							"name": "DEFAULT"
+						},
+						"newTab": true
+					},
+					{
+						"$type": "Link",
+						"type": {
+							"$type": "LinkType",
+							"name": "CUSTOM"
+						},
+						"uri": "#showcase",
+						"text": "Explore the 9 Rewrites",
+						"appearance": {
+							"$type": "LinkAppearance",
+							"name": "OUTLINE"
+						}
+					}
+				]
+			},
+			"layout": [
+				{
+					"$type": "Content",
+					"columns": [
+						{
+							"$type": "Column",
+							"size": {
+								"$type": "ColumnSize",
+								"name": "ONE_THIRD"
+							},
+							"richText": "<h3>Just Java SE and Standard Web APIs</h3><p>No proprietary DSLs, non-standard runtimes, or custom template languages to memorize. If you already have a solid grasp of core Java SE and standard web fundamentals (HTTP, HTML, CSS, JS), you already know how to build with this framework.</p>"
+						},
+						{
+							"$type": "Column",
+							"size": {
+								"$type": "ColumnSize",
+								"name": "ONE_THIRD"
+							},
+							"richText": "<h3>Lightweight Core, Full-Featured Power</h3><p>A thin, focused layer directly over Java core libraries and standard web APIs. It gives you everything needed to build modern web applications without the heavy footprint, bloat, or overhead of traditional enterprise stacks.</p>"
+						},
+						{
+							"$type": "Column",
+							"size": {
+								"$type": "ColumnSize",
+								"name": "ONE_THIRD"
+							},
+							"richText": "<h3>End-to-End Stack, From Storage Engine to Admin UI</h3><p>Covers the entire web development lifecycle out of the box, from a built-in storage and indexing engine to high-level headless CMS features and an auto-generated, fully customizable admin panel.</p>"
+						}
+					]
+				},
+				{
+					"$type": "Archive",
+					"introContent": "<h2>From Simple Apps to Full E-Commerce: Real-World Rewrites</h2><p>Explore 9 progressively complex applications taken from popular, heavyweight ecosystems and rebuilt cleanly using just Java SE and standard web APIs.</p>"
+				}
+			],
+			"meta": {
+				"$type": "Meta",
+				"title": "Janilla - The Vanilla Java Foundation for the Lightweight Web",
+				"description": "An open-source website built with Janilla.",
+				"image": {
+					"$type": "Media",
+					"id": 4
+				}
+			},
+			"slug": "home",
+			"documentStatus": {
+				"$type": "Document.Status",
+				"name": "PUBLISHED"
+			}
+		},
+		{
+			"$type": "Page",
+			"id": 2,
+			"title": "Contact",
+			"hero": {
+				"$type": "Hero",
+				"type": {
+					"$type": "HeroType",
+					"name": "NONE"
+				},
+				"richText": "",
+				"links": []
+			},
+			"layout": [
+				{
+					"$type": "FormBlock",
+					"form": {
+						"$type": "Form",
+						"id": 1
+					},
+					"introContent": "<h3>Example contact form:</h3>",
+					"enableIntro": "true"
+				}
+			],
+			"slug": "contact",
+			"documentStatus": {
+				"$type": "Document.Status",
+				"name": "PUBLISHED"
+			}
+		}
+	],
+	"posts": [
+		{
+			"$type": "Post",
+			"id": 1,
+			"title": "TodoMVC",
+			"meta": {
+				"$type": "Meta",
+				"title": "TodoMVC",
+				"description": "The classic frontend task manager rebuilt with clean, minimal code and zero framework bloat."
+			},
+			"slug": "todomvc",
+			"authors": [
+				{
+					"$type": "User",
+					"id": 1
+				}
+			],
+			"links": [
+				{
+					"$type": "Link",
+					"type": {
+						"$type": "LinkType",
+						"name": "CUSTOM"
+					},
+					"uri": "#/todomvc",
+					"text": "Live Demo",
+					"appearance": {
+						"$type": "LinkAppearance",
+						"name": "DEFAULT"
+					}
+				},
+				{
+					"$type": "Link",
+					"type": {
+						"$type": "LinkType",
+						"name": "CUSTOM"
+					},
+					"uri": "https://github.com/diego-schivo/janilla/tree/main/apps/todomvc",
+					"text": "Source Code",
+					"appearance": {
+						"$type": "LinkAppearance",
+						"name": "DEFAULT"
+					},
+					"newTab": true
+				}
+			],
+			"createdAt": "2025-02-16T09:07:44.965918Z",
+			"documentStatus": {
+				"$type": "Document.Status",
+				"name": "PUBLISHED"
+			}
+		},
+		{
+			"$type": "Post",
+			"id": 2,
+			"title": "Spring PetClinic",
+			"meta": {
+				"$type": "Meta",
+				"title": "Spring PetClinic",
+				"description": "A faithful rewrite of the iconic Spring sample application, demonstrating domain modeling, forms, and data persistence without heavy enterprise overhead."
+			},
+			"slug": "spring-petClinic",
+			"authors": [
+				{
+					"$type": "User",
+					"id": 1
+				}
+			],
+			"links": [
+				{
+					"$type": "Link",
+					"type": {
+						"$type": "LinkType",
+						"name": "CUSTOM"
+					},
+					"uri": "#/petclinic",
+					"text": "Live Demo",
+					"appearance": {
+						"$type": "LinkAppearance",
+						"name": "DEFAULT"
+					}
+				},
+				{
+					"$type": "Link",
+					"type": {
+						"$type": "LinkType",
+						"name": "CUSTOM"
+					},
+					"uri": "https://github.com/diego-schivo/janilla/tree/main/apps/petclinic",
+					"text": "Source Code",
+					"appearance": {
+						"$type": "LinkAppearance",
+						"name": "DEFAULT"
+					},
+					"newTab": true
+				}
+			],
+			"createdAt": "2025-02-16T09:07:44.965918Z",
+			"documentStatus": {
+				"$type": "Document.Status",
+				"name": "PUBLISHED"
+			}
+		},
+		{
+			"$type": "Post",
+			"id": 3,
+			"title": "Angular Homes",
+			"meta": {
+				"$type": "Meta",
+				"title": "Angular Homes",
+				"description": "A property listing and search app adapted from the official Angular tutorial, powered by server-rendered views and standard web APIs."
+			},
+			"slug": "angular-homes",
+			"authors": [
+				{
+					"$type": "User",
+					"id": 1
+				}
+			],
+			"links": [
+				{
+					"$type": "Link",
+					"type": {
+						"$type": "LinkType",
+						"name": "CUSTOM"
+					},
+					"uri": "#/homes",
+					"text": "Live Demo",
+					"appearance": {
+						"$type": "LinkAppearance",
+						"name": "DEFAULT"
+					}
+				},
+				{
+					"$type": "Link",
+					"type": {
+						"$type": "LinkType",
+						"name": "CUSTOM"
+					},
+					"uri": "https://github.com/diego-schivo/janilla/tree/main/apps/homes",
+					"text": "Source Code",
+					"appearance": {
+						"$type": "LinkAppearance",
+						"name": "DEFAULT"
+					},
+					"newTab": true
+				}
+			],
+			"createdAt": "2025-02-16T09:07:44.965918Z",
+			"documentStatus": {
+				"$type": "Document.Status",
+				"name": "PUBLISHED"
+			}
+		},
+		{
+			"$type": "Post",
+			"id": 4,
+			"title": "React Router Address Book",
+			"meta": {
+				"$type": "Meta",
+				"title": "React Router Address Book",
+				"description": "An interactive contact manager featuring nested views, search filtering, and instant state updates without a complex client-side router."
+			},
+			"slug": "react-router-address-book",
+			"authors": [
+				{
+					"$type": "User",
+					"id": 1
+				}
+			],
+			"links": [
+				{
+					"$type": "Link",
+					"type": {
+						"$type": "LinkType",
+						"name": "CUSTOM"
+					},
+					"uri": "#/addressbook",
+					"text": "Live Demo",
+					"appearance": {
+						"$type": "LinkAppearance",
+						"name": "DEFAULT"
+					}
+				},
+				{
+					"$type": "Link",
+					"type": {
+						"$type": "LinkType",
+						"name": "CUSTOM"
+					},
+					"uri": "https://github.com/diego-schivo/janilla/tree/main/apps/addressbook",
+					"text": "Source Code",
+					"appearance": {
+						"$type": "LinkAppearance",
+						"name": "DEFAULT"
+					},
+					"newTab": true
+				}
+			],
+			"createdAt": "2025-02-16T09:07:44.965918Z",
+			"documentStatus": {
+				"$type": "Document.Status",
+				"name": "PUBLISHED"
+			}
+		},
+		{
+			"$type": "Post",
+			"id": 5,
+			"title": "Next.js Acme Dashboard",
+			"meta": {
+				"$type": "Meta",
+				"title": "Next.js Acme Dashboard",
+				"description": "A full-featured financial dashboard with authentication, data tables, and live metrics, replacing a full Next.js stack with a lightweight Java core."
+			},
+			"slug": "next-js-acme-dashboard",
+			"authors": [
+				{
+					"$type": "User",
+					"id": 1
+				}
+			],
+			"links": [
+				{
+					"$type": "Link",
+					"type": {
+						"$type": "LinkType",
+						"name": "CUSTOM"
+					},
+					"uri": "#/acmedashboard",
+					"text": "Live Demo",
+					"appearance": {
+						"$type": "LinkAppearance",
+						"name": "DEFAULT"
+					}
+				},
+				{
+					"$type": "Link",
+					"type": {
+						"$type": "LinkType",
+						"name": "CUSTOM"
+					},
+					"uri": "https://github.com/diego-schivo/janilla/tree/main/apps/acmedashboard",
+					"text": "Source Code",
+					"appearance": {
+						"$type": "LinkAppearance",
+						"name": "DEFAULT"
+					},
+					"newTab": true
+				}
+			],
+			"createdAt": "2025-02-16T09:07:44.965918Z",
+			"documentStatus": {
+				"$type": "Document.Status",
+				"name": "PUBLISHED"
+			}
+		},
+		{
+			"$type": "Post",
+			"id": 6,
+			"title": "RealWorld Conduit",
+			"meta": {
+				"$type": "Meta",
+				"title": "RealWorld Conduit",
+				"description": "A complete Medium.com clone implementing the full RealWorld spec, including JWT authentication, user profiles, feeds, comments, and tags."
+			},
+			"slug": "realworld-conduit",
+			"authors": [
+				{
+					"$type": "User",
+					"id": 1
+				}
+			],
+			"links": [
+				{
+					"$type": "Link",
+					"type": {
+						"$type": "LinkType",
+						"name": "CUSTOM"
+					},
+					"uri": "#/conduit",
+					"text": "Live Demo",
+					"appearance": {
+						"$type": "LinkAppearance",
+						"name": "DEFAULT"
+					}
+				},
+				{
+					"$type": "Link",
+					"type": {
+						"$type": "LinkType",
+						"name": "CUSTOM"
+					},
+					"uri": "https://github.com/diego-schivo/janilla/tree/main/apps/conduit",
+					"text": "Source Code",
+					"appearance": {
+						"$type": "LinkAppearance",
+						"name": "DEFAULT"
+					},
+					"newTab": true
+				}
+			],
+			"createdAt": "2025-02-16T09:07:44.965918Z",
+			"documentStatus": {
+				"$type": "Document.Status",
+				"name": "PUBLISHED"
+			}
+		},
+		{
+			"$type": "Post",
+			"id": 7,
+			"title": "Payload Blank Template",
+			"meta": {
+				"$type": "Meta",
+				"title": "Payload Blank Template",
+				"description": "A clean headless CMS starter showcasing custom content schemas, the built-in storage engine, and the auto-generated admin panel."
+			},
+			"slug": "payload-blank-template",
+			"authors": [
+				{
+					"$type": "User",
+					"id": 1
+				}
+			],
+			"links": [
+				{
+					"$type": "Link",
+					"type": {
+						"$type": "LinkType",
+						"name": "CUSTOM"
+					},
+					"uri": "#/blanktemplate",
+					"text": "Live Demo",
+					"appearance": {
+						"$type": "LinkAppearance",
+						"name": "DEFAULT"
+					}
+				},
+				{
+					"$type": "Link",
+					"type": {
+						"$type": "LinkType",
+						"name": "CUSTOM"
+					},
+					"uri": "https://github.com/diego-schivo/janilla/tree/main/apps/blanktemplate",
+					"text": "Source Code",
+					"appearance": {
+						"$type": "LinkAppearance",
+						"name": "DEFAULT"
+					},
+					"newTab": true
+				}
+			],
+			"createdAt": "2025-02-16T09:07:44.965918Z",
+			"documentStatus": {
+				"$type": "Document.Status",
+				"name": "PUBLISHED"
+			}
+		},
+		{
+			"$type": "Post",
+			"id": 8,
+			"title": "Payload Website Template",
+			"meta": {
+				"$type": "Meta",
+				"title": "Payload Website Template",
+				"description": "A production-ready marketing and editorial site builder with modular page layouts, media management, and customizable admin workflows."
+			},
+			"slug": "payload-website-template",
+			"authors": [
+				{
+					"$type": "User",
+					"id": 1
+				}
+			],
+			"links": [
+				{
+					"$type": "Link",
+					"type": {
+						"$type": "LinkType",
+						"name": "CUSTOM"
+					},
+					"uri": "#/websitetemplate",
+					"text": "Live Demo",
+					"appearance": {
+						"$type": "LinkAppearance",
+						"name": "DEFAULT"
+					}
+				},
+				{
+					"$type": "Link",
+					"type": {
+						"$type": "LinkType",
+						"name": "CUSTOM"
+					},
+					"uri": "https://github.com/diego-schivo/janilla/tree/main/apps/websitetemplate",
+					"text": "Source Code",
+					"appearance": {
+						"$type": "LinkAppearance",
+						"name": "DEFAULT"
+					},
+					"newTab": true
+				}
+			],
+			"createdAt": "2025-02-16T09:07:44.965918Z",
+			"documentStatus": {
+				"$type": "Document.Status",
+				"name": "PUBLISHED"
+			}
+		},
+		{
+			"$type": "Post",
+			"id": 9,
+			"title": "Payload E-Commerce Template",
+			"meta": {
+				"$type": "Meta",
+				"title": "Payload E-Commerce Template",
+				"description": "A complete online storefront and back-office system featuring product catalogs, shopping carts, checkout flows, and order management."
+			},
+			"slug": "payload-e-commerce-template",
+			"authors": [
+				{
+					"$type": "User",
+					"id": 1
+				}
+			],
+			"links": [
+				{
+					"$type": "Link",
+					"type": {
+						"$type": "LinkType",
+						"name": "CUSTOM"
+					},
+					"uri": "#/ecommercetemplate",
+					"text": "Live Demo",
+					"appearance": {
+						"$type": "LinkAppearance",
+						"name": "DEFAULT"
+					}
+				},
+				{
+					"$type": "Link",
+					"type": {
+						"$type": "LinkType",
+						"name": "CUSTOM"
+					},
+					"uri": "https://github.com/diego-schivo/janilla/tree/main/apps/ecommercetemplate",
+					"text": "Source Code",
+					"appearance": {
+						"$type": "LinkAppearance",
+						"name": "DEFAULT"
+					},
+					"newTab": true
+				}
+			],
+			"createdAt": "2025-02-16T09:07:44.965918Z",
+			"documentStatus": {
+				"$type": "Document.Status",
+				"name": "PUBLISHED"
+			}
+		}
+	],
+	"redirects": [],
+	"searchResults": [],
+	"users": [
+		{
+			"$type": "User",
+			"id": 1,
+			"name": "Demo Author",
+			"email": "demo-author@janilla.com",
+			"salt": "b99966fba75e6ed4a3206da3dd888e5b",
+			"hash": "c73c5f4d61cf1f9ef10ec1a0eb7b4d49ddd8ad2bf6815b2b3bf0a07dfb795d1e32eb7a89565bb8f844f85d5cb08b400fe8ea925a1b05f6720453d766a1a6941d",
+			"roles": [
+				{
+					"$type": "UserRole",
+					"name": "ADMIN"
+				}
+			]
+		}
+	]
+}

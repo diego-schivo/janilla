@@ -9,6 +9,10 @@
 	"httpServer": {
 		"port": 8080
 	},
+	"jwt": {
+		"cookie": "conduit-token",
+		"key": "secretkey"
+	},
 	"key": "conduit",
 	"title": "Conduit"
 }

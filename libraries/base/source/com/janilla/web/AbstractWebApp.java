@@ -134,6 +134,7 @@ public abstract class AbstractWebApp<C extends WebAppConfig, D extends Domain> i
 		var h = app.httpHandler();
 		var s = app.diFactory().newInstance(app.diFactory().classFor(HttpServer.class),
 				Java.hashMap("endpoint", e, "sslContext", c, "handler", h));
+//		ScopedValue.where(HttpServer.SCOPED, s).run(s::serve);
 		s.serve();
 	}
 

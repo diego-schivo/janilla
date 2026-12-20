@@ -27,5 +27,5 @@ package com.janilla.newecommerce.frontend;
 import com.janilla.ecommercetemplate.frontend.EcommerceFrontendConfig;
 import com.janilla.newecommerce.NewEcommerceConfig;
 
-public interface NewEcommerceFrontendConfig extends EcommerceFrontendConfig, NewEcommerceConfig {
+public interface NewEcommerceFrontendConfig extends NewEcommerceConfig, EcommerceFrontendConfig {
 }

@@ -27,7 +27,7 @@ package com.janilla.blanktemplate.backend;
 import com.janilla.backend.web.BackendConfig;
 import com.janilla.blanktemplate.BlankConfig;
 
-public interface BlankBackendConfig extends BackendConfig, BlankConfig {
+public interface BlankBackendConfig extends BlankConfig, BackendConfig {
 
 	Boolean liveDemo();
 

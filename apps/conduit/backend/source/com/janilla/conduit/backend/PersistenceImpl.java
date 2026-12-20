@@ -51,16 +51,13 @@ import com.janilla.java.Copier;
 import com.janilla.java.Property;
 import com.janilla.persistence.Entity;
 
-class PersistenceImpl extends BlankPersistence<ConduitBackendConfig> {
+class PersistenceImpl extends BlankPersistence<ConduitBackendConfig, ConduitDomain> {
 
 	private static final Logger LOGGER = System.getLogger(PersistenceImpl.class.getName());
 
-	protected final ConduitDomain domain;
-
 	PersistenceImpl(SqliteDatabase database, List<Class<? extends Entity<?>>> storables, DiFactory diFactory,
-			ConduitBackendConfig config, Class<?> seedDataClass, Copier copier, ConduitDomain domain) {
-		super(database, storables, diFactory, config, seedDataClass, copier);
-		this.domain = domain;
+			ConduitBackendConfig config, ConduitDomain domain, Class<?> seedDataClass, Copier copier) {
+		super(database, storables, diFactory, config, domain, seedDataClass, copier);
 	}
 
 	@Override

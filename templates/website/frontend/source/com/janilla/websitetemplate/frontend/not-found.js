@@ -33,4 +33,8 @@ export default class NotFound extends BlankNotFound {
     static get templateNames() {
         return ["not-found"];
     }
+
+    static get observedAttributes() {
+        return [];
+    }
 }

@@ -1,3 +1,3 @@
 {
-	"com.janilla.addressbook.backend.AddressBookBackend": "DEBUG"
+	"com.janilla.addressbook.backend.AddressBookBackend": "INFO"
 }

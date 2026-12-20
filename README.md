@@ -46,7 +46,7 @@ Follow these steps to run the project locally on your machine.
 
 3. **Create a new app**
    ```bash
-   mvn exec:exec -pl tools/create-example
+   mvn exec:exec -pl tools/create-app
    ```
 
 4. **Run the app**

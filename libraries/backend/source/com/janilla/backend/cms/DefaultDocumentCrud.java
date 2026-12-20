@@ -192,9 +192,8 @@ public class DefaultDocumentCrud<ID extends Comparable<ID>, D extends Document<I
 				persistence.database().table(versionTable).delete(new Object[] { a.id2 }, x -> {
 					var oo = x.reduce((_, y) -> y).get();
 //					IO.println("oo=" + Arrays.toString(oo));
-					@SuppressWarnings("unchecked")
-					var v1 = (Version<ID, D>) parse((String) oo.toArray()[1], Version.class);
-					a.v1 = v1;
+					var s = (String) oo.toArray()[1];
+					a.v1 = parseVersion(s);
 				});
 				persistence.database().table(versionTable).insert(_ -> {
 					a.v2 = new Version<>(a.id2, a.d2);
@@ -229,9 +228,8 @@ public class DefaultDocumentCrud<ID extends Comparable<ID>, D extends Document<I
 			var vv = new ArrayList<Version<ID, D>>(ids.size());
 			ids.forEach(x -> t.delete(new Object[] { x }, y -> {
 				var oo = y.findFirst().get();
-				@SuppressWarnings("unchecked")
-				var v = (Version<ID, D>) parse((String) oo.toArray()[1], Version.class);
-				vv.add(v);
+				var s = (String) oo.toArray()[1];
+				vv.add(parseVersion(s));
 			}));
 			updateVersionIndexes(vv, null, id);
 			return d;
@@ -258,9 +256,8 @@ public class DefaultDocumentCrud<ID extends Comparable<ID>, D extends Document<I
 			var vv = new ArrayList<Version<ID, D>>(ids.size());
 			ids.forEach(x -> persistence.database().table(versionTable).select(new Object[] { x }, y -> {
 				var oo = y.findFirst().get();
-				@SuppressWarnings("unchecked")
-				var v = (Version<ID, D>) parse((String) oo.toArray()[1], Version.class);
-				vv.add(v);
+				var s = (String) oo.toArray()[1];
+				vv.add(parseVersion(s));
 			}));
 			return vv;
 		}, false);
@@ -279,12 +276,7 @@ public class DefaultDocumentCrud<ID extends Comparable<ID>, D extends Document<I
 			persistence.database().table(versionTable).select(new Object[] { versionId }, x -> {
 				var oo = x.findFirst().get();
 				var s = (String) oo.toArray()[1];
-				var t = new SimpleParameterizedType(Version.class, JavaReflect.property(type, "id").type(), type);
-
-				@SuppressWarnings("unchecked")
-				var v1 = (Version<ID, D>) parse(s, t);
-
-				a.v = v1;
+				a.v = parseVersion(s);
 			});
 
 			return a.v;
@@ -315,6 +307,18 @@ public class DefaultDocumentCrud<ID extends Comparable<ID>, D extends Document<I
 		}, true);
 	}
 
+	@SuppressWarnings("unchecked")
+	protected Version<ID, D> parseVersion(String s) {
+		var t = new SimpleParameterizedType(Version.class, JavaReflect.property(type, "id").type(), type);
+		return (Version<ID, D>) parse(s, t);
+	}
+
+	@Override
+	protected int referenceDepth(ReflectionValueIterator valueIterator) {
+		var d = super.referenceDepth(valueIterator);
+		return valueIterator.context().stack().peekLast() instanceof Version ? d + 3 : d;
+	}
+
 	protected void updateVersionIndexes(List<Version<ID, D>> vv1, List<Version<ID, D>> vv2, ID id) {
 		class A {
 			D d1;
@@ -337,11 +341,5 @@ public class DefaultDocumentCrud<ID extends Comparable<ID>, D extends Document<I
 			}
 
 		updateIndexes(a.d1, a.d2, x -> persistence.database().index(name + "." + x + "Draft", "table"));
-	}
-
-	@Override
-	protected int referenceDepth(ReflectionValueIterator valueIterator) {
-		var d = super.referenceDepth(valueIterator);
-		return valueIterator.context().stack().peekLast() instanceof Version ? d + 3 : d;
 	}
 }

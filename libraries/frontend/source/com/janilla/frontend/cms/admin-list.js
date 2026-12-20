@@ -213,7 +213,7 @@ export default class AdminList extends WebComponent {
                 break;
             case "confirm-delete": {
                 const u = new URL(`${a.customEnv.apiUrl}/${n}`, location.href);
-                Array.prototype.forEach.call(this.querySelectorAll("[value]:checked"), x => u.searchParams.append("id", x.value));
+                Array.prototype.forEach.call(this.querySelectorAll("tbody [value]:checked"), x => u.searchParams.append("id", x.value));
                 const j = await (await fetch(u, {
                     method: "DELETE",
                     credentials: "include"
@@ -230,7 +230,7 @@ export default class AdminList extends WebComponent {
             }
             case "confirm-publish": {
                 const u = new URL(`${a.customEnv.apiUrl}/${n}`, location.href);
-                Array.prototype.forEach.call(this.querySelectorAll("[value]:checked"), x => u.searchParams.append("id", x.value));
+                Array.prototype.forEach.call(this.querySelectorAll("tbody [value]:checked"), x => u.searchParams.append("id", x.value));
                 await (await fetch(u, {
                     method: "PATCH",
                     credentials: "include",
@@ -246,7 +246,7 @@ export default class AdminList extends WebComponent {
             }
             case "confirm-unpublish": {
                 const u = new URL(`${a.customEnv.apiUrl}/${n}`, location.href);
-                Array.prototype.forEach.call(this.querySelectorAll("[value]:checked"), x => u.searchParams.append("id", x.value));
+                Array.prototype.forEach.call(this.querySelectorAll("tbody [value]:checked"), x => u.searchParams.append("id", x.value));
                 await (await fetch(u, {
                     method: "PATCH",
                     credentials: "include",

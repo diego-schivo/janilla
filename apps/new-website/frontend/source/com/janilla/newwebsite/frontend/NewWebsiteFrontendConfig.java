@@ -24,8 +24,8 @@
  */
 package com.janilla.newwebsite.frontend;
 
-import com.janilla.websitetemplate.frontend.WebsiteFrontendConfig;
 import com.janilla.newwebsite.NewWebsiteConfig;
+import com.janilla.websitetemplate.frontend.WebsiteFrontendConfig;
 
-public interface NewWebsiteFrontendConfig extends WebsiteFrontendConfig, NewWebsiteConfig {
+public interface NewWebsiteFrontendConfig extends NewWebsiteConfig, WebsiteFrontendConfig {
 }

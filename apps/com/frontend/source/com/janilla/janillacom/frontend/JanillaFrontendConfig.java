@@ -28,7 +28,7 @@ import java.util.Map;
 import com.janilla.janillacom.JanillaConfig;
 import com.janilla.websitetemplate.frontend.WebsiteFrontendConfig;
 
-public interface JanillaFrontendConfig extends WebsiteFrontendConfig, JanillaConfig {
+public interface JanillaFrontendConfig extends JanillaConfig, WebsiteFrontendConfig {
 
 	Map<String, ?> frontends();
 }

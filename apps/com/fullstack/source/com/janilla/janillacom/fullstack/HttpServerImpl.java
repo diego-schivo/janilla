@@ -48,10 +48,11 @@ import com.janilla.http.HttpExchange;
 import com.janilla.http.HttpHandler;
 import com.janilla.http.HttpRequest;
 import com.janilla.http.HttpResponse;
-import com.janilla.java.Scope;
+import com.janilla.ioc.DiFactory;
 import com.janilla.janillacom.JanillaDomain;
 import com.janilla.janillacom.backend.JanillaBackend;
 import com.janilla.janillacom.frontend.JanillaFrontend;
+import com.janilla.java.Scope;
 import com.janilla.net.AmountLimiter;
 import com.janilla.net.Blacklister;
 import com.janilla.net.FilterTransfer;
@@ -70,15 +71,18 @@ class HttpServerImpl extends DefaultHttpServer {
 	protected final Blacklister blacklister = new Blacklister(
 			Pattern.compile("aws|config|docker|env|info|node|php|sql|wp|yml"));
 
+	protected final ConfigImpl config;
+
 	protected final JanillaFrontend frontend;
 
 	protected final RateLimiter<InetAddress> requestRateLimiter = new RateLimiter<>(1000, 60);
 
-	public HttpServerImpl(SocketAddress endpoint, SSLContext sslContext, HttpHandler handler, JanillaFrontend frontend,
-			JanillaBackend backend) {
-		super(endpoint, sslContext, handler);
+	public HttpServerImpl(SocketAddress endpoint, SSLContext sslContext, HttpHandler handler, DiFactory diFactory,
+			JanillaFrontend frontend, JanillaBackend backend, ConfigImpl config) {
+		super(endpoint, sslContext, handler, diFactory);
 		this.frontend = frontend;
 		this.backend = backend;
+		this.config = config;
 	}
 
 	@Override
@@ -101,7 +105,7 @@ class HttpServerImpl extends DefaultHttpServer {
 				public int read() {
 					var n = super.read();
 
-					if (n > 0 && !l.test(n))
+					if (n > 0 && !l.test(n) && config.liveDemo())
 						throw new IllegalStateException("Request size limit exceeded");
 
 					return n;

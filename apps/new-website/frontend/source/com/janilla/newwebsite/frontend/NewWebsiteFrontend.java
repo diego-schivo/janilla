@@ -26,10 +26,12 @@ package com.janilla.newwebsite.frontend;
 
 import java.lang.System.Logger;
 import java.lang.System.Logger.Level;
+import java.util.Map;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 
 import com.janilla.websitetemplate.frontend.WebsiteFrontend;
+import com.janilla.blanktemplate.frontend.DownloadResourcesProvider;
 import com.janilla.http.HttpClient;
 import com.janilla.ioc.DiFactory;
 import com.janilla.ioc.Ioc;
@@ -78,6 +80,8 @@ public class NewWebsiteFrontend extends WebsiteFrontend<NewWebsiteFrontendConfig
 		super.putResourcePrefixes();
 
 		resourcesProviders.put(new PackageResourcesProvider("com.janilla.websitetemplate.frontend"), "/website");
+		resourcesProviders.put(
+				diFactory.newInstance(DownloadResourcesProvider.class, Map.of("url", GEIST_FONT_DOWNLOAD)), "/website");
 		resourcesProviders.put(new PackageResourcesProvider("com.janilla.newwebsite.frontend"), "");
 	}
 }

@@ -45,7 +45,7 @@ public class BlankPersistenceBuilder extends PersistenceBuilder {
 		var s = seed();
 		var p = super.build(diFactory);
 		if (s)
-			((BlankPersistence<?>) p).seed();
+			((BlankPersistence<?, ?>) p).seed();
 		return p;
 	}
 

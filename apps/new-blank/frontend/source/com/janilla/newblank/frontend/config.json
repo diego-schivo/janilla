@@ -9,6 +9,10 @@
 	"httpServer": {
 		"port": 8080
 	},
+	"jwt": {
+		"cookie": "new-blank-token",
+		"key": "secretkey"
+	},
 	"key": "new-blank",
 	"title": "Janilla New Blank"
 }

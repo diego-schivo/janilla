@@ -1,7 +1,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2010-2026 Google LLC. https://angular.dev/license
+ * Copyright (c) 2024 Vercel, Inc.
  * Copyright (c) 2024-2026 Diego Schivo
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -30,12 +30,14 @@ import java.nio.file.FileSystems;
 import java.nio.file.Files;
 import java.util.Map;
 
+import com.janilla.acmedashboard.AcmeDashboardDomain;
 import com.janilla.blanktemplate.frontend.DownloadResourcesProvider;
 
 class OriginalResourcesProvider extends DownloadResourcesProvider {
 
-	OriginalResourcesProvider(AcmeDashboardFrontendConfig config) {
-		super("https://raw.githubusercontent.com/vercel/next-learn/refs/heads/main/dashboard/final-example", config);
+	OriginalResourcesProvider(AcmeDashboardFrontendConfig config, AcmeDashboardDomain domain) {
+		super("https://raw.githubusercontent.com/vercel/next-learn/refs/heads/main/dashboard/final-example", config,
+				domain);
 	}
 
 	@Override
@@ -54,7 +56,7 @@ class OriginalResourcesProvider extends DownloadResourcesProvider {
 				var d = f.getParent();
 				if (!Files.exists(d))
 					Files.createDirectories(d);
-				download(url + s, f);
+				domain.download(url + s, f);
 			}
 
 			for (var s : new String[] { "arrow-left.svg", "arrow-path.svg", "arrow-right.svg", "at-symbol.svg",
@@ -66,7 +68,7 @@ class OriginalResourcesProvider extends DownloadResourcesProvider {
 				var d = f.getParent();
 				if (!Files.exists(d))
 					Files.createDirectories(d);
-				download(
+				domain.download(
 						"https://raw.githubusercontent.com/tailwindlabs/heroicons/refs/heads/master/optimized/24/outline/"
 								+ s,
 						f);

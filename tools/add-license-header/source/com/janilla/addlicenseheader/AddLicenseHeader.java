@@ -275,6 +275,7 @@ public class AddLicenseHeader {
 						Map.entry(Path.of("apps/new-blank"), MIT_PAYLOAD.split("\n")),
 						Map.entry(Path.of("apps/new-ecommerce"), MIT_PAYLOAD.split("\n")),
 						Map.entry(Path.of("apps/new-website"), MIT_PAYLOAD.split("\n")),
+						Map.entry(Path.of("apps/official-website"), MIT.split("\n")),
 						Map.entry(Path.of("apps/petclinic"), APACHE2_PETCLINIC.split("\n")),
 						Map.entry(Path.of("apps/todomvc"), MIT_TODOMVC.split("\n")),
 						Map.entry(Path.of("templates/blank"), MIT_PAYLOAD.split("\n")),

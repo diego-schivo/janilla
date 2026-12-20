@@ -23,12 +23,13 @@ import java.nio.file.Files;
 import java.util.Map;
 
 import com.janilla.blanktemplate.frontend.DownloadResourcesProvider;
+import com.janilla.petclinic.PetclinicDomain;
 
 class StaticResourcesProvider extends DownloadResourcesProvider {
 
-	StaticResourcesProvider(PetclinicFrontendConfig config) {
+	StaticResourcesProvider(PetclinicFrontendConfig config, PetclinicDomain domain) {
 		super("https://raw.githubusercontent.com/spring-projects/spring-petclinic/refs/heads/main/src/main/resources/static",
-				config);
+				config, domain);
 	}
 
 	@Override
@@ -51,7 +52,7 @@ class StaticResourcesProvider extends DownloadResourcesProvider {
 				var d = f.getParent();
 				if (!Files.exists(d))
 					Files.createDirectories(d);
-				download(url + s, f);
+				domain.download(url + s, f);
 			}
 		} catch (IOException e) {
 			throw new UncheckedIOException(e);

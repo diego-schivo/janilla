@@ -31,12 +31,13 @@ import java.nio.file.Files;
 import java.util.Map;
 
 import com.janilla.blanktemplate.frontend.DownloadResourcesProvider;
+import com.janilla.homes.HomesDomain;
 
 class OriginalResourcesProvider extends DownloadResourcesProvider {
 
-	OriginalResourcesProvider(HomesFrontendConfig config) {
+	OriginalResourcesProvider(HomesFrontendConfig config, HomesDomain domain) {
 		super("https://raw.githubusercontent.com/angular/angular/refs/heads/main/adev/src/content/tutorials/first-app/steps/14-http/src-final",
-				config);
+				config, domain);
 	}
 
 	@Override
@@ -52,7 +53,7 @@ class OriginalResourcesProvider extends DownloadResourcesProvider {
 				var d = f.getParent();
 				if (!Files.exists(d))
 					Files.createDirectories(d);
-				download(url + s, f);
+				domain.download(url + s, f);
 			}
 		} catch (IOException e) {
 			throw new UncheckedIOException(e);

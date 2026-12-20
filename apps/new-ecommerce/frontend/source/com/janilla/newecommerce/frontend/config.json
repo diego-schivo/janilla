@@ -9,6 +9,10 @@
 	"httpServer": {
 		"port": 8080
 	},
+	"jwt": {
+		"cookie": "new-ecommerce-token",
+		"key": "secretkey"
+	},
 	"key": "new-ecommerce",
 	"title": "Janilla New Ecommerce"
 }

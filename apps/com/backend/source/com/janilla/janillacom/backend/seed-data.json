@@ -70,7 +70,7 @@
 		"id": 1,
 		"navItems": [
 			{
-				"$type": "LinkImpl",
+				"$type": "Link",
 				"type": {
 					"$type": "LinkType",
 					"name": "CUSTOM"
@@ -79,7 +79,7 @@
 				"text": "Admin"
 			},
 			{
-				"$type": "LinkImpl",
+				"$type": "Link",
 				"type": {
 					"$type": "LinkType",
 					"name": "CUSTOM"
@@ -88,7 +88,7 @@
 				"text": "Source Code"
 			},
 			{
-				"$type": "LinkImpl",
+				"$type": "Link",
 				"type": {
 					"$type": "LinkType",
 					"name": "CUSTOM"
@@ -105,13 +105,14 @@
 		"id": 1,
 		"navItems": [
 			{
-				"$type": "LinkImpl",
+				"$type": "Link",
 				"type": {
 					"$type": "LinkType",
 					"name": "CUSTOM"
 				},
 				"uri": "https://github.com/diego-schivo/janilla",
-				"text": "Source Code"
+				"text": "Source Code",
+				"newTab": true
 			}
 		]
 	},
@@ -141,7 +142,7 @@
 				"richText": "<h1>The vanilla foundation to build the lightweight web</h1><p>Janilla leverages standard technologies and principles to let you develop overengineering-free equivalent of web applications relying on heavy frameworks.</p>",
 				"links": [
 					{
-						"$type": "LinkImpl",
+						"$type": "Link",
 						"type": {
 							"$type": "LinkType",
 							"name": "CUSTOM"
@@ -151,7 +152,8 @@
 						"appearance": {
 							"$type": "LinkAppearance",
 							"name": "DEFAULT"
-						}
+						},
+						"newTab": true
 					}
 				],
 				"media": {
@@ -259,7 +261,7 @@
 	"searchResults": [],
 	"users": [
 		{
-			"$type": "UserImpl",
+			"$type": "User",
 			"id": 1,
 			"name": "Demo Author",
 			"email": "demo-author@janilla.com",
@@ -267,7 +269,7 @@
 			"hash": "c73c5f4d61cf1f9ef10ec1a0eb7b4d49ddd8ad2bf6815b2b3bf0a07dfb795d1e32eb7a89565bb8f844f85d5cb08b400fe8ea925a1b05f6720453d766a1a6941d",
 			"roles": [
 				{
-					"$type": "UserRoleImpl",
+					"$type": "UserRole",
 					"name": "ADMIN"
 				}
 			]

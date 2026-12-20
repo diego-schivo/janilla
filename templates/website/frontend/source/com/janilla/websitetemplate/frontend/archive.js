@@ -34,6 +34,10 @@ export default class Archive extends WebComponent {
         return ["archive"];
     }
 
+    static get observedAttributes() {
+        return [];
+    }
+
     async updateDisplay() {
         let hs = history.state;
         const a = this.closest("app-element");
@@ -51,11 +55,16 @@ export default class Archive extends WebComponent {
         this.appendChild(this.interpolateDom({
             $template: "",
             ...d,
-            posts: hs.posts?.map(x => ({
-                ...a.baseInput,
-                $template: "post",
-                ...x
-            }))
+            posts: hs.posts?.map(x => this.postData(x))
         }));
+    }
+
+    postData(post) {
+		const a = this.closest("app-element");
+        return {
+            ...a.baseInput,
+            $template: "post",
+            ...post
+        };
     }
 }

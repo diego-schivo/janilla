@@ -85,7 +85,7 @@ public class WebsiteBackend<C extends WebsiteBackendConfig, D extends WebsiteDom
 
 	@Handle(method = "POST", path = "/api/seed")
 	public void seed() throws IOException {
-		((WebsitePersistence<?>) persistence).seed();
+		((WebsitePersistence<?, ?>) persistence).seed();
 	}
 
 	@Override

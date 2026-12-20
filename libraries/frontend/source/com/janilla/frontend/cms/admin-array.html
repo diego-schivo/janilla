@@ -23,7 +23,7 @@
     <article>
       <header>
         <h4>${title}</h4>
-        <select>
+        <select class="array-action-select">
           <!--${options}-->
         </select>
         <label>
@@ -42,7 +42,7 @@
 </template>
 
 <template id="fields">
-  <admin-fields data-path="${path}" data-updated-at="${updatedAt}" data-array-key="${arrayKey}"></cms-object>
+  <admin-fields data-path="${path}" data-updated-at="${updatedAt}" data-array-key="${arrayKey}"></admin-fields>
 </template>
 
 <template id="upload">

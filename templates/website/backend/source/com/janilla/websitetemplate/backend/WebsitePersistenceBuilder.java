@@ -46,7 +46,7 @@ public class WebsitePersistenceBuilder extends PersistenceBuilder {
 		var e = Files.exists(databaseFile);
 		var p = super.build(diFactory);
 		if (!e && config.liveDemo())
-			((WebsitePersistence<?>) p).seed();
+			((WebsitePersistence<?, ?>) p).seed();
 		return p;
 	}
 }

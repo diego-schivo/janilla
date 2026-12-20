@@ -28,5 +28,5 @@ package com.janilla.conduit.frontend;
 import com.janilla.blanktemplate.frontend.BlankFrontendConfig;
 import com.janilla.conduit.ConduitConfig;
 
-public interface ConduitFrontendConfig extends BlankFrontendConfig, ConduitConfig {
+public interface ConduitFrontendConfig extends ConduitConfig, BlankFrontendConfig {
 }

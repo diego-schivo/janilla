@@ -17,5 +17,8 @@
 		"cookie": "acme-dashboard-token",
 		"key": "secretkey"
 	},
-	"liveDemo": false
+	"liveDemo": false,
+	"upload": {
+		"directory": "~/janilla/data/acme-dashboard-upload"
+	}
 }

@@ -9,6 +9,10 @@
 	"httpServer": {
 		"port": 8080
 	},
+	"jwt": {
+		"cookie": "petclinic-token",
+		"key": "secretkey"
+	},
 	"key": "petclinic",
 	"title": "Petclinic"
 }

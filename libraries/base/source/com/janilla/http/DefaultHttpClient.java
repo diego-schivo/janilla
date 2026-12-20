@@ -74,7 +74,8 @@ public class DefaultHttpClient implements HttpClient {
 
 	@Override
 	public <R> R send(HttpRequest request, Function<HttpResponse, R> function) {
-		LOGGER.log(Level.INFO, "{0} {1}", request.getHeaderValue(":method"), request.getUri());
+		if (LOGGER.isLoggable(Level.INFO))
+			LOGGER.log(Level.INFO, "{0} {1}", request.getHeaderValue(":method"), request.getUri());
 
 		try (var ch = SocketChannel.open()) {
 			{

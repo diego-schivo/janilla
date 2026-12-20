@@ -34,6 +34,10 @@ export default class Posts extends WebComponent {
         return ["posts"];
     }
 
+    static get observedAttributes() {
+        return [];
+    }
+
     async updateDisplay() {
         let hs = history.state;
         const a = this.closest("app-element");

@@ -1,4 +1,4 @@
 {
-	"com.janilla.janillacom.fullstack.JanillaFullstack": "DEBUG",
-	"com.janilla.net.AbstractServer": "DEBUG"
+	"com.janilla.janillacom.fullstack.JanillaFullstack": "INFO",
+	"com.janilla.net.AbstractServer": "INFO"
 }

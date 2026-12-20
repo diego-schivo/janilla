@@ -28,7 +28,7 @@ import com.janilla.blanktemplate.backend.BlankBackendConfig;
 import com.janilla.blanktemplate.frontend.BlankFrontendConfig;
 import com.janilla.fullstack.web.FullstackConfig;
 
-public interface BlankFullstackConfig extends FullstackConfig, BlankBackendConfig, BlankFrontendConfig {
+public interface BlankFullstackConfig extends BlankBackendConfig, BlankFrontendConfig, FullstackConfig {
 
 	Download download();
 }

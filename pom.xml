@@ -17,6 +17,7 @@
 		<module>apps/new-website</module>
 		<module>apps/petclinic</module>
 		<module>apps/todomvc</module>
+		<module>apps/official-website</module>
 		<module>libraries/backend</module>
 		<module>libraries/base</module>
 		<module>libraries/frontend</module>

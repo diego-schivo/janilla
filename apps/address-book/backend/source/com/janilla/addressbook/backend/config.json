@@ -17,5 +17,8 @@
 		"cookie": "address-book-token",
 		"key": "secretkey"
 	},
-	"liveDemo": false
+	"liveDemo": false,
+	"upload": {
+		"directory": "~/janilla/data/address-book-upload"
+	}
 }

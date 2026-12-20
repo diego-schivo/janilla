@@ -33,20 +33,22 @@ import com.janilla.backend.sqlite.SqliteDatabase;
 import com.janilla.blanktemplate.backend.BlankPersistence;
 import com.janilla.ioc.DiFactory;
 import com.janilla.java.Copier;
-import com.janilla.java.Type;
 import com.janilla.java.JavaReflect;
+import com.janilla.java.Type;
 import com.janilla.persistence.Entity;
 import com.janilla.websitetemplate.SearchResult;
+import com.janilla.websitetemplate.WebsiteDomain;
 
-public class WebsitePersistence<C extends WebsiteBackendConfig> extends BlankPersistence<C> {
+public class WebsitePersistence<C extends WebsiteBackendConfig, D extends WebsiteDomain>
+		extends BlankPersistence<C, D> {
 
 //	private static final Logger LOGGER = System.getLogger(WebsitePersistence.class.getName());
 
 	private SearchObserver<?> searchObserver;
 
 	public WebsitePersistence(SqliteDatabase database, List<Class<? extends Entity<?>>> storables, DiFactory diFactory,
-			C config, Class<?> seedDataClass, Copier copier) {
-		super(database, storables, diFactory, config, seedDataClass, copier);
+			C config, D domain, Class<?> seedDataClass, Copier copier) {
+		super(database, storables, diFactory, config, domain, seedDataClass, copier);
 	}
 
 	protected SearchObserver<?> searchObserver() {

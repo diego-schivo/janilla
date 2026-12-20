@@ -27,5 +27,5 @@ package com.janilla.newblank.backend;
 import com.janilla.blanktemplate.backend.BlankBackendConfig;
 import com.janilla.newblank.NewBlankConfig;
 
-public interface NewBlankBackendConfig extends BlankBackendConfig, NewBlankConfig {
+public interface NewBlankBackendConfig extends NewBlankConfig, BlankBackendConfig {
 }

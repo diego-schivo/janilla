@@ -43,7 +43,8 @@ import javax.net.ssl.SSLEngine;
 
 public abstract class AbstractServer implements Server {
 
-	protected static final Duration CONNECTION_TIMEOUT = Duration.ofSeconds(10);
+//	protected static final Duration CONNECTION_TIMEOUT = Duration.ofSeconds(10);
+	protected static final Duration CONNECTION_TIMEOUT = Duration.ofMinutes(10); // debug
 
 	private static final Logger LOGGER = System.getLogger(AbstractServer.class.getName());
 
@@ -83,8 +84,8 @@ public abstract class AbstractServer implements Server {
 	}
 
 	protected Thread startThread(SocketChannel channel) {
-		return Thread.startVirtualThread(
-				() -> ScopedValue.where(SOCKET_CHANNEL, channel).run(() -> handleConnection(channel)));
+		return Thread.startVirtualThread(() -> ScopedValue.where(SCOPED, this).where(SOCKET_CHANNEL, channel)
+				.run(() -> handleConnection(channel)));
 	}
 
 	protected void handleConnection(SocketChannel channel) {
@@ -154,8 +155,10 @@ public abstract class AbstractServer implements Server {
 				break;
 			}
 
+			if (LOGGER.isLoggable(Level.DEBUG))
+				LOGGER.log(Level.DEBUG, "lastUsed={0}", lastUsed.size());
+
 			Map<SocketChannel, ThreadInstantItem> m = new HashMap<>();
-//			IO.println("SecureServer.shutdownConnections, lastUsed=" + lastUsed.size());
 			var i0 = Instant.now().minus(CONNECTION_TIMEOUT);
 			for (var it = lastUsed.entrySet().iterator(); it.hasNext();) {
 				var kv = it.next();
@@ -168,7 +171,6 @@ public abstract class AbstractServer implements Server {
 			for (var kv : m.entrySet()) {
 				var ch = kv.getKey();
 				var th = kv.getValue().thread();
-//				IO.println("SecureServer.shutdownConnections, ch=" + ch);
 
 //			String pid = ManagementFactory.getRuntimeMXBean().getName().replaceAll("[^\\d.]", "");
 //			try {
@@ -178,12 +180,12 @@ public abstract class AbstractServer implements Server {
 //			}
 
 				if (th.isAlive()) {
-//				IO.println("SecureServer.shutdownConnections, th=" + th);
+					LOGGER.log(Level.DEBUG, "th={0}", th);
 					th.interrupt();
 				}
 
 				if (ch.isOpen()) {
-//				IO.println("SecureServer.shutdownConnections, ch=" + ch);
+					LOGGER.log(Level.DEBUG, "ch={0}", ch);
 					try {
 						ch.shutdownInput();
 						ch.shutdownOutput();

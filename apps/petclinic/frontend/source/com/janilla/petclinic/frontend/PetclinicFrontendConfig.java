@@ -22,5 +22,5 @@ import com.janilla.petclinic.PetclinicConfig;
 /**
  * @author Diego Schivo
  */
-public interface PetclinicFrontendConfig extends BlankFrontendConfig, PetclinicConfig {
+public interface PetclinicFrontendConfig extends PetclinicConfig, BlankFrontendConfig {
 }

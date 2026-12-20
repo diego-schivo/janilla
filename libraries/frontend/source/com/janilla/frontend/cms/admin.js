@@ -152,7 +152,7 @@ export default class Admin extends WebComponent {
             label: g.split(/(?=[A-Z])/).map(x => x.charAt(0).toUpperCase() + x.substring(1)).join(" "),
             checked: true,
             items: Object.keys(s.schema[s.schema["Data"][g].type]).map(x => {
-                const u = `/${g}/${x.split(/(?=[A-Z])/).map(x => x.toLowerCase()).join("-")}`;
+                const u = `/${g === "globals" ? g : "collections"}/${x.split(/(?=[A-Z])/).map(x => x.toLowerCase()).join("-")}`;
                 return {
                     ...a.baseInput,
                     $template: p === u || p.startsWith(u + "/") ? "span" : "link",
@@ -441,7 +441,7 @@ export default class Admin extends WebComponent {
                         data: d
                     };
                 } else {
-                    const p = f.properties[n];
+                    const p = f.properties?.[n];
                     f = {
                         parent: f,
                         name: n,

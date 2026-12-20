@@ -28,6 +28,7 @@ package com.janilla.addressbook.backend;
 
 import java.util.List;
 
+import com.janilla.addressbook.AddressBookDomain;
 import com.janilla.addressbook.Contact;
 import com.janilla.backend.persistence.IdHelper;
 import com.janilla.backend.sqlite.SqliteDatabase;
@@ -36,11 +37,11 @@ import com.janilla.ioc.DiFactory;
 import com.janilla.java.Copier;
 import com.janilla.persistence.Entity;
 
-class PersistenceImpl extends BlankPersistence<AddressBookBackendConfig> {
+class PersistenceImpl extends BlankPersistence<AddressBookBackendConfig, AddressBookDomain> {
 
 	PersistenceImpl(SqliteDatabase database, List<Class<? extends Entity<?>>> storables, DiFactory diFactory,
-			AddressBookBackendConfig config, Class<?> seedDataClass, Copier copier) {
-		super(database, storables, diFactory, config, seedDataClass, copier);
+			AddressBookBackendConfig config, AddressBookDomain domain, Class<?> seedDataClass, Copier copier) {
+		super(database, storables, diFactory, config, domain, seedDataClass, copier);
 	}
 
 	@Override

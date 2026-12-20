@@ -24,12 +24,17 @@
  */
 package com.janilla.web;
 
+import java.lang.System.Logger;
+import java.lang.System.Logger.Level;
+
 import com.janilla.http.HttpExchange;
 import com.janilla.http.HttpHandler;
 import com.janilla.http.HttpHandlerFactory;
 import com.janilla.ioc.DiFactory;
 
 public class DefaultExceptionHandlerFactory extends AbstractHttpHandlerFactory implements ExceptionHandlerFactory {
+
+	private static final Logger LOGGER = System.getLogger(DefaultExceptionHandlerFactory.class.getName());
 
 	public DefaultExceptionHandlerFactory(WebAppConfig config, HttpHandlerFactory rootFactory, DiFactory diFactory) {
 		super(config, rootFactory, diFactory);
@@ -38,18 +43,18 @@ public class DefaultExceptionHandlerFactory extends AbstractHttpHandlerFactory i
 	@Override
 	public HttpHandler newHandler(Object input) {
 		if (input instanceof Exception e) {
-			var er = e.getClass().getAnnotation(Error.class);
-//			IO.println("ExceptionHandlerFactory.createHandler, er=" + er);
-			return x -> handle(er, x);
+			var ea = e.getClass().getAnnotation(Error.class);
+			LOGGER.log(Level.DEBUG, "ea={0}", ea);
+			return x -> handle(ea, x);
 		}
 		return null;
 	}
 
 	protected boolean handle(Error error, HttpExchange exchange) {
 		var rs = exchange.response();
-		var s = error != null ? error.code() : 500;
-//		IO.println("ExceptionHandlerFactory.handle, s=" + s);
-		rs.setHeaderValue(":status", String.valueOf(s));
+		var c = error != null ? error.code() : 500;
+		LOGGER.log(Level.DEBUG, "c={0}", c);
+		rs.setHeaderValue(":status", String.valueOf(c));
 		rs.setHeaderValue("cache-control", "no-cache");
 		return true;
 	}

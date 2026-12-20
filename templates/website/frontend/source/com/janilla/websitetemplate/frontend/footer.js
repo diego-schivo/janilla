@@ -34,6 +34,10 @@ export default class Footer extends WebComponent {
         return ["footer"];
     }
 
+    static get observedAttributes() {
+        return [];
+    }
+
     async updateDisplay() {
         this.appendChild(this.interpolateDom({
             $template: "",

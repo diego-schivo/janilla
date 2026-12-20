@@ -32,13 +32,14 @@ import java.nio.file.FileSystems;
 import java.nio.file.Files;
 import java.util.Map;
 
+import com.janilla.addressbook.AddressBookDomain;
 import com.janilla.blanktemplate.frontend.DownloadResourcesProvider;
 
 class OriginalResourcesProvider extends DownloadResourcesProvider {
 
-	OriginalResourcesProvider(AddressBookFrontendConfig config) {
+	OriginalResourcesProvider(AddressBookFrontendConfig config, AddressBookDomain domain) {
 		super("https://raw.githubusercontent.com/remix-run/react-router/refs/heads/main/tutorials/address-book/public",
-				config);
+				config, domain);
 	}
 
 	@Override
@@ -54,7 +55,7 @@ class OriginalResourcesProvider extends DownloadResourcesProvider {
 				var d = f.getParent();
 				if (!Files.exists(d))
 					Files.createDirectories(d);
-				download(url + s, f);
+				domain.download(url + s, f);
 			}
 		} catch (IOException e) {
 			throw new UncheckedIOException(e);

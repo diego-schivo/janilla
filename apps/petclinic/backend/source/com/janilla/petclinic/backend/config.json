@@ -17,5 +17,8 @@
 		"cookie": "petclinic-token",
 		"key": "secretkey"
 	},
-	"liveDemo": false
+	"liveDemo": false,
+	"upload": {
+		"directory": "~/janilla/data/petclinic-upload"
+	}
 }

@@ -13,5 +13,6 @@
 		"cookie": "blank-token",
 		"key": "secretkey"
 	},
-	"key": "blank"
+	"key": "blank",
+	"title": "Janilla Blank Template"
 }

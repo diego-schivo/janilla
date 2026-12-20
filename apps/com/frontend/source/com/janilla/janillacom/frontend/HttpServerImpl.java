@@ -34,27 +34,21 @@ import com.janilla.http.HttpExchange;
 import com.janilla.http.HttpHandler;
 import com.janilla.http.HttpRequest;
 import com.janilla.http.HttpResponse;
+import com.janilla.ioc.DiFactory;
 import com.janilla.janillacom.JanillaDomain;
 
 class HttpServerImpl extends DefaultHttpServer {
 
-//	protected final Function<String, Frontend<?>> authorityToFrontend;
 	protected final JanillaFrontend frontend;
 
-	public HttpServerImpl(SocketAddress endpoint, SSLContext sslContext, HttpHandler handler,
-//			Function<String, Frontend<?>> authorityToFrontend) {
+	public HttpServerImpl(SocketAddress endpoint, SSLContext sslContext, HttpHandler handler, DiFactory diFactory,
 			JanillaFrontend frontend) {
-		super(endpoint, sslContext, handler);
-//		this.authorityToFrontend = authorityToFrontend;
+		super(endpoint, sslContext, handler, diFactory);
 		this.frontend = frontend;
 	}
 
 	@Override
 	public void exchange(HttpRequest request, HttpResponse response) {
-//		var a = request.getHeaderValue(":authority");
-//		if (a == null)
-//			a = request.getHeaderValue("Host");
-//		var f = authorityToFrontend.apply(a);
 		var f = frontend.frontend(request);
 //		IO.println("CustomHttpServer.exchange, a1=" + a1 + ", a2=" + a2);
 		ScopedValue.where(JanillaDomain.WEB_APP, f).run(() -> super.exchange(request, response));

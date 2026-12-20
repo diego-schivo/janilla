@@ -24,6 +24,8 @@
  */
 package com.janilla.blanktemplate.fullstack;
 
+import java.lang.System.Logger;
+import java.lang.System.Logger.Level;
 import java.net.SocketAddress;
 import java.util.Map;
 
@@ -38,9 +40,12 @@ import com.janilla.http.HttpRequest;
 import com.janilla.http.HttpResponse;
 import com.janilla.ioc.DiFactory;
 import com.janilla.java.Scope;
+import com.janilla.web.WebApp;
 
 @Scope("fullstack")
 public class BlankHttpServer extends DefaultHttpServer {
+
+	private static final Logger LOGGER = System.getLogger(DefaultHttpServer.class.getName());
 
 	protected final BlankBackend<?, ?> backend;
 
@@ -56,9 +61,17 @@ public class BlankHttpServer extends DefaultHttpServer {
 	@Override
 	public HttpExchange createExchange(HttpRequest request, HttpResponse response) {
 //		IO.println("BlankHttpServer.createExchange, request.getPath()=" + request.getPath());
-		var a = request.getPath().startsWith(backend.config().basePath() + "/api/") ? backend : frontend;
-		var x = a.diFactory().newInstance(a.diFactory().classFor(HttpExchange.class),
+		var wa = webApp(request);
+		var x = wa.diFactory().newInstance(wa.diFactory().classFor(HttpExchange.class),
 				Map.of("request", request, "response", response));
 		return x != null ? x : super.createExchange(request, response);
+	}
+
+	protected WebApp<?, ?> webApp(HttpRequest request) {
+		var p1 = request.getPath();
+		var p2 = backend.config().basePath() + "/api/";
+		var wa = p1.startsWith(p2) ? backend : frontend;
+		LOGGER.log(Level.DEBUG, "p1={0}, p2={1}, wa={2}", p1, p2, wa);
+		return wa;
 	}
 }

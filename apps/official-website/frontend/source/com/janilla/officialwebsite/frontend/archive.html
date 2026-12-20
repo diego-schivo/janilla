@@ -1,0 +1,24 @@
+<section id="showcase" class="section section-alt" aria-labelledby="showcase-title">
+  <div class="container">
+    <header class="section-header">
+      <!--${introContent}-->
+    </header>
+    <ol class="grid-3 showcase-list">
+      <!--${posts}-->
+    </ol>
+  </div>
+</section>
+
+<template id="post">
+  <li class="card showcase-card">
+    <h3><span class="step-num">0${id}</span> ${meta.title}</h3>
+    <p>${meta.description}</p>
+    <footer class="card-links">
+      <!--${links}-->
+    </footer>
+  </li>
+</template>
+
+<template id="link">
+  <link-element data-document="${document}" data-href="${href}" data-target="${target}" data-class="${class}" data-text="${text}"></link-element>
+</template>

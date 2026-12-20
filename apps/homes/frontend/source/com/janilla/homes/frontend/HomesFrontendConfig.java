@@ -27,5 +27,5 @@ package com.janilla.homes.frontend;
 import com.janilla.blanktemplate.frontend.BlankFrontendConfig;
 import com.janilla.homes.HomesConfig;
 
-public interface HomesFrontendConfig extends BlankFrontendConfig, HomesConfig {
+public interface HomesFrontendConfig extends HomesConfig, BlankFrontendConfig {
 }
