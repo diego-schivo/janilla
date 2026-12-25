@@ -274,6 +274,17 @@ export default class Admin extends WebComponent {
             } : null
         }));
         this.shadowRoot.querySelector("dialog")?.close();
+
+        {
+            const el1 = this.shadowRoot.querySelector("style");
+            const el2 = this.shadowRoot.querySelector("link");
+            if (!el1)
+                ;
+            else if (el2.sheet)
+                el1.remove();
+            else
+                el2.addEventListener("load", () => el1.remove(), { once: true });
+        }
     }
 
     handleClick = async event => {
@@ -306,16 +317,17 @@ export default class Admin extends WebComponent {
     }
 
     handleTabSelected = event => {
-        if (event.detail.name === "document-subview") {
-            event.preventDefault();
-            const v = event.detail.value;
-            const s = this.customState;
-            const nn = s.pathSegments.slice(0, s.collectionSlug ? 3 : 2);
-            if (v !== "edit")
-                nn.push(v);
-            const a = this.shadowClosest("app-element");
-            a.navigateTo(new URL(`${a.customEnv.basePath}/admin/${nn.join("/")}`, location.href));
-        }
+        if (event.detail.name != "document-subview")
+            return;
+
+        const v = event.detail.value;
+        const s = this.customState;
+        const nn = s.pathSegments.slice(0, s.collectionSlug ? 3 : 2);
+        if (v != "edit")
+            nn.push(v);
+
+        const a = this.shadowClosest("app-element");
+        a.navigateTo(new URL(`${a.customEnv.basePath}/admin/${nn.join("/")}`, location.href));
     }
 
     cell(object, key) {

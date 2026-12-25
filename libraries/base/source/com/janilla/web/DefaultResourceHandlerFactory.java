@@ -75,6 +75,7 @@ public class DefaultResourceHandlerFactory extends AbstractHttpHandlerFactory im
 			var i = resource.path().lastIndexOf('.');
 			var e = i != -1 ? resource.path().substring(i + 1).toLowerCase() : null;
 			var t = e != null ? switch (e) {
+			case "css" -> "text/css";
 			case "html" -> "text/html";
 			case "ico" -> "image/x-icon";
 			case "js" -> "text/javascript";

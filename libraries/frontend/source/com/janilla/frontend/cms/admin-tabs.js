@@ -40,72 +40,66 @@ export default class AdminTabs extends WebComponent {
 
     constructor() {
         super();
-
         this.attachShadow({ mode: "open" });
     }
 
     connectedCallback() {
         super.connectedCallback();
-
         this.addEventListener("click", this.handleClick);
     }
 
     disconnectedCallback() {
         this.removeEventListener("click", this.handleClick);
-
         super.disconnectedCallback();
     }
 
-    attributeChangedCallback(name, oldValue, newValue) {
-        if (newValue !== oldValue && this.customState)
-            delete this.customState.tab;
-
-        super.attributeChangedCallback(name, oldValue, newValue);
-    }
-
     async updateDisplay() {
-        const a = this.shadowClosest("app-element");
         const s = this.customState;
         s.tabs = this.dataset.tabs.split(",");
-        s.tab ??= this.dataset.tab ?? s.tabs[0];
+        s.tab = this.dataset.tab ?? s.tabs[0];
+
+        const a = this.shadowClosest("app-element");
         this.shadowRoot.appendChild(this.interpolateDom({
             ...a.baseInput,
             $template: "",
-            tablist: this.dataset.noButtons === undefined ? {
-                $template: "tablist",
-                buttons: s.tabs.map(x => ({
-                    $template: "button",
+            tablist: this.dataset.noButtons === undefined
+                ? {
+                    $template: "tablist",
+                    buttons: s.tabs.map(x => ({
+                        $template: "button",
+                        panel: this.dataset.name,
+                        tab: x,
+                        selected: `${x == s.tab}`
+                    }))
+                }
+                : null,
+            panels: this.dataset.noPanels === undefined
+                ? s.tabs.map(x => ({
+                    $template: "panel",
                     panel: this.dataset.name,
                     tab: x,
-                    selected: `${x === s.tab}`
+                    hidden: x != s.tab
                 }))
-            } : null,
-            panels: this.dataset.noPanels === undefined ? s.tabs.map(x => ({
-                $template: "panel",
-                panel: this.dataset.name,
-                tab: x,
-                hidden: x !== s.tab
-            })) : null
+                : null
         }));
     }
 
     handleClick = event => {
         const b = event.composedPath().find(x => x instanceof Element && x.matches("button"));
-        if (b?.role === "tab") {
-            event.stopPropagation();
-            const i = Array.prototype.findIndex.call(b.parentElement.children, x => x === b);
-            const s = this.customState;
-            if (this.dispatchEvent(new CustomEvent("tabselected", {
-                bubbles: true,
-                cancelable: true,
-                detail: {
-                    name: this.dataset.name,
-                    value: s.tabs[i]
-                }
-            }))) {
-                s.tab = s.tabs[i];
-                this.requestDisplay();
+        if (!b || b.role != "tab")
+            return;
+
+        event.stopPropagation();
+        const i = Array.prototype.findIndex.call(b.parentElement.children, x => x == b);
+        const s = this.customState;
+        this.dispatchEvent(new CustomEvent("tabselected", {
+            bubbles: true,
+            composed: true,
+            detail: {
+                name: this.dataset.name,
+                value: s.tabs[i]
             }
-        }
+        }));
     }
+
 }

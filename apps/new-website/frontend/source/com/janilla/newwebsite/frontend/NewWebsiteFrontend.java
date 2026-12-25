@@ -26,11 +26,11 @@ package com.janilla.newwebsite.frontend;
 
 import java.lang.System.Logger;
 import java.lang.System.Logger.Level;
+import java.nio.file.Path;
 import java.util.Map;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 
-import com.janilla.websitetemplate.frontend.WebsiteFrontend;
 import com.janilla.blanktemplate.frontend.DownloadResourcesProvider;
 import com.janilla.http.HttpClient;
 import com.janilla.ioc.DiFactory;
@@ -40,6 +40,7 @@ import com.janilla.java.SimpleLogger;
 import com.janilla.newwebsite.NewWebsiteDomain;
 import com.janilla.web.PackageResourcesProvider;
 import com.janilla.web.WebApp;
+import com.janilla.websitetemplate.frontend.WebsiteFrontend;
 
 public class NewWebsiteFrontend extends WebsiteFrontend<NewWebsiteFrontendConfig, NewWebsiteDomain> {
 
@@ -60,7 +61,8 @@ public class NewWebsiteFrontend extends WebsiteFrontend<NewWebsiteFrontendConfig
 			return f.getClassName().substring(f.getClassName().lastIndexOf('.') + 1) + "." + f.getMethodName();
 		};
 
-		LOGGER.log(Level.DEBUG, "pid={0}", String.valueOf(ProcessHandle.current().pid()));
+		LOGGER.log(Level.INFO, "pid={0}, path={1}", String.valueOf(ProcessHandle.current().pid()),
+				Path.of("").toAbsolutePath());
 
 		var a = new WebApp[1];
 		var f = Ioc.diFactory(diTypes().toList(), () -> a[0]);

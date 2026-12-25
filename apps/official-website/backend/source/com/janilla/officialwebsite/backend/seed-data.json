@@ -357,8 +357,8 @@
 			],
 			"meta": {
 				"$type": "Meta",
-				"title": "Janilla - The Vanilla Java Foundation for the Lightweight Web",
-				"description": "An open-source website built with Janilla.",
+				"title": "Janilla",
+				"description": "The Vanilla Java Foundation for the Lightweight Web.",
 				"image": {
 					"$type": "Media",
 					"id": 4
@@ -511,7 +511,7 @@
 			"meta": {
 				"$type": "Meta",
 				"title": "Angular Homes",
-				"description": "A property listing and search app adapted from the official Angular tutorial, powered by server-rendered views and standard web APIs."
+				"description": "A property listing and search app adapted from the official Angular tutorial, using a lightweight JSON backend and browser-rendered views via standard web APIs."
 			},
 			"slug": "angular-homes",
 			"authors": [

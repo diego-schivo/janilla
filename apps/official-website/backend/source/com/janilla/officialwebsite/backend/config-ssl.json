@@ -1,0 +1,120 @@
+{
+	"api": {
+		"cors": {
+			"headers": "Content-Type",
+			"origin": "https://janilla.local:8443"
+		},
+		"url": "https://janilla.local:8444/api"
+	},
+	"appResolution": "BY_AUTHORITY",
+	"backends": {
+		"acmedashboard": {
+			"api": {
+				"cors": {
+					"origin": "https://acmedashboard.janilla.local:8443"
+				}
+			},
+			"basePath": "",
+			"liveDemo": true
+		},
+		"addressbook": {
+			"api": {
+				"cors": {
+					"origin": "https://addressbook.janilla.local:8443"
+				}
+			},
+			"basePath": "",
+			"liveDemo": true
+		},
+		"blanktemplate": {
+			"api": {
+				"cors": {
+					"origin": "https://blanktemplate.janilla.local:8443"
+				}
+			},
+			"basePath": "",
+			"liveDemo": true
+		},
+		"conduit": {
+			"api": {
+				"cors": {
+					"origin": "https://conduit.janilla.local:8443"
+				}
+			},
+			"basePath": "",
+			"liveDemo": true
+		},
+		"ecommercetemplate": {
+			"api": {
+				"cors": {
+					"origin": "https://ecommercetemplate.janilla.local:8443"
+				}
+			},
+			"basePath": "",
+			"liveDemo": true
+		},
+		"homes": {
+			"api": {
+				"cors": {
+					"origin": "https://homes.janilla.local:8443"
+				}
+			},
+			"basePath": "",
+			"liveDemo": true
+		},
+		"petclinic": {
+			"api": {
+				"cors": {
+					"origin": "https://petclinic.janilla.local:8443"
+				}
+			},
+			"basePath": "",
+			"liveDemo": true
+		},
+		"todomvc": {
+			"api": {
+				"cors": {
+					"origin": "https://todomvc.janilla.local:8443"
+				}
+			},
+			"basePath": "",
+			"liveDemo": true
+		},
+		"websitetemplate": {
+			"api": {
+				"cors": {
+					"origin": "https://websitetemplate.janilla.local:8443"
+				}
+			},
+			"basePath": "",
+			"liveDemo": true
+		}
+	},
+	"basePath": "",
+	"database": {
+		"file": "~/janilla/data/official-website.db"
+	},
+	"httpServer": {
+		"keyStore": {
+			"commonName": "*.janilla.local",
+			"password": "password",
+			"path": "~/janilla/janilla.local",
+			"subjectAlternativeName": "dns:janilla.local,ip:127.0.0.1,dns:acmedashboard.janilla.local,dns:addressbook.janilla.local,dns:blanktemplate.janilla.local,dns:conduit.janilla.local,dns:ecommercetemplate.janilla.local,dns:petclinic.janilla.local,dns:todomvc.janilla.local,dns:websitetemplate.janilla.local"
+		},
+		"port": 8444
+	},
+	"jwt": {
+		"cookie": "janilla-token",
+		"key": "secretkey"
+	},
+	"liveDemo": true,
+	"mail": {
+		"host": "smtp.example.com",
+		"password": "password",
+		"port": 465,
+		"username": "foo.bar@example.com"
+	},
+	"upload": {
+		"directory": "~/janilla/data/official-website-upload"
+	}
+}

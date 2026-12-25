@@ -65,7 +65,8 @@ public class BlankBackend<C extends BlankBackendConfig, D extends BlankDomain> e
 	};
 
 	public static void main(String[] args) {
-		LOGGER.log(Level.DEBUG, "pid={0}", String.valueOf(ProcessHandle.current().pid()));
+		LOGGER.log(Level.INFO, "pid={0}, path={1}", String.valueOf(ProcessHandle.current().pid()),
+				Path.of("").toAbsolutePath());
 
 		var a = new WebApp[1];
 		var f = Ioc.diFactory(diTypes().toList(), () -> a[0]);

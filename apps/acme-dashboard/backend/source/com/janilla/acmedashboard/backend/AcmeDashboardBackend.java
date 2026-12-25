@@ -26,14 +26,15 @@ package com.janilla.acmedashboard.backend;
 
 import java.lang.System.Logger;
 import java.lang.System.Logger.Level;
+import java.nio.file.Path;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 
+import com.janilla.acmedashboard.AcmeDashboardDomain;
 import com.janilla.blanktemplate.backend.BlankBackend;
 import com.janilla.ioc.DiFactory;
 import com.janilla.ioc.Ioc;
 import com.janilla.java.Java;
-import com.janilla.acmedashboard.AcmeDashboardDomain;
 import com.janilla.web.WebApp;
 
 public class AcmeDashboardBackend extends BlankBackend<AcmeDashboardBackendConfig, AcmeDashboardDomain> {
@@ -46,7 +47,8 @@ public class AcmeDashboardBackend extends BlankBackend<AcmeDashboardBackendConfi
 	};
 
 	public static void main(String[] args) {
-		LOGGER.log(Level.DEBUG, "pid={0}", String.valueOf(ProcessHandle.current().pid()));
+		LOGGER.log(Level.INFO, "pid={0}, path={1}", String.valueOf(ProcessHandle.current().pid()),
+				Path.of("").toAbsolutePath());
 
 		var a = new WebApp[1];
 		var f = Ioc.diFactory(diTypes().toList(), () -> a[0]);

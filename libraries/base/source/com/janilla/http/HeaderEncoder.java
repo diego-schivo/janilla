@@ -45,6 +45,12 @@ public class HeaderEncoder {
 
 	public int encode(HeaderField header, IntConsumer bytes, boolean huffman,
 			HeaderField.Representation representation) {
+		{
+			var n = header.name().toLowerCase();
+			if (!n.equals(header.name()))
+				header = new HeaderField(n, header.value());
+		}
+
 		var ih = indexAndHeader(header);
 		var r = ih != null && ih.header().equals(header) ? HeaderField.Representation.INDEXED
 				: representation != null ? representation : HeaderField.Representation.WITH_INDEXING;

@@ -26,6 +26,7 @@ package com.janilla.blanktemplate.fullstack;
 
 import java.lang.System.Logger;
 import java.lang.System.Logger.Level;
+import java.nio.file.Path;
 import java.util.Comparator;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
@@ -57,7 +58,8 @@ public class BlankFullstack<C extends BlankFullstackConfig, D extends BlankDomai
 	};
 
 	public static void main(String[] args) {
-		LOGGER.log(Level.DEBUG, "pid={0}", String.valueOf(ProcessHandle.current().pid()));
+		LOGGER.log(Level.INFO, "pid={0}, path={1}", String.valueOf(ProcessHandle.current().pid()),
+				Path.of("").toAbsolutePath());
 
 		var a = new WebApp[1];
 		var f = Ioc.diFactory(diTypes().toList(), () -> a[0], "fullstack");

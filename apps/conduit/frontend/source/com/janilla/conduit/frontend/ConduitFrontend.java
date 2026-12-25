@@ -27,16 +27,17 @@ package com.janilla.conduit.frontend;
 
 import java.lang.System.Logger;
 import java.lang.System.Logger.Level;
+import java.nio.file.Path;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 
 import com.janilla.blanktemplate.frontend.BlankFrontend;
+import com.janilla.conduit.ConduitDomain;
 import com.janilla.http.HttpClient;
 import com.janilla.ioc.DiFactory;
 import com.janilla.ioc.Ioc;
 import com.janilla.java.Java;
 import com.janilla.java.SimpleLogger;
-import com.janilla.conduit.ConduitDomain;
 import com.janilla.web.PackageResourcesProvider;
 import com.janilla.web.WebApp;
 
@@ -59,7 +60,8 @@ public class ConduitFrontend extends BlankFrontend<ConduitFrontendConfig, Condui
 			return f.getClassName().substring(f.getClassName().lastIndexOf('.') + 1) + "." + f.getMethodName();
 		};
 
-		LOGGER.log(Level.DEBUG, "pid={0}", String.valueOf(ProcessHandle.current().pid()));
+		LOGGER.log(Level.INFO, "pid={0}, path={1}", String.valueOf(ProcessHandle.current().pid()),
+				Path.of("").toAbsolutePath());
 
 		var a = new WebApp[1];
 		var f = Ioc.diFactory(diTypes().toList(), () -> a[0]);

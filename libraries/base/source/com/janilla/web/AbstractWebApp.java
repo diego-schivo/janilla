@@ -26,6 +26,8 @@ package com.janilla.web;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.lang.System.Logger;
+import java.lang.System.Logger.Level;
 import java.lang.reflect.Modifier;
 import java.net.InetSocketAddress;
 import java.net.URISyntaxException;
@@ -56,6 +58,8 @@ import com.janilla.java.TypedData;
 import com.janilla.json.Json;
 
 public abstract class AbstractWebApp<C extends WebAppConfig, D extends Domain> implements WebApp<C, D> {
+
+	private static final Logger LOGGER = System.getLogger(AbstractWebApp.class.getName());
 
 	protected static WebAppConfig newConfig(Class<?>[] classes, String path, DiFactory diFactory) {
 		var mm = Arrays.stream(classes).map(x -> toConfigMap(x));
@@ -134,31 +138,31 @@ public abstract class AbstractWebApp<C extends WebAppConfig, D extends Domain> i
 		var h = app.httpHandler();
 		var s = app.diFactory().newInstance(app.diFactory().classFor(HttpServer.class),
 				Java.hashMap("endpoint", e, "sslContext", c, "handler", h));
-//		ScopedValue.where(HttpServer.SCOPED, s).run(s::serve);
 		s.serve();
 	}
 
 	protected static SSLContext sslContext(WebAppConfig config) {
 		var k = config.httpServer().keyStore();
-		if (k != null) {
-			var p = k.path();
-			var w = k.password();
-			if (p.startsWith("~"))
-				p = System.getProperty("user.home") + p.substring(1);
-			var f = Path.of(p);
-			if (!Files.exists(f)) {
-				var cn = k.commonName();
-				var san = k.subjectAlternativeName();
-				Java.generateKeyPair(cn != null ? cn : "localhost", f, w,
-						san != null ? san : "dns:localhost,ip:127.0.0.1");
-			}
-			try (var s = Files.newInputStream(f)) {
-				return Java.sslContext(s, w.toCharArray());
-			} catch (IOException e) {
-				throw new UncheckedIOException(e);
-			}
+		LOGGER.log(Level.DEBUG, "k={0}", k);
+
+		if (k == null)
+			return null;
+
+		var p = k.path();
+		var w = k.password();
+		if (p.startsWith("~"))
+			p = System.getProperty("user.home") + p.substring(1);
+		var f = Path.of(p);
+		if (!Files.exists(f)) {
+			var cn = k.commonName();
+			var san = k.subjectAlternativeName();
+			Java.generateKeyPair(cn != null ? cn : "localhost", f, w, san != null ? san : "dns:localhost,ip:127.0.0.1");
 		}
-		return null;
+		try (var s = Files.newInputStream(f)) {
+			return Java.sslContext(s, w.toCharArray());
+		} catch (IOException e) {
+			throw new UncheckedIOException(e);
+		}
 	}
 
 	protected final C config;
@@ -182,7 +186,7 @@ public abstract class AbstractWebApp<C extends WebAppConfig, D extends Domain> i
 	protected final TypeResolver typeResolver;
 
 	protected AbstractWebApp(C config, DiFactory diFactory, Consumer<Object> context) {
-//		IO.println("AbstractWebApp, this=" + this + ", config=" + config);
+		LOGGER.log(Level.DEBUG, "this={0}, config={1}", this, config);
 		this.config = config;
 		this.diFactory = diFactory;
 		context.accept(this);

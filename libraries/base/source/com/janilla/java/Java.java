@@ -126,7 +126,7 @@ public final class Java {
 
 	public static void generateKeyPair(String commonName, Path keyStore, String password,
 			String subjectAlternativeName) {
-		IO.println("Java.generateKeyPair, keyStore=" + keyStore + ", password=" + password);
+		LOGGER.log(Level.DEBUG, "keyStore={0}, password={1}", keyStore, password);
 		try {
 			var x = new ProcessBuilder("keytool", "-genkeypair", "-dname", "cn=" + commonName, "-keyalg", "rsa",
 					"-keystore", keyStore.toString(), "-storepass", password, "-ext", "san=" + subjectAlternativeName)

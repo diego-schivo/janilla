@@ -307,7 +307,10 @@ public class DefaultHttpServer extends AbstractServer implements HttpServer {
 	}
 
 	protected void handleEndStream(List<Frame> frames, FrameTransfer transfer) {
-		Thread.startVirtualThread(() -> handleStream(frames, transfer));
+		var s = this;
+		var c = SOCKET_CHANNEL.get();
+		Thread.startVirtualThread(
+				() -> ScopedValue.where(SCOPED, s).where(SOCKET_CHANNEL, c).run(() -> handleStream(frames, transfer)));
 	}
 
 	protected void handleStream(List<Frame> frames, FrameTransfer transfer) {

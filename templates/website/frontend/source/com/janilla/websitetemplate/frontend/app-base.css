@@ -23,6 +23,7 @@
  * SOFTWARE.
  */
 :where(:root, :host) {
+  color-scheme: light dark;
   line-height: 1.5;
 }
 

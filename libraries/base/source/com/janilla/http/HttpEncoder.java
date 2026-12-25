@@ -68,24 +68,25 @@ public class HttpEncoder {
 			var he = new HeaderEncoder();
 			var ii = IntStream.builder();
 			pl = 0;
-			for (var f : x.fields()) {
-				switch (f.name()) {
-				case ":method", ":scheme", ":status", "content-type":
-					pl += he.encode(f, ii);
-					break;
-				case ":path", "content-length":
+			if (x.fields() != null)
+				for (var f : x.fields()) {
+					switch (f.name()) {
+					case ":method", ":scheme", ":status", "content-type":
+						pl += he.encode(f, ii);
+						break;
+					case ":path", "content-length":
 //					pl += he.encode(f, ii, false, HeaderField.Representation.NEVER_INDEXED);
-					pl += he.encode(f, ii, true, HeaderField.Representation.WITHOUT_INDEXING);
-					break;
-				case "date": // , "x-api-key":
-					pl += he.encode(f, ii, true, HeaderField.Representation.NEVER_INDEXED);
-					break;
-				default:
+						pl += he.encode(f, ii, true, HeaderField.Representation.WITHOUT_INDEXING);
+						break;
+					case "date": // , "x-api-key":
+						pl += he.encode(f, ii, true, HeaderField.Representation.NEVER_INDEXED);
+						break;
+					default:
 //					pl += he.encode(f, ii, true, HeaderField.Representation.WITHOUT_INDEXING);
-					pl += he.encode(f, ii, true, HeaderField.Representation.WITH_INDEXING);
-					break;
+						pl += he.encode(f, ii, true, HeaderField.Representation.WITH_INDEXING);
+						break;
+					}
 				}
-			}
 			bb1.putShort((short) ((pl >>> 8) & 0xffff));
 			bb1.put((byte) pl);
 			bb1.put((byte) FrameName.HEADERS.type());

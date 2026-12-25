@@ -23,6 +23,10 @@
  */
 package com.janilla.officialwebsite;
 
+import java.lang.System.Logger;
+import java.lang.System.Logger.Level;
+
+import com.janilla.http.HttpRequest;
 import com.janilla.java.Converter;
 import com.janilla.java.Copier;
 import com.janilla.web.WebApp;
@@ -30,9 +34,21 @@ import com.janilla.websitetemplate.WebsiteDomain;
 
 public class JanillaWebsiteDomain extends WebsiteDomain {
 
+	private static final Logger LOGGER = System.getLogger(JanillaWebsiteDomain.class.getName());
+
 	public static final ScopedValue<WebApp<?, ?>> WEB_APP = ScopedValue.newInstance();
 
-	public JanillaWebsiteDomain(Converter converter, Copier copier) {
+	protected final JanillaWebsiteConfig config;
+
+	public JanillaWebsiteDomain(Converter converter, Copier copier, JanillaWebsiteConfig config) {
 		super(converter, copier);
+		this.config = config;
+	}
+
+	public boolean canHandle(HttpRequest request) {
+		var ar = config.appResolution();
+		var id = ar == AppResolution.BY_AUTHORITY ? ar.id(request) : null;
+		LOGGER.log(Level.DEBUG, "ar={0}, id={1}", ar, id);
+		return id == null;
 	}
 }

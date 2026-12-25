@@ -3,5 +3,6 @@
 	"com.janilla.http.DirectHttpClient": "INFO",
 	"com.janilla.officialwebsite.AppResolution": "INFO",
 	"com.janilla.officialwebsite.frontend.ExceptionHandlerFactoryImpl": "INFO",
-	"com.janilla.officialwebsite.fullstack.JanillaWebsiteFullstack": "INFO"
+	"com.janilla.officialwebsite.fullstack.JanillaWebsiteFullstack": "INFO",
+	"com.janilla.web.AbstractWebApp": "INFO"
 }

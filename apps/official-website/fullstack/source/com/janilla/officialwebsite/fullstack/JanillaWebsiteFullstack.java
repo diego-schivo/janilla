@@ -25,6 +25,12 @@ package com.janilla.officialwebsite.fullstack;
 
 import java.lang.System.Logger;
 import java.lang.System.Logger.Level;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.nio.file.Path;
+import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
+import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 
@@ -32,6 +38,7 @@ import com.janilla.http.HttpRequest;
 import com.janilla.ioc.DiFactory;
 import com.janilla.ioc.Ioc;
 import com.janilla.java.Java;
+import com.janilla.java.SimpleLogger;
 import com.janilla.officialwebsite.JanillaWebsiteDomain;
 import com.janilla.officialwebsite.backend.JanillaWebsiteBackend;
 import com.janilla.officialwebsite.frontend.JanillaWebsiteFrontend;
@@ -52,7 +59,39 @@ public class JanillaWebsiteFullstack extends WebsiteFullstack<ConfigImpl, Janill
 	};
 
 	public static void main(String[] args) {
-		LOGGER.log(Level.DEBUG, "pid={0}", String.valueOf(ProcessHandle.current().pid()));
+//		SimpleLogger.prefix = () -> {
+//			class A {
+//				static final StackWalker WALKER = StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE);
+//			}
+//			var f = A.WALKER.walk(ff -> ff.dropWhile(x -> !x.getDeclaringClass().equals(System.Logger.class))
+//					.dropWhile(x -> x.getDeclaringClass().equals(System.Logger.class)).findFirst().get());
+//			return f.getClassName().substring(f.getClassName().lastIndexOf('.') + 1) + "." + f.getMethodName();
+//		};
+		SimpleLogger.prefix = () -> LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS).toString();
+
+		LOGGER.log(Level.INFO, "pid={0}, path={1}", String.valueOf(ProcessHandle.current().pid()),
+				Path.of("").toAbsolutePath());
+
+		var r = Runtime.getRuntime();
+		LOGGER.log(Level.INFO, "maxMemory={0}", r.maxMemory());
+
+		Thread.startVirtualThread(() -> {
+			for (;;) {
+				try {
+					TimeUnit.SECONDS.sleep(5);
+				} catch (InterruptedException e) {
+					break;
+				}
+//			IO.println("freeMemory=" + r.freeMemory() + ", maxMemory=" + r.maxMemory() + ", totalMemory="
+//					+ r.totalMemory());
+				var fm = r.freeMemory();
+				var tm = r.totalMemory();
+				var um = tm - fm;
+				var p = BigDecimal.valueOf(um * 100).divide(BigDecimal.valueOf(tm), RoundingMode.HALF_UP);
+//			IO.println(LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS) + " " + um + "/" + tm + " (" + p + "%)");
+				LOGGER.log(Level.INFO, "{0}/{1} ({2}%)", um, tm, p);
+			}
+		});
 
 		var a = new WebApp[1];
 		var f = Ioc.diFactory(diTypes().toList(), () -> a[0], "fullstack");

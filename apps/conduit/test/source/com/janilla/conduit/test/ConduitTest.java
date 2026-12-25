@@ -27,17 +27,18 @@ package com.janilla.conduit.test;
 
 import java.lang.System.Logger;
 import java.lang.System.Logger.Level;
+import java.nio.file.Path;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 
 import com.janilla.blanktemplate.test.BlankTest;
+import com.janilla.conduit.backend.ConduitBackend;
+import com.janilla.conduit.frontend.ConduitFrontend;
+import com.janilla.conduit.fullstack.ConduitFullstack;
 import com.janilla.frontend.web.FrontendConfig;
 import com.janilla.ioc.DiFactory;
 import com.janilla.ioc.Ioc;
 import com.janilla.java.Java;
-import com.janilla.conduit.backend.ConduitBackend;
-import com.janilla.conduit.frontend.ConduitFrontend;
-import com.janilla.conduit.fullstack.ConduitFullstack;
 import com.janilla.web.PackageResourcesProvider;
 import com.janilla.web.WebApp;
 
@@ -50,7 +51,8 @@ public class ConduitTest extends BlankTest {
 	};
 
 	public static void main(String[] args) {
-		LOGGER.log(Level.DEBUG, "pid={0}", String.valueOf(ProcessHandle.current().pid()));
+		LOGGER.log(Level.INFO, "pid={0}, path={1}", String.valueOf(ProcessHandle.current().pid()),
+				Path.of("").toAbsolutePath());
 
 		var a = new WebApp[1];
 		var f = Ioc.diFactory(diTypes().toList(), () -> a[0]);

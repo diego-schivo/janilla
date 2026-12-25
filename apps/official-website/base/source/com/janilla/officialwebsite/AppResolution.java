@@ -50,7 +50,7 @@ public enum AppResolution {
 			if (LOGGER.isLoggable(Level.DEBUG))
 				LOGGER.log(Level.DEBUG, "ss={0}", Arrays.toString(ss));
 
-			id = ss[0];
+			id = !ss[0].equals("janilla") ? ss[0] : null;
 			break;
 		}
 		case BY_PATH: {
@@ -66,7 +66,7 @@ public enum AppResolution {
 			throw new RuntimeException();
 		}
 
-		if (!ID_PATTERN.matcher(id).matches())
+		if (id != null && !ID_PATTERN.matcher(id).matches())
 			id = null;
 
 		LOGGER.log(Level.DEBUG, "id={0}", id);

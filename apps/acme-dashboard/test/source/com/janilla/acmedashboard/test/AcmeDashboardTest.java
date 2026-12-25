@@ -26,17 +26,18 @@ package com.janilla.acmedashboard.test;
 
 import java.lang.System.Logger;
 import java.lang.System.Logger.Level;
+import java.nio.file.Path;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 
+import com.janilla.acmedashboard.backend.AcmeDashboardBackend;
+import com.janilla.acmedashboard.frontend.AcmeDashboardFrontend;
+import com.janilla.acmedashboard.fullstack.AcmeDashboardFullstack;
 import com.janilla.blanktemplate.test.BlankTest;
 import com.janilla.frontend.web.FrontendConfig;
 import com.janilla.ioc.DiFactory;
 import com.janilla.ioc.Ioc;
 import com.janilla.java.Java;
-import com.janilla.acmedashboard.backend.AcmeDashboardBackend;
-import com.janilla.acmedashboard.frontend.AcmeDashboardFrontend;
-import com.janilla.acmedashboard.fullstack.AcmeDashboardFullstack;
 import com.janilla.web.PackageResourcesProvider;
 import com.janilla.web.WebApp;
 
@@ -49,12 +50,13 @@ public class AcmeDashboardTest extends BlankTest {
 	};
 
 	public static void main(String[] args) {
-		LOGGER.log(Level.DEBUG, "pid={0}", String.valueOf(ProcessHandle.current().pid()));
+		LOGGER.log(Level.INFO, "pid={0}, path={1}", String.valueOf(ProcessHandle.current().pid()),
+				Path.of("").toAbsolutePath());
 
 		var a = new WebApp[1];
 		var f = Ioc.diFactory(diTypes().toList(), () -> a[0]);
-		var c = newConfig(new Class<?>[] { AcmeDashboardBackend.class, AcmeDashboardFrontend.class, AcmeDashboardFullstack.class,
-				AcmeDashboardTest.class }, args.length != 0 ? args[0] : null, f);
+		var c = newConfig(new Class<?>[] { AcmeDashboardBackend.class, AcmeDashboardFrontend.class,
+				AcmeDashboardFullstack.class, AcmeDashboardTest.class }, args.length != 0 ? args[0] : null, f);
 		f.newInstance(f.classFor(WebApp.class), Java.hashMap("config", c, "diFactory", f, "context",
 				(Consumer<Object>) (x -> a[0] = (WebApp<?, ?>) x)));
 		serve(a[0]);

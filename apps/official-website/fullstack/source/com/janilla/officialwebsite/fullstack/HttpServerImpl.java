@@ -72,7 +72,7 @@ class HttpServerImpl extends BlankHttpServer {
 
 	protected final ConfigImpl config;
 
-	protected final RateLimiter<InetAddress> requestRateLimiter = new RateLimiter<>(1000, 60);
+	protected final RateLimiter<InetAddress> requestRateLimiter = new RateLimiter<>(5000, 60);
 
 	public HttpServerImpl(SocketAddress endpoint, SSLContext sslContext, HttpHandler handler, DiFactory diFactory,
 			JanillaWebsiteFrontend frontend, JanillaWebsiteBackend backend, ConfigImpl config) {
@@ -135,10 +135,11 @@ class HttpServerImpl extends BlankHttpServer {
 
 	@Override
 	protected void handleEndStream(List<Frame> frames, FrameTransfer transfer) {
+		var s = this;
 		var c = SOCKET_CHANNEL.get();
 		var l = REQUEST_SIZE_LIMITER.get();
-		Thread.startVirtualThread(() -> ScopedValue.where(SOCKET_CHANNEL, c)
-				.run(() -> ScopedValue.where(REQUEST_SIZE_LIMITER, l).run(() -> handleStream(frames, transfer))));
+		Thread.startVirtualThread(() -> ScopedValue.where(SCOPED, s).where(SOCKET_CHANNEL, c)
+				.where(REQUEST_SIZE_LIMITER, l).run(() -> handleStream(frames, transfer)));
 	}
 
 	@Override
@@ -183,7 +184,7 @@ class HttpServerImpl extends BlankHttpServer {
 	protected WebApp<?, ?> webApp(HttpRequest request) {
 		var p = request.getPath();
 		var wa = p.contains("/api/") ? backend : frontend;
-		LOGGER.log(Level.INFO, "p={0}, wa={1}", p, wa);
+		LOGGER.log(Level.DEBUG, "p={0}, wa={1}", p, wa);
 		return wa;
 	}
 

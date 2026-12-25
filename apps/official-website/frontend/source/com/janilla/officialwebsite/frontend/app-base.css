@@ -21,6 +21,10 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
+:root {
+  color-scheme: light dark;
+}
+
 :root:has([data-color-scheme]) {
   --bg: #ffffff;
   --bg-alt: #f8fafc;

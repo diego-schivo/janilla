@@ -1,3 +1,5 @@
 {
-	"com.janilla.officialwebsite.frontend.JanillaWebsiteFrontend": "INFO"
+	"com.janilla.officialwebsite.frontend.ExceptionHandlerFactoryImpl": "INFO",
+	"com.janilla.officialwebsite.frontend.JanillaWebsiteFrontend": "INFO",
+	"com.janilla.web.AbstractWebApp": "INFO"
 }

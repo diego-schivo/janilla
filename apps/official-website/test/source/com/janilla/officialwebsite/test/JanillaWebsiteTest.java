@@ -25,10 +25,10 @@ package com.janilla.officialwebsite.test;
 
 import java.lang.System.Logger;
 import java.lang.System.Logger.Level;
+import java.nio.file.Path;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 
-import com.janilla.websitetemplate.test.WebsiteTest;
 import com.janilla.frontend.web.FrontendConfig;
 import com.janilla.ioc.DiFactory;
 import com.janilla.ioc.Ioc;
@@ -38,6 +38,7 @@ import com.janilla.officialwebsite.frontend.JanillaWebsiteFrontend;
 import com.janilla.officialwebsite.fullstack.JanillaWebsiteFullstack;
 import com.janilla.web.PackageResourcesProvider;
 import com.janilla.web.WebApp;
+import com.janilla.websitetemplate.test.WebsiteTest;
 
 public class JanillaWebsiteTest extends WebsiteTest {
 
@@ -48,12 +49,15 @@ public class JanillaWebsiteTest extends WebsiteTest {
 	};
 
 	public static void main(String[] args) {
-		LOGGER.log(Level.DEBUG, "pid={0}", String.valueOf(ProcessHandle.current().pid()));
+		LOGGER.log(Level.INFO, "pid={0}, path={1}", String.valueOf(ProcessHandle.current().pid()),
+				Path.of("").toAbsolutePath());
 
 		var a = new WebApp[1];
 		var f = Ioc.diFactory(diTypes().toList(), () -> a[0]);
-		var c = newConfig(new Class<?>[] { JanillaWebsiteBackend.class, JanillaWebsiteFrontend.class, JanillaWebsiteFullstack.class,
-				JanillaWebsiteTest.class }, args.length != 0 ? args[0] : null, f);
+		var c = newConfig(
+				new Class<?>[] { JanillaWebsiteBackend.class, JanillaWebsiteFrontend.class,
+						JanillaWebsiteFullstack.class, JanillaWebsiteTest.class },
+				args.length != 0 ? args[0] : null, f);
 		f.newInstance(f.classFor(WebApp.class), Java.hashMap("config", c, "diFactory", f, "context",
 				(Consumer<Object>) (x -> a[0] = (WebApp<?, ?>) x)));
 		serve(a[0]);
