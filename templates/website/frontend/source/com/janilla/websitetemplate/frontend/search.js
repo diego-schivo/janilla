@@ -30,12 +30,12 @@ export default class Search extends WebComponent {
         return import.meta.url;
     }
 
-    static get observedAttributes() {
-        return ["data-query"];
-    }
-
     static get templateNames() {
         return ["search"];
+    }
+
+    static get observedAttributes() {
+        return ["data-query"];
     }
 
     connectedCallback() {

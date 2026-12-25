@@ -1,0 +1,26 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="${basePath}/" class="brand">Janilla</a>
+    <!--${content}-->
+  </div>
+</header>
+
+<template id="navigation">
+  <nav aria-label="Primary">
+    <ul class="nav-list">
+      <!--${navItems}-->
+    </ul>
+  </nav>
+</template>
+
+<template id="logo">
+</template>
+
+<template id="link">
+  <li>
+    <link-element data-document="${document}" data-href="${basePath}${uri}" data-target="${target}" data-class="${class}" data-text="${text}"></link-element>
+  </li>
+</template>
+
+<template id="search">
+</template>

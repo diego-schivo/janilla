@@ -24,73 +24,7 @@
  */
 package com.janilla.web;
 
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.function.Function;
-
-import com.janilla.http.HttpHandler;
 import com.janilla.http.HttpHandlerFactory;
-import com.janilla.ioc.DiFactory;
-import com.janilla.java.Java;
 
-public class WebAppHandlerFactory implements HttpHandlerFactory {
-
-	protected final DiFactory diFactory;
-
-	protected final List<HttpHandlerFactory> handlerFactories;
-
-	public WebAppHandlerFactory(DiFactory diFactory) {
-		this.diFactory = diFactory;
-		handlerFactories = buildFactories();
-//		IO.println("ApplicationHandlerFactory, handlerFactories=" + handlerFactories);
-	}
-
-	@Override
-	public HttpHandler newHandler(Object input) {
-		for (var f : handlerFactories)
-			if (f != null) {
-				var h = f.newHandler(input);
-				if (h != null) {
-//					IO.println("ApplicationHandlerBuilder.createHandler, f=" + f + ", h=" + h);
-					return h;
-				}
-			}
-		return null;
-	}
-
-	protected List<HttpHandlerFactory> buildFactories() {
-		return List.of(buildInvocationHandlerFactory(), buildTemplateHandlerFactory(), buildJsonHandlerFactory(),
-				buildResourceHandlerFactory(), buildExceptionHandlerFactory());
-	}
-
-	protected HttpHandlerFactory buildExceptionHandlerFactory() {
-		return Objects.requireNonNull(
-				diFactory.newInstance(diFactory.classFor(ExceptionHandlerFactory.class), Map.of("rootFactory", this)));
-	}
-
-	protected HttpHandlerFactory buildInvocationHandlerFactory() {
-		return Objects.requireNonNull(diFactory.newInstance(diFactory.classFor(InvocationHandlerFactory.class),
-				Java.hashMap("instanceResolver", (Function<Class<?>, Object>) x -> {
-					var y = diFactory.context();
-//							IO.println("ApplicationHandlerFactory.buildMethodHandlerFactory, x=" + x + ", y=" + y);
-					return x.isAssignableFrom(y.getClass()) ? diFactory.context()
-							: diFactory.newInstance(diFactory.classFor(x));
-				}, "rootFactory", this)));
-	}
-
-	protected HttpHandlerFactory buildJsonHandlerFactory() {
-		return Objects.requireNonNull(
-				diFactory.newInstance(diFactory.classFor(JsonHandlerFactory.class), Map.of("rootFactory", this)));
-	}
-
-	protected ResourceHandlerFactory buildResourceHandlerFactory() {
-		return Objects.requireNonNull(
-				diFactory.newInstance(diFactory.classFor(ResourceHandlerFactory.class), Map.of("rootFactory", this)));
-	}
-
-	protected HttpHandlerFactory buildTemplateHandlerFactory() {
-		return Objects.requireNonNull(
-				diFactory.newInstance(diFactory.classFor(TemplateHandlerFactory.class), Map.of("rootFactory", this)));
-	}
+public interface WebAppHandlerFactory extends HttpHandlerFactory {
 }

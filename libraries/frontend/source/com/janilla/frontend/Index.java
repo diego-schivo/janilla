@@ -33,8 +33,9 @@ import com.janilla.web.Render;
 @Render(template = "index", resource = { "/base/index.html", "/index.html" })
 public interface Index {
 
-//	@Render(template = "app")
 	App app();
+
+	List<@Render(template = "link") Link> links();
 
 	@Render(renderer = JsonRenderer.class)
 	Map<String, String> imports();

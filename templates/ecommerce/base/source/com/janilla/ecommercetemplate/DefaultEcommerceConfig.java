@@ -24,8 +24,8 @@
  */
 package com.janilla.ecommercetemplate;
 
-public record DefaultEcommerceConfig(Api api, HttpServer httpServer, Jwt jwt, String key, Boolean liveDemo,
-		String basePath, Stripe stripe) implements EcommerceConfig {
+public record DefaultEcommerceConfig(Api api, HttpServer httpServer, Jwt jwt, String key, String basePath,
+		Stripe stripe) implements EcommerceConfig {
 
 	public record DefaultStripe(String publishableKey, String secretKey, String url, String webhooksSigningSecret)
 			implements Stripe {

@@ -54,9 +54,10 @@ public class PageApi extends AbstractCollectionApi<Long, Page> {
 				skip, limit, depth, slug);
 
 		if (slug != null && !slug.isBlank()) {
-			var i = drafts.test(exchange) ? "slugDraft" : "slug";
+			var r = drafts.test(exchange);
+			var i = r ? "slugDraft" : "slug";
 			var d = depth != null ? depth.intValue() : defaultDepth;
-			var p = crud().read(crud().find(i, new Object[] { slug }), d);
+			var p = crud().read(crud().find(i, new Object[] { slug }), r, d);
 
 			return p != null ? ListPortion.of(List.of(p)) : ListPortion.empty();
 		}

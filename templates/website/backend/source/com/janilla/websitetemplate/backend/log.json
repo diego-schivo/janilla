@@ -1,3 +1,3 @@
 {
-	"com.janilla.websitetemplate.backend.WebsiteBackend": "DEBUG"
+	"com.janilla.websitetemplate.backend.WebsiteBackend": "INFO"
 }

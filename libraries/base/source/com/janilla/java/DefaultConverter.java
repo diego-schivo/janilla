@@ -84,10 +84,13 @@ public class DefaultConverter implements Converter {
 
 		// IO.println(Json.format(object));
 //		var c = Java.toClass(target);
-		var c1 = Java.toClass(target);
-		var c2 = diFactory != null && !c1.getPackageName().startsWith("java.") ? diFactory.classFor(c1) : c1;
-		LOGGER.log(Level.DEBUG, "c1={0}, c2={1}", c1, c2);
-		var c = c2 != null ? c2 : c1;
+		Class<?> c;
+		{
+			var c1 = Java.toClass(target);
+			var c2 = diFactory != null && !c1.getPackageName().startsWith("java.") ? diFactory.classFor(c1) : null;
+			LOGGER.log(Level.DEBUG, "c1={0}, c2={1}", c1, c2);
+			c = c2 != null ? c2 : c1;
+		}
 
 		T t;
 		if (object == null || (object instanceof String x && x.isEmpty())) {

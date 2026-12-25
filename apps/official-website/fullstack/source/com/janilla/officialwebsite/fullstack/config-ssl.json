@@ -1,0 +1,177 @@
+{
+	"api": {
+		"cors": {
+			"headers": "",
+			"origin": ""
+		},
+		"url": "https://janilla.local:8443/api"
+	},
+	"appResolution": "BY_AUTHORITY",
+	"backends": {
+		"acmedashboard": {
+			"api": {
+				"cors": {
+					"headers": "",
+					"origin": ""
+				},
+				"url": "https://acmedashboard.janilla.local:8443/api"
+			},
+			"basePath": "",
+			"liveDemo": true
+		},
+		"addressbook": {
+			"api": {
+				"cors": {
+					"headers": "",
+					"origin": ""
+				},
+				"url": "https://addressbook.janilla.local:8443/api"
+			},
+			"basePath": "",
+			"liveDemo": true
+		},
+		"blanktemplate": {
+			"api": {
+				"cors": {
+					"headers": "",
+					"origin": ""
+				},
+				"url": "https://blanktemplate.janilla.local:8443/api"
+			},
+			"basePath": "",
+			"liveDemo": true
+		},
+		"conduit": {
+			"api": {
+				"cors": {
+					"headers": "",
+					"origin": ""
+				},
+				"url": "https://conduit.janilla.local:8443/api"
+			},
+			"basePath": "",
+			"liveDemo": true
+		},
+		"ecommercetemplate": {
+			"api": {
+				"cors": {
+					"headers": "",
+					"origin": ""
+				},
+				"url": "https://ecommercetemplate.janilla.local:8443/api"
+			},
+			"basePath": "",
+			"liveDemo": true
+		},
+		"homes": {
+			"api": {
+				"cors": {
+					"headers": "",
+					"origin": ""
+				},
+				"url": "https://homes.janilla.local:8443/api"
+			},
+			"basePath": "",
+			"liveDemo": true
+		},
+		"petclinic": {
+			"api": {
+				"cors": {
+					"headers": "",
+					"origin": ""
+				},
+				"url": "https://petclinic.janilla.local:8443/api"
+			},
+			"basePath": "",
+			"liveDemo": true
+		},
+		"todomvc": {
+			"api": {
+				"cors": {
+					"headers": "",
+					"origin": ""
+				},
+				"url": "https://todomvc.janilla.local:8443/api"
+			},
+			"basePath": "",
+			"liveDemo": true
+		},
+		"websitetemplate": {
+			"api": {
+				"cors": {
+					"headers": "",
+					"origin": ""
+				},
+				"url": "https://websitetemplate.janilla.local:8443/api"
+			},
+			"basePath": "",
+			"liveDemo": true
+		}
+	},
+	"basePath": "",
+	"frontends": {
+		"acmedashboard": {
+			"api": {
+				"url": "https://acmedashboard.janilla.local:8443/api"
+			},
+			"basePath": ""
+		},
+		"addressbook": {
+			"api": {
+				"url": "https://addressbook.janilla.local:8443/api"
+			},
+			"basePath": ""
+		},
+		"blanktemplate": {
+			"api": {
+				"url": "https://blanktemplate.janilla.local:8443/api"
+			},
+			"basePath": ""
+		},
+		"conduit": {
+			"api": {
+				"url": "https://conduit.janilla.local:8443/api"
+			},
+			"basePath": ""
+		},
+		"ecommercetemplate": {
+			"api": {
+				"url": "https://ecommercetemplate.janilla.local:8443/api"
+			},
+			"basePath": ""
+		},
+		"homes": {
+			"api": {
+				"url": "https://homes.janilla.local:8443/api"
+			},
+			"basePath": ""
+		},
+		"petclinic": {
+			"api": {
+				"url": "https://petclinic.janilla.local:8443/api"
+			},
+			"basePath": ""
+		},
+		"todomvc": {
+			"api": {
+				"url": "https://todomvc.janilla.local:8443/api"
+			},
+			"basePath": ""
+		},
+		"websitetemplate": {
+			"api": {
+				"url": "https://websitetemplate.janilla.local:8443/api"
+			},
+			"basePath": ""
+		}
+	},
+	"httpServer": {
+		"keyStore": {
+			"commonName": "*.janilla.local",
+			"password": "password",
+			"path": "~/janilla/janilla.local",
+			"subjectAlternativeName": "dns:janilla.local,ip:127.0.0.1,dns:acmedashboard.janilla.local,dns:addressbook.janilla.local,dns:blanktemplate.janilla.local,dns:conduit.janilla.local,dns:ecommercetemplate.janilla.local,dns:petclinic.janilla.local,dns:todomvc.janilla.local,dns:websitetemplate.janilla.local"
+		},
+		"port": 8443
+	}
+}

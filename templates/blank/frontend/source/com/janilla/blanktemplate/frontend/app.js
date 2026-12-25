@@ -36,6 +36,10 @@ export default class App extends BaseApp {
         return ["/base/app", "app"];
     }
 
+    static get observedAttributes() {
+        return [];
+    }
+
     get currentUser() {
         return this.customState.user;
     }
@@ -81,6 +85,7 @@ export default class App extends BaseApp {
 
     siteData() {
         return {
+            ...this.baseInput,
             $template: "site",
             content: this.contentData()
         };
@@ -93,9 +98,9 @@ export default class App extends BaseApp {
         };
     }
 
-    navigateTo(url) {
+    navigateTo(url, state) {
         this.querySelectorAll("dialog[open]").forEach(x => x.close());
-        super.navigateTo(url);
+        super.navigateTo(url, state);
     }
 
     updateSeo(meta) {

@@ -38,6 +38,10 @@ export default class AdminEdit extends WebComponent {
         return ["data-updated-at"];
     }
 
+    get schemaKey() {
+        return this.dataset.slug.split("-").map((x, i) => i ? x.charAt(0).toUpperCase() + x.substring(1) : x).join("");
+    }
+
     connectedCallback() {
         super.connectedCallback();
         this.addEventListener("change", this.handleChange);
@@ -57,14 +61,18 @@ export default class AdminEdit extends WebComponent {
     async updateDisplay() {
         const s = this.customState;
         const a = this.shadowClosest("app-element");
+        const a2 = this.shadowClosest("admin-element");
         s.document ??= await (await fetch((() => {
-            const u = new URL([a.customEnv.apiUrl, this.dataset.slug, this.dataset.id].filter(x => x).join("/"), location.href);
-			u.searchParams.append("depth", 1);
-			return u;
+            const u = new URL([
+                a.customEnv.apiUrl,
+                this.dataset.slug,
+                a2.customState.schema["Globals"]?.[this.schemaKey] ? null : this.dataset.id
+            ].filter(x => x).join("/"), location.href);
+            u.searchParams.append("depth", 1);
+            return u;
         })(), { credentials: "include" })).json();
         s.versions = Object.hasOwn(s.document, "versionCount");
         s.drafts = Object.hasOwn(s.document, "documentStatus");
-        const a2 = this.shadowClosest("admin-element");
         this.appendChild(this.interpolateDom({
             $template: "",
             entries: (() => {
@@ -86,7 +94,7 @@ export default class AdminEdit extends WebComponent {
             previewLink: (() => {
                 const u = a2.preview(s.document);
                 return u ? {
-					...a.baseInput,
+                    ...a.baseInput,
                     $template: "preview-link",
                     uri: u
                 } : null;
@@ -127,58 +135,70 @@ export default class AdminEdit extends WebComponent {
     }
 
     handleChange = async event => {
-        const el = event.target;
-        const a = this.shadowClosest("app-element");
-        const a2 = this.shadowClosest("admin-element");
-        switch (el.closest("select:not([name])")?.value) {
-            case "create": {
-                const r = await fetch(`${a.customEnv.apiUrl}/${a2.customState.collectionSlug}`, {
-                    method: "POST",
-                    credentials: "include",
-                    headers: { "content-type": "application/json" },
-                    body: JSON.stringify({ $type: a2.customState.documentType })
-                });
-                const j = await r.json();
-                if (r.ok)
-                    a.navigateTo(new URL(`${a.customEnv.basePath}/admin/collections/${a2.customState.collectionSlug}/${j.id}`, location.href));
-                else
-                    a2.error(j);
-                break;
-            }
-            case "duplicate": {
-                for (const [k, v] of [...new FormData(this.querySelector("form")).entries()]) {
-                    const i = k.lastIndexOf(".");
-                    const f = a2.field(k.substring(0, i));
-                    a2.initField(f);
-                    f.data[k.substring(i + 1)] = v;
+        const el = event.target.closest(".edit-action-select");
+        if (el) {
+            const a = this.shadowClosest("app-element");
+            const a2 = this.shadowClosest("admin-element");
+            switch (el.value) {
+                case "create": {
+                    const r = await fetch(`${a.customEnv.apiUrl}/${a2.customState.collectionSlug}`, {
+                        method: "POST",
+                        credentials: "include",
+                        headers: { "content-type": "application/json" },
+                        body: JSON.stringify({ $type: a2.customState.documentType })
+                    });
+                    const j = await r.json();
+                    if (r.ok)
+                        a.navigateTo(new URL(`${a.customEnv.basePath}/admin/collections/${a2.customState.collectionSlug}/${j.id}`, location.href));
+                    else
+                        a2.error(j);
+                    break;
                 }
-                const r = await fetch(`${a.customEnv.apiUrl}/${a2.customState.collectionSlug}`, {
-                    method: "POST",
-                    credentials: "include",
-                    headers: { "content-type": "application/json" },
-                    body: JSON.stringify(a2.customState.document)
-                });
-                const j = await r.json();
-                if (r.ok)
-                    a.navigateTo(new URL(`${a.customEnv.basePath}/admin/collections/${a2.customState.collectionSlug}/${j.id}`, location.href));
-                else
-                    a2.error(j);
-                break;
+                case "duplicate": {
+                    for (const [k, v] of [...new FormData(this.querySelector("form")).entries()]) {
+                        const i = k.lastIndexOf(".");
+                        const f = a2.field(k.substring(0, i));
+                        a2.initField(f);
+                        f.data[k.substring(i + 1)] = v;
+                    }
+                    const r = await fetch(`${a.customEnv.apiUrl}/${a2.customState.collectionSlug}`, {
+                        method: "POST",
+                        credentials: "include",
+                        headers: { "content-type": "application/json" },
+                        body: JSON.stringify(a2.customState.document)
+                    });
+                    const j = await r.json();
+                    if (r.ok)
+                        a.navigateTo(new URL(`${a.customEnv.basePath}/admin/collections/${a2.customState.collectionSlug}/${j.id}`, location.href));
+                    else
+                        a2.error(j);
+                    break;
+                }
+                case "delete": {
+                    const r = await fetch(a2.customState.documentUrl, {
+                        method: "DELETE",
+                        credentials: "include"
+                    });
+                    const j = await r.json();
+                    if (r.ok) {
+                        if (j.$type === "User" && j.id === a.currentUser.id)
+                            a.currentUser = null;
+                        a.navigateTo(new URL(`${a.customEnv.basePath}/admin/${a2.customState.pathSegments.slice(0, 2).join("/")}`, location.href));
+                    } else
+                        a2.error(j);
+                    break;
+                }
             }
-            case "delete": {
-                const r = await fetch(a2.customState.documentUrl, {
-                    method: "DELETE",
-                    credentials: "include"
-                });
-                const j = await r.json();
-                if (r.ok) {
-                    if (j.$type === "User" && j.id === a.currentUser.id)
-                        a.currentUser = null;
-                    a.navigateTo(new URL(`${a.customEnv.basePath}/admin/${a2.customState.pathSegments.slice(0, 2).join("/")}`, location.href));
-                } else
-                    a2.error(j);
-                break;
+        } else {
+            event.stopPropagation();
+
+            const s = this.customState;
+            if (!s.changed) {
+                s.changed = true;
+                this.requestDisplay();
             }
+            if (s.drafts)
+                this.requestAutoSave();
         }
     }
 
@@ -195,16 +215,18 @@ export default class AdminEdit extends WebComponent {
 
     handleInput = event => {
         const el = event.target;
+        if (!el.matches("[name]"))
+            return;
+
+        event.stopPropagation();
+
         const s = this.customState;
-        if (el.matches("[name]")) {
-            event.stopPropagation();
-            if (!s.changed) {
-                s.changed = true;
-                this.requestDisplay();
-            }
-            if (s.drafts)
-                this.requestAutoSave();
+        if (!s.changed) {
+            s.changed = true;
+            this.requestDisplay();
         }
+        if (s.drafts)
+            this.requestAutoSave();
     }
 
     handleSubmit = async event => {
@@ -221,16 +243,19 @@ export default class AdminEdit extends WebComponent {
         } finally {
             s.autoSave.ongoing = false;
         }
+
         if (s.autoSave.repeat) {
             s.autoSave.repeat = false;
             this.requestAutoSave(0);
-        }
+        } else
+            this.requestDisplay();
     }
 
     field(path, document) {
         const a = this.shadowClosest("admin-element");
-        const t = a.customState.schema["Globals"]?.[this.dataset.slug.split("-").map((x, i) => i ? x.charAt(0).toUpperCase() + x.substring(1) : x).join("")]?.type
-            ?? a.customState.schema["Collections"][this.dataset.slug.split("-").map((x, i) => i ? x.charAt(0).toUpperCase() + x.substring(1) : x).join("")].elementTypes[0];
+        const k = this.schemaKey;
+        const t = a.customState.schema["Globals"]?.[k]?.type
+            ?? a.customState.schema["Collections"][k].elementTypes[0];
         return a.field(path, {
             type: t,
             properties: a.customState.schema[t],
@@ -241,7 +266,11 @@ export default class AdminEdit extends WebComponent {
     async reloadFieldData(path) {
         const a = this.shadowClosest("app-element");
         const a2 = this.shadowClosest("admin-element");
-        const d = await (await fetch([a.customEnv.apiUrl, this.dataset.slug, this.dataset.id].filter(x => x).join("/"), { credentials: "include" })).json();
+        const d = await (await fetch([
+            a.customEnv.apiUrl,
+            this.dataset.slug,
+            a2.customState.schema["Globals"]?.[this.schemaKey] ? null : this.dataset.id
+        ].filter(x => x).join("/"), { credentials: "include" })).json();
         a2.setFieldData(this.field(path), this.field(path, d).data);
     }
 
@@ -258,18 +287,9 @@ export default class AdminEdit extends WebComponent {
     }
 
     async saveDocument(auto) {
-        //console.log('this.shadowClosest("admin-element").customState.document', this.shadowClosest("admin-element").customState.document);
-        const m = new Map(Array.from(new FormData(this.querySelector("form")))
-            .map(([k, v]) => [k.split("."), v]).sort(([k1, _], [k2, __]) => {
-                if (k1.length !== k2.length)
-                    return k1.length - k2.length;
-                for (let i = 0;i < k1.length;i++)
-                    if (k1[i] < k2[i])
-                        return -1;
-                    else if (k1[i] > k2[i])
-                        return 1;
-                return 0;
-            }));
+        const s = this.customState;
+        s.document = {};
+        const m = this.syncDocument();
         const fee = Array.from(m.entries()).filter(([_, x]) => x instanceof File);
         const a = this.shadowClosest("app-element");
         const a2 = this.shadowClosest("admin-element");
@@ -282,24 +302,11 @@ export default class AdminEdit extends WebComponent {
             xhr.withCredentials = true;
             xhr.send(fd);
         }
-
-        const o = new Map();
-        //for (const [k, v] of ee.filter(([k, _]) => k.split(".").at(-1) !== "$type")) {
-        for (const [kk, v] of m) {
-            //console.log("k", k, "v", v);
-            const k = kk.join(".");
-            a2.setValue(o, k, v, this.field(k));
-        }
-        const s = this.customState;
-        s.document = {};
-        for (const [k, v] of o) {
-            //console.log("k", k, "v", v);
-            const f = this.field(k);
-            a2.initField(f.parent);
-            f.parent.data[k.substring(k.lastIndexOf(".") + 1)] = v;
-        }
-        //console.log("s", s);
-        const u = new URL([a.customEnv.apiUrl, this.dataset.slug, this.dataset.id].filter(x => x).join("/"), location.href);
+        const u = new URL([
+            a.customEnv.apiUrl,
+            this.dataset.slug,
+            a2.customState.schema["Globals"]?.[this.schemaKey] ? null : this.dataset.id
+        ].filter(x => x).join("/"), location.href);
         if (auto) {
             u.searchParams.append("draft", true);
             u.searchParams.append("autosave", true);
@@ -342,5 +349,38 @@ export default class AdminEdit extends WebComponent {
             a2.currentDocument = j;
         } else
             a2.error(j);
+    }
+
+    syncDocument() {
+        const d = new FormData(this.querySelector("form"));
+        const m = new Map(Array.from(d)
+            .map(([k, v]) => [k.split("."), v])
+            .sort(([k1, _], [k2, __]) => {
+                if (k1.length !== k2.length)
+                    return k1.length - k2.length;
+                for (let i = 0;i < k1.length;i++)
+                    if (k1[i] < k2[i])
+                        return -1;
+                    else if (k1[i] > k2[i])
+                        return 1;
+                return 0;
+            }));
+
+        const a = this.shadowClosest("admin-element");
+        const o = new Map();
+        for (const [kk, v] of m) {
+            //console.log("k", k, "v", v);
+            const k = kk.join(".");
+            a.setValue(o, k, v, this.field(k));
+        }
+
+        for (const [k, v] of o) {
+            //console.log("k", k, "v", v);
+            const f = this.field(k);
+            a.initField(f.parent);
+            f.parent.data[k.substring(k.lastIndexOf(".") + 1)] = v;
+        }
+
+        return m;
     }
 }

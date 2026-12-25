@@ -118,13 +118,15 @@ public class DefaultCrud<ID extends Comparable<ID>, E extends Entity<ID>> implem
 	@Override
 	@SuppressWarnings("unchecked")
 	public E create(E entity) {
+
+		class A {
+			ID i;
+			E e;
+		}
+
 		LOGGER.log(Level.DEBUG, "entity={0}", entity);
 
 		return persistence.database().perform(() -> {
-			class A {
-				ID i;
-				E e;
-			}
 			var a = new A();
 			a.e = entity;
 			if (idHelper != null) {
@@ -170,11 +172,13 @@ public class DefaultCrud<ID extends Comparable<ID>, E extends Entity<ID>> implem
 	}
 
 	protected E read(BTree<?, ?> bTree, ID id, int depth) {
-		LOGGER.log(Level.DEBUG, "name={0}, id={1}, depth={2}", name, id, depth);
 
 		class A {
 			E e;
 		}
+
+		LOGGER.log(Level.DEBUG, "name={0}, id={1}, depth={2}", name, id, depth);
+
 		var a = new A();
 		bTree.select(new Object[] { toDatabaseId(id) }, x -> {
 			var oo = x.findFirst().orElse(null);
@@ -196,14 +200,16 @@ public class DefaultCrud<ID extends Comparable<ID>, E extends Entity<ID>> implem
 
 	@Override
 	public E update(ID id, UnaryOperator<E> operator) {
+
+		class A {
+			E e1;
+			E e2;
+		}
+
 		if (id == null)
 			return null;
 
 		var e = persistence.database().perform(() -> {
-			class A {
-				E e1;
-				E e2;
-			}
 			var a = new A();
 
 			var t = bTree();
@@ -233,13 +239,15 @@ public class DefaultCrud<ID extends Comparable<ID>, E extends Entity<ID>> implem
 
 	@Override
 	public E delete(ID id) {
-//		IO.println("DefaultCrud.delete, id=" + id);
+
+		class A {
+			E e;
+		}
+
+		// IO.println("DefaultCrud.delete, id=" + id);
 		if (id == null)
 			throw new NullPointerException();
 		return persistence.database().perform(() -> {
-			class A {
-				E e;
-			}
 			var a = new A();
 			bTree().delete(new Object[] { toDatabaseId(id) }, rr -> {
 				var oo = rr.findFirst().get();
@@ -310,6 +318,12 @@ public class DefaultCrud<ID extends Comparable<ID>, E extends Entity<ID>> implem
 
 	@Override
 	public List<ID> filter(String index, Object[] keys, Direction direction, long skip, long limit) {
+
+		class A {
+			Iterator<Object[]> vv;
+			Object[] v;
+		}
+
 		if (LOGGER.isLoggable(Level.DEBUG))
 			LOGGER.log(Level.DEBUG, "index={0}, keys={1}, direction={2}, skip={3}, limit={4}", index,
 					Arrays.toString(keys), direction, skip, limit);
@@ -317,10 +331,6 @@ public class DefaultCrud<ID extends Comparable<ID>, E extends Entity<ID>> implem
 		return persistence.database().perform(() -> {
 			var t = getIndex(index);
 
-			class A {
-				Iterator<Object[]> vv;
-				Object[] v;
-			}
 			var aa = (keys.length != 0 ? Arrays.stream(keys) : Stream.of((Object) null)).map(k -> {
 				var a = new A();
 				var kk = keys.length != 0 ? new Object[] { toDatabaseValue(k) } : new Object[0];
@@ -340,7 +350,8 @@ public class DefaultCrud<ID extends Comparable<ID>, E extends Entity<ID>> implem
 				};
 				var s = aa.stream();
 				@SuppressWarnings({ "rawtypes", "unchecked" })
-				var a = (A) (direction == Direction.BACKWARD ? s.max((Comparator) c) : s.min((Comparator) c)).orElse(null);
+				var a = (A) (direction == Direction.BACKWARD ? s.max((Comparator) c) : s.min((Comparator) c))
+						.orElse(null);
 				if (a == null || a.v == null)
 					return null;
 				var v = a.v;
@@ -400,6 +411,21 @@ public class DefaultCrud<ID extends Comparable<ID>, E extends Entity<ID>> implem
 
 	@Override
 	public ListPortion<ID> filterAndCount(Map<String, Object[]> keys, Direction direction, long skip, long limit) {
+
+		class A {
+			Iterator<ID> lli;
+			ID l;
+		}
+
+		class B {
+			Iterator<Object[]> vvi;
+			Object[] v;
+		}
+
+		class C {
+			long l;
+		}
+
 		var ee = keys.entrySet().stream().filter(x -> x.getValue() != null && x.getValue().length > 0).toList();
 		if (ee.isEmpty())
 			return listAndCount(direction, skip, limit);
@@ -408,18 +434,8 @@ public class DefaultCrud<ID extends Comparable<ID>, E extends Entity<ID>> implem
 			return filterAndCount(e.getKey(), e.getValue(), direction, skip, limit);
 		}
 		return persistence.database().perform(() -> {
-			class A {
-				Iterator<ID> lli;
-				ID l;
-			}
 			var aa = new ArrayList<A>();
 			for (var e : ee) {
-				class B {
-
-					Iterator<Object[]> vvi;
-
-					Object[] v;
-				}
 				var bb = new ArrayList<B>();
 				var i = getIndex(e.getKey());
 				var oo = direction == Direction.BACKWARD ? new TraverseOption[] { TraverseOption.REVERSE_ORDER }
@@ -450,10 +466,6 @@ public class DefaultCrud<ID extends Comparable<ID>, E extends Entity<ID>> implem
 				aa.add(a);
 			}
 			var llb = Stream.<ID>builder();
-			class C {
-
-				long l;
-			}
 			var c = new C();
 			var t = Stream.iterate((ID) null, _ -> {
 				for (;;) {

@@ -1,0 +1,20 @@
+<aside>
+  <dashboard-nav></dashboard-nav>
+</aside>
+<main>
+  <!--${dashboard}-->
+  <!--${invoices}-->
+  <!--${customers}-->
+</main>
+
+<template id="dashboard">
+  <dashboard-page data-time="${time}"></dashboard-page>
+</template>
+
+<template id="invoices">
+  <invoices-layout data-time="${time}"></invoices-layout>
+</template>
+
+<template id="customers">
+  <customers-page data-time="${time}"></customers-page>
+</template>

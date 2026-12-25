@@ -24,7 +24,20 @@
  */
 package com.janilla.blanktemplate;
 
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.net.URI;
+import java.nio.channels.Channels;
+import java.nio.channels.ReadableByteChannel;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.security.NoSuchAlgorithmException;
+
+import javax.net.ssl.SSLContext;
+
 import com.janilla.cms.CmsDomain;
+import com.janilla.http.DefaultHttpClient;
+import com.janilla.http.DefaultHttpRequest;
 import com.janilla.java.Converter;
 import com.janilla.java.Copier;
 
@@ -32,5 +45,30 @@ public class BlankDomain extends CmsDomain {
 
 	public BlankDomain(Converter converter, Copier copier) {
 		super(converter, copier);
+	}
+
+	public void download(String uri, Path file) {
+		SSLContext c;
+		try {
+			c = SSLContext.getDefault();
+		} catch (NoSuchAlgorithmException e) {
+			throw new RuntimeException(e);
+		}
+		var rq = new DefaultHttpRequest("GET", URI.create(uri));
+		var l = new DefaultHttpClient(c).send(rq, rs -> {
+			if (rs.getHeaderValue(":status").equals("302"))
+				return rs.getHeaderValue("location");
+
+			try {
+				if (!Files.exists(file.getParent()))
+					Files.createDirectories(file.getParent());
+				Files.copy(Channels.newInputStream((ReadableByteChannel) rs.getBody()), file);
+			} catch (IOException e) {
+				throw new UncheckedIOException(e);
+			}
+			return null;
+		});
+		if (l != null)
+			download(l, file);
 	}
 }

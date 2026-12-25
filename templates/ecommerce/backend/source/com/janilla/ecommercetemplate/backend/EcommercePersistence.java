@@ -35,6 +35,7 @@ import com.janilla.backend.persistence.CrudObserver;
 import com.janilla.backend.sqlite.SqliteDatabase;
 import com.janilla.cms.User;
 import com.janilla.ecommercetemplate.Cart;
+import com.janilla.ecommercetemplate.EcommerceDomain;
 import com.janilla.ecommercetemplate.Product;
 import com.janilla.ecommercetemplate.VariantType;
 import com.janilla.ioc.DiFactory;
@@ -43,11 +44,12 @@ import com.janilla.java.Property;
 import com.janilla.persistence.Entity;
 import com.janilla.websitetemplate.backend.WebsitePersistence;
 
-public class EcommercePersistence<C extends EcommerceBackendConfig> extends WebsitePersistence<C> {
+public class EcommercePersistence<C extends EcommerceBackendConfig, D extends EcommerceDomain>
+		extends WebsitePersistence<C, D> {
 
 	public EcommercePersistence(SqliteDatabase database, List<Class<? extends Entity<?>>> storables,
-			DiFactory diFactory, C config, Class<?> seedDataClass, Copier copier) {
-		super(database, storables, diFactory, config, seedDataClass, copier);
+			DiFactory diFactory, C config, D domain, Class<?> seedDataClass, Copier copier) {
+		super(database, storables, diFactory, config, domain, seedDataClass, copier);
 	}
 
 	@Override

@@ -3,7 +3,7 @@
 		"url": "http://localhost:8080/api"
 	},
 	"database": {
-		"file": "~/janilla/sample-data/ecommerce-template-test.db"
+		"file": "~/janilla/data/ecommerce-template-test.db"
 	},
 	"httpServer": {
 		"port": 8080

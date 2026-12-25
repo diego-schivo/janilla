@@ -26,6 +26,7 @@ package com.janilla.ecommercetemplate.frontend;
 
 import java.lang.System.Logger;
 import java.lang.System.Logger.Level;
+import java.nio.file.Path;
 import java.util.Map;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
@@ -51,7 +52,8 @@ public class EcommerceFrontend<C extends EcommerceFrontendConfig, D extends Ecom
 	};
 
 	public static void main(String[] args) {
-		LOGGER.log(Level.DEBUG, "pid={0}", String.valueOf(ProcessHandle.current().pid()));
+		LOGGER.log(Level.INFO, "pid={0}, path={1}", String.valueOf(ProcessHandle.current().pid()),
+				Path.of("").toAbsolutePath());
 
 		var a = new WebApp[1];
 		var f = Ioc.diFactory(diTypes().toList(), () -> a[0]);
@@ -69,8 +71,8 @@ public class EcommerceFrontend<C extends EcommerceFrontendConfig, D extends Ecom
 	protected void putResourcePrefixes() {
 		super.putResourcePrefixes();
 		resourcesProviders.put(new PackageResourcesProvider("com.janilla.websitetemplate.frontend"), "/website");
-		resourcesProviders.put(diFactory.newInstance(DownloadResourcesProvider.class, Map.of("url", GEIST_FONT_DOWNLOAD)),
-				"/website");
+		resourcesProviders.put(
+				diFactory.newInstance(DownloadResourcesProvider.class, Map.of("url", GEIST_FONT_DOWNLOAD)), "/website");
 		resourcesProviders.put(new PackageResourcesProvider("com.janilla.ecommercetemplate.frontend"), "");
 	}
 }

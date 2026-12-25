@@ -26,10 +26,14 @@ package com.janilla.http;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.lang.System.Logger;
+import java.lang.System.Logger.Level;
 
 import com.janilla.net.Transfer;
 
 public class FrameTransfer {
+
+	private static final Logger LOGGER = System.getLogger(FrameTransfer.class.getName());
 
 	protected final Transfer transfer;
 
@@ -44,12 +48,12 @@ public class FrameTransfer {
 	public Frame readFrame() {
 		var bb = readBytes();
 		var f = bb != null ? decoder.decodeFrame(bb) : null;
-//		IO.println("FrameTransfer.readFrame, f=" + f);
+		LOGGER.log(Level.DEBUG, "f={0}", f);
 		return f;
 	}
 
 	public void writeFrame(Frame frame) {
-//		IO.println("FrameTransfer.writeFrame, frame=" + frame);
+		LOGGER.log(Level.DEBUG, "frame={0}", frame);
 		writeBytes(encoder.encodeFrame(frame));
 	}
 

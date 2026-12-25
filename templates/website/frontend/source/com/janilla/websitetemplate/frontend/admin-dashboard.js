@@ -33,4 +33,8 @@ export default class AdminDashboard extends CmsAdminDashboard {
     static get templateNames() {
         return ["admin-dashboard", "/cms/admin-dashboard"];
     }
+
+    static get observedAttributes() {
+        return [];
+    }
 }

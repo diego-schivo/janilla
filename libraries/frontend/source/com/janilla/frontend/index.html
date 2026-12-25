@@ -4,13 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>${title}</title>
-    <link rel="stylesheet" href="${app.env.basePath}/style.css" />
-    <script type="importmap">
-      {
-        "imports": <!--${imports}-->
-      }
-    </script>
-    <script type="module" src="${app.env.basePath}/script.js"></script>
+    <!--${links}-->
     <!--${scripts}-->
   </head>
   <body>
@@ -19,8 +13,12 @@
   </body>
 </html>
 
+<ssr-template id="link">
+  <link rel="${rel}" href="${href}" type="${type}" />
+</ssr-template>
+
 <ssr-template id="script">
-  <script src="${url}"></script>
+  <script src="${src}" type="${type}"><!--${content}--></script>
 </ssr-template>
 
 <ssr-template id="app">

@@ -1,0 +1,24 @@
+{
+	"api": {
+		"cors": {
+			"headers": "Content-Type",
+			"origin": "http://localhost:8080"
+		},
+		"url": "http://localhost:8081/api"
+	},
+	"basePath": "",
+	"database": {
+		"file": "~/janilla/data/address-book.db"
+	},
+	"httpServer": {
+		"port": 8081
+	},
+	"jwt": {
+		"cookie": "address-book-token",
+		"key": "secretkey"
+	},
+	"liveDemo": false,
+	"upload": {
+		"directory": "~/janilla/data/address-book-upload"
+	}
+}

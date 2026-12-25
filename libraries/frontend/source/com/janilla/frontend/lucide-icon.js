@@ -33,6 +33,10 @@ export default class LucideIcon extends WebComponent {
         return import.meta.url;
     }
 
+    static get templateNames() {
+        return [];
+    }
+
     static get observedAttributes() {
         return ["data-name"];
     }

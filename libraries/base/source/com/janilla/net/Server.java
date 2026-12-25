@@ -28,6 +28,8 @@ import java.nio.channels.SocketChannel;
 
 public interface Server {
 
+	ScopedValue<Server> SCOPED = ScopedValue.newInstance();
+
 	ScopedValue<SocketChannel> SOCKET_CHANNEL = ScopedValue.newInstance();
 
 	void serve();

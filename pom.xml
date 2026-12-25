@@ -1,19 +1,22 @@
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
+
 	<groupId>com.janilla</groupId>
 	<artifactId>janilla</artifactId>
 	<version>${revision}</version>
 	<packaging>pom</packaging>
 	<modules>
-		<module>examples/acme-dashboard</module>
-		<module>examples/address-book</module>
-		<module>examples/com</module>
-		<module>examples/conduit</module>
-		<module>examples/new-blank</module>
-		<module>examples/new-ecommerce</module>
-		<module>examples/new-website</module>
-		<module>examples/petclinic</module>
-		<module>examples/todomvc</module>
+		<module>apps/acme-dashboard</module>
+		<module>apps/address-book</module>
+		<module>apps/conduit</module>
+		<module>apps/homes</module>
+		<module>apps/new-blank</module>
+		<module>apps/new-ecommerce</module>
+		<module>apps/new-website</module>
+		<module>apps/petclinic</module>
+		<module>apps/todomvc</module>
+		<module>apps/official-website</module>
 		<module>libraries/backend</module>
 		<module>libraries/base</module>
 		<module>libraries/frontend</module>
@@ -22,14 +25,15 @@
 		<module>templates/ecommerce</module>
 		<module>templates/website</module>
 		<module>tools/add-license-header</module>
-		<module>tools/create-example</module>
+		<module>tools/create-app</module>
 	</modules>
 	<properties>
 		<maven.compiler.parameters>true</maven.compiler.parameters>
 		<maven.compiler.release>25</maven.compiler.release>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-		<revision>14.0.1-SNAPSHOT</revision>
+		<revision>15.0.0-SNAPSHOT</revision>
 	</properties>
+
 	<build>
 		<sourceDirectory>./source</sourceDirectory>
 		<resources>
@@ -49,7 +53,7 @@
 			<plugin>
 				<groupId>org.codehaus.mojo</groupId>
 				<artifactId>flatten-maven-plugin</artifactId>
-				<version>1.9.0</version>
+				<version>1.10.1</version>
 				<configuration>
 					<updatePomFile>true</updatePomFile>
 					<flattenMode>resolveCiFriendliesOnly</flattenMode>
@@ -72,10 +76,28 @@
 				</executions>
 			</plugin>
 		</plugins>
+		<pluginManagement>
+			<plugins>
+				<plugin>
+					<groupId>org.codehaus.mojo</groupId>
+					<artifactId>exec-maven-plugin</artifactId>
+					<version>3.8.0</version>
+					<executions>
+						<execution>
+							<goals>
+								<goal>exec</goal>
+							</goals>
+						</execution>
+					</executions>
+				</plugin>
+			</plugins>
+		</pluginManagement>
 	</build>
+
 	<name>janilla</name>
 	<description>Janilla</description>
-	<url>https://github.com/diego-schivo/janilla</url>
+	<url>https://janilla.com</url>
+	<inceptionYear>2024</inceptionYear>
 	<licenses>
 		<license>
 			<name>GPL-2.0-only WITH Classpath-exception-2.0</name>
@@ -86,10 +108,9 @@
 		<developer>
 			<name>Diego Schivo</name>
 			<email>diego.schivo@janilla.com</email>
-			<organization>Janilla</organization>
-			<organizationUrl>https://janilla.com</organizationUrl>
 		</developer>
 	</developers>
+
 	<scm>
 		<connection>scm:git:git://github.com/diego-schivo/janilla.git</connection>
 		<developerConnection>scm:git:ssh://git@github.com/diego-schivo/janilla.git</developerConnection>

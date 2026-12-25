@@ -24,6 +24,8 @@
  */
 package com.janilla.blanktemplate.backend;
 
+import java.lang.System.Logger;
+import java.lang.System.Logger.Level;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
@@ -44,10 +46,13 @@ import com.janilla.web.DefaultInvocationHandlerFactory;
 import com.janilla.web.HandleException;
 import com.janilla.web.Invocation;
 import com.janilla.web.InvocationResolver;
+import com.janilla.web.Renderable;
 import com.janilla.web.RenderableFactory;
 import com.janilla.web.WebAppConfig;
 
 public class BlankBackendInvocationHandlerFactory extends DefaultInvocationHandlerFactory {
+
+	private static final Logger LOGGER = System.getLogger(BlankBackendInvocationHandlerFactory.class.getName());
 
 	protected final Set<String> guestPost;
 
@@ -65,19 +70,12 @@ public class BlankBackendInvocationHandlerFactory extends DefaultInvocationHandl
 
 	@Override
 	protected boolean handle(Invocation invocation, HttpExchange exchange) {
-		var o = config.api().cors().origin();
-		if (o != null && !o.isEmpty()) {
-			var rs = exchange.response();
-			rs.setHeaderValue("Access-Control-Allow-Credentials", "true");
-			rs.setHeaderValue("Access-Control-Allow-Origin", o);
-		}
-
 		var rq = exchange.request();
 		if (requireSessionEmail(rq))
 			((UserHttpExchange<?>) exchange).requireSessionEmail();
 
 		var p = webAppPath(rq);
-		if (config.liveDemo()) {
+		if (((BlankBackendConfig) config).liveDemo()) {
 			if (rq.getHeaderValue(":method").equals("GET") || userLoginLogout.contains(p))
 				;
 			else
@@ -92,6 +90,20 @@ public class BlankBackendInvocationHandlerFactory extends DefaultInvocationHandl
 //			}
 
 		return super.handle(invocation, exchange);
+	}
+
+	@Override
+	protected void render(Renderable<?> renderable, HttpExchange exchange) {
+		var o = config.api().cors().origin();
+		LOGGER.log(Level.DEBUG, "o={0}", o);
+
+		if (o != null && !o.isEmpty()) {
+			var rs = exchange.response();
+			rs.setHeaderValue("Access-Control-Allow-Credentials", "true");
+			rs.setHeaderValue("Access-Control-Allow-Origin", o);
+		}
+
+		super.render(renderable, exchange);
 	}
 
 	protected boolean requireSessionEmail(HttpRequest request) {

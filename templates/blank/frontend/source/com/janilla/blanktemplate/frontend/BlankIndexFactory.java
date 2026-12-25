@@ -29,6 +29,7 @@ import java.util.Map;
 import java.util.stream.Stream;
 
 import com.janilla.frontend.ApiClient;
+import com.janilla.frontend.Link;
 import com.janilla.frontend.Template;
 import com.janilla.frontend.cms.CmsIndexFactory;
 import com.janilla.ioc.DiFactory;
@@ -50,6 +51,13 @@ public class BlankIndexFactory<C extends BlankFrontendConfig> extends CmsIndexFa
 		m.put("key", config.key());
 
 		return m;
+	}
+
+	@Override
+	protected List<Link> links() {
+		var ll = super.links();
+		ll.add(new Link("icon", "/" + blankImportKey("favicon.ico"), "image/x-icon"));
+		return ll;
 	}
 
 	@Override

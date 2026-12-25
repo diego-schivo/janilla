@@ -82,7 +82,7 @@ export default class AdminDocument extends WebComponent {
             editPanel: this.dataset.subview === "default" ? {
                 $template: "edit-panel",
                 slug: a.customState.pathSegments[1],
-                id: a.customState.pathSegments[2],
+                id: a.customState.document.id,
                 updatedAt: this.dataset.updatedAt
             } : null,
             versionsPanel: ["versions", "version"].includes(this.dataset.subview) ? {

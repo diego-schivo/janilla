@@ -111,10 +111,10 @@
     z-index: 101;
   }
 
-  div,
-  h1,
-  p {
-    display: block;
+  :where(div, h1, p) {
+    &:where(:not([hidden])) {
+      display: block;
+    }
   }
 
   form {
@@ -242,7 +242,7 @@
   div:has(main) {
     min-height: 100vh;
 
-	&:not(:has(aside)) {
+    &:not(:has(aside)) {
       box-sizing: border-box;
       display: flex;
       justify-content: center;
@@ -364,6 +364,20 @@
   
       a:not(:hover) {
         text-decoration: none;
+      }
+
+      span {
+        font-weight: 600;
+
+        &::before {
+          background: rgb(255, 255, 255);
+          content: "";
+          display: block;
+          height: 1rem;
+          position: absolute;
+          translate: -1rem;
+          width: 0.125rem;
+        }
       }
   
       button {

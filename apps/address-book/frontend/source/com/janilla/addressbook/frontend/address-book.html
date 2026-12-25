@@ -1,0 +1,20 @@
+<slot name="content"></slot>
+
+<!--${about}-->
+<!--${loading}-->
+<!--${sidebar}-->
+
+<template id="about">
+  <about-element slot="${slot}" data-time="${time}"></about-element>
+</template>
+
+<template id="loading">
+  <div id="loading-splash" slot="${slot}">
+    <div id="loading-splash-spinner"></div>
+    <p>Loading, please wait...</p>
+  </div>
+</template>
+
+<template id="sidebar">
+  <sidebar-layout slot="${slot}" data-time="${time}"></sidebar-layout>
+</template>

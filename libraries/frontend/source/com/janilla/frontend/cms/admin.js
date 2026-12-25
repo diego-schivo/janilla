@@ -151,15 +151,19 @@ export default class Admin extends WebComponent {
             $template: "group",
             label: g.split(/(?=[A-Z])/).map(x => x.charAt(0).toUpperCase() + x.substring(1)).join(" "),
             checked: true,
-            links: Object.keys(s.schema[s.schema["Data"][g].type]).map(x => ({
-                ...a.baseInput,
-                $template: "link",
-                uri: `/admin/${g}/${x.split(/(?=[A-Z])/).map(x => x.toLowerCase()).join("-")}`,
-                text: x.split(/(?=[A-Z])/).map(y => y.charAt(0).toUpperCase() + y.substring(1)).join(" ")
-            }))
+            items: Object.keys(s.schema[s.schema["Data"][g].type]).map(x => {
+                const u = `/${g === "globals" ? g : "collections"}/${x.split(/(?=[A-Z])/).map(x => x.toLowerCase()).join("-")}`;
+                return {
+                    ...a.baseInput,
+                    $template: p === u || p.startsWith(u + "/") ? "span" : "link",
+                    uri: "/admin" + u,
+                    text: x.split(/(?=[A-Z])/).map(y => y.charAt(0).toUpperCase() + y.substring(1)).join(" ")
+                };
+            })
         }));
         const pp = new URLSearchParams(location.search);
         this.shadowRoot.appendChild(this.interpolateDom({
+            ...a.baseInput,
             $template: "",
             navToggler: ua ? { $template: "nav-toggler" } : null,
             aside: gg.length ? {
@@ -270,6 +274,17 @@ export default class Admin extends WebComponent {
             } : null
         }));
         this.shadowRoot.querySelector("dialog")?.close();
+
+        {
+            const el1 = this.shadowRoot.querySelector("style");
+            const el2 = this.shadowRoot.querySelector("link");
+            if (!el1)
+                ;
+            else if (el2.sheet)
+                el1.remove();
+            else
+                el2.addEventListener("load", () => el1.remove(), { once: true });
+        }
     }
 
     handleClick = async event => {
@@ -302,16 +317,17 @@ export default class Admin extends WebComponent {
     }
 
     handleTabSelected = event => {
-        if (event.detail.name === "document-subview") {
-            event.preventDefault();
-            const v = event.detail.value;
-            const s = this.customState;
-            const nn = s.pathSegments.slice(0, s.collectionSlug ? 3 : 2);
-            if (v !== "edit")
-                nn.push(v);
-            const a = this.shadowClosest("app-element");
-            a.navigateTo(new URL(`${a.customEnv.basePath}/admin/${nn.join("/")}`, location.href));
-        }
+        if (event.detail.name != "document-subview")
+            return;
+
+        const v = event.detail.value;
+        const s = this.customState;
+        const nn = s.pathSegments.slice(0, s.collectionSlug ? 3 : 2);
+        if (v != "edit")
+            nn.push(v);
+
+        const a = this.shadowClosest("app-element");
+        a.navigateTo(new URL(`${a.customEnv.basePath}/admin/${nn.join("/")}`, location.href));
     }
 
     cell(object, key) {
@@ -437,7 +453,7 @@ export default class Admin extends WebComponent {
                         data: d
                     };
                 } else {
-                    const p = f.properties[n];
+                    const p = f.properties?.[n];
                     f = {
                         parent: f,
                         name: n,
@@ -461,9 +477,13 @@ export default class Admin extends WebComponent {
         return f;
     }
 
-    formProperties(field) {
-        return field.properties ? Object.entries(field.properties)//.filter(([k, _]) => k !== "uri") 
-            : [];
+    formProperties(field, document) {
+        let pp = field.properties ? Object.entries(field.properties) : [];
+
+        if (!Object.hasOwn(document, "documentStatus"))
+            pp.splice(pp.findIndex(([k, _]) => k === "publishedAt"), 1);
+
+        return pp;
     }
 
     headers(documentSlug) {
@@ -471,7 +491,6 @@ export default class Admin extends WebComponent {
             case "media":
                 return ["file", "alt", "caption", "updatedAt"];
             case "users":
-                //return ["name", "email"];
                 return ["email", "updatedAt", "createdAt", "id"];
             default:
                 return ["title"];
@@ -562,7 +581,7 @@ export default class Admin extends WebComponent {
             case "Media":
                 return document.file?.name;
             case "User":
-                return document.name;
+                return document.email;
             default:
                 return document.title;
         }

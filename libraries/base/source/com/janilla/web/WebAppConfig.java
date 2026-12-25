@@ -34,8 +34,6 @@ public interface WebAppConfig {
 
 	Jwt jwt();
 
-	Boolean liveDemo();
-
 	interface Api {
 
 		Cors cors();

@@ -63,7 +63,7 @@ export default class AdminSelect extends WebComponent {
             options: [null, ...s.options].map(x => ({
                 $template: "option",
                 value: x,
-                selected: x === s.data?.name,
+                selected: x == s.data?.name,
                 text: x
             })),
             icon: { $template: "icon" },

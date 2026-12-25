@@ -1,0 +1,24 @@
+{
+	"api": {
+		"cors": {
+			"headers": "Content-Type",
+			"origin": "http://localhost:8080"
+		},
+		"url": "http://localhost:8081/api"
+	},
+	"basePath": "",
+	"database": {
+		"file": "~/janilla/data/conduit.db"
+	},
+	"httpServer": {
+		"port": 8081
+	},
+	"jwt": {
+		"cookie": "conduit-token",
+		"key": "secretkey"
+	},
+	"liveDemo": false,
+	"upload": {
+		"directory": "~/janilla/data/conduit-upload"
+	}
+}

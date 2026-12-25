@@ -24,13 +24,15 @@
  */
 package com.janilla.fullstack.web;
 
+import java.lang.System.Logger;
+import java.lang.System.Logger.Level;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 
 import com.janilla.backend.web.AbstractBackend;
 import com.janilla.frontend.web.AbstractFrontend;
-import com.janilla.http.HttpExchange;
 import com.janilla.http.HttpHandler;
+import com.janilla.http.HttpRequest;
 import com.janilla.ioc.DiFactory;
 import com.janilla.ioc.Ioc;
 import com.janilla.java.Java;
@@ -44,9 +46,13 @@ import com.janilla.web.WebApp;
 public abstract class AbstractFullstack<C extends FullstackConfig, D extends Domain> extends AbstractWebApp<C, D>
 		implements Fullstack<C, D> {
 
+	private static final Logger LOGGER = System.getLogger(AbstractFullstack.class.getName());
+
 	protected static Stream<Class<?>> diTypes(Class<?> class1) {
 		try {
-			return (Stream<Class<?>>) JavaInvoke.methodHandle(class1.getDeclaredMethod("diTypes")).invoke();
+			@SuppressWarnings("unchecked")
+			var tt = (Stream<Class<?>>) JavaInvoke.methodHandle(class1.getDeclaredMethod("diTypes")).invoke();
+			return tt;
 		} catch (Throwable e) {
 			throw e instanceof RuntimeException x ? x : new RuntimeException(e);
 		}
@@ -101,17 +107,17 @@ public abstract class AbstractFullstack<C extends FullstackConfig, D extends Dom
 		});
 
 		return x -> {
-			var a = webApp(x);
-			return ScopedValue.where(SCOPED, a).call(() -> a.httpHandler().handle(x));
+			var wa = webApp(x.request());
+			return ScopedValue.where(SCOPED, wa).call(() -> wa.httpHandler().handle(x));
 		};
 	}
 
-	protected WebApp<?, ?> webApp(HttpExchange exchange) {
-		var p1 = exchange.request().getPath();
+	protected WebApp<?, ?> webApp(HttpRequest request) {
+		var p1 = request.getPath();
 		var p2 = backend.config().basePath() + "/api/";
-		var a = p1.startsWith(p2) ? backend : frontend;
-//		IO.println("AbstractFullstack.newHttpHandler, p1=" + p1 + ", p2=" + p2 + ", a=" + a);
-		return a;
+		var wa = p1.startsWith(p2) ? backend : frontend;
+		LOGGER.log(Level.DEBUG, "p1={0}, p2={1}, wa={2}", p1, p2, wa);
+		return wa;
 	}
 
 	@Override

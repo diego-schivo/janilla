@@ -29,14 +29,7 @@ import java.io.UncheckedIOException;
 import java.lang.System.Logger;
 import java.lang.System.Logger.Level;
 import java.lang.reflect.ParameterizedType;
-import java.net.URI;
-import java.net.URISyntaxException;
-import java.nio.file.FileVisitResult;
-import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.SimpleFileVisitor;
-import java.nio.file.StandardCopyOption;
-import java.nio.file.attribute.BasicFileAttributes;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -47,6 +40,7 @@ import com.janilla.backend.cms.CmsPersistence;
 import com.janilla.backend.persistence.Crud;
 import com.janilla.backend.persistence.CrudObserver;
 import com.janilla.backend.sqlite.SqliteDatabase;
+import com.janilla.blanktemplate.BlankDomain;
 import com.janilla.blanktemplate.Media;
 import com.janilla.ioc.DiFactory;
 import com.janilla.java.Converter;
@@ -57,19 +51,22 @@ import com.janilla.java.Property;
 import com.janilla.json.Json;
 import com.janilla.persistence.Entity;
 
-public class BlankPersistence<C extends BlankBackendConfig> extends CmsPersistence {
+public class BlankPersistence<C extends BlankBackendConfig, D extends BlankDomain> extends CmsPersistence {
 
 	private static final Logger LOGGER = System.getLogger(BlankPersistence.class.getName());
 
 	protected final C config;
+
+	protected final D domain;
 
 	protected final Class<?> seedDataClass;
 
 	protected final Copier copier;
 
 	public BlankPersistence(SqliteDatabase database, List<Class<? extends Entity<?>>> storables, DiFactory diFactory,
-			C config, Class<?> seedDataClass, Copier copier) {
+			C config, D domain, Class<?> seedDataClass, Copier copier) {
 		this.config = config;
+		this.domain = domain;
 		this.seedDataClass = seedDataClass;
 		this.copier = copier;
 		super(database, storables, diFactory);
@@ -110,34 +107,72 @@ public class BlankPersistence<C extends BlankBackendConfig> extends CmsPersisten
 			d = seed(d, pp);
 		}
 
-		var r = seedDataClass != null ? seedDataClass.getResource("seed-data.zip") : null;
-		if (r != null) {
-			URI u;
-			try {
-				u = r.toURI();
-			} catch (URISyntaxException e) {
-				throw new RuntimeException(e);
-			}
-			if (!u.toString().startsWith("jar:"))
-				u = URI.create("jar:" + u);
-			var s = Java.zipFileSystem(u).getPath("/");
+//		var r = seedDataClass != null ? seedDataClass.getResource("seed-data.zip") : null;
+//		if (r != null) {
+//			URI u;
+//			try {
+//				u = r.toURI();
+//			} catch (URISyntaxException e) {
+//				throw new RuntimeException(e);
+//			}
+//			if (!u.toString().startsWith("jar:"))
+//				u = URI.create("jar:" + u);
+//			var s = Java.zipFileSystem(u).getPath("/");
+//			var ud = config.upload().directory();
+//			if (ud.startsWith("~"))
+//				ud = System.getProperty("user.home") + ud.substring(1);
+//			try {
+//				var d = Files.createDirectories(Path.of(ud));
+//				Files.walkFileTree(s, new SimpleFileVisitor<>() {
+//
+//					@Override
+//					public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) throws IOException {
+//						var t = d.resolve(s.relativize(file).toString());
+//						Files.copy(file, t, StandardCopyOption.REPLACE_EXISTING);
+//						return FileVisitResult.CONTINUE;
+//					}
+//				});
+//			} catch (IOException e) {
+//				throw new UncheckedIOException(e);
+//			}
+//		}
+
+//		try (var is = seedDataClass.getResourceAsStream("seed-data.txt")) {
+//			List<String> ss;
+//			if (is != null)
+//				try (var r = new BufferedReader(new InputStreamReader(is))) {
+//					ss = r.readAllLines();
+//				}
+//			else
+//				ss = null;
+//
+//			if (ss != null)
+//				for (var s : ss) {
+//					if (!s.isBlank()) {
+//						domain.download(s, null);
+//					}
+//				}
+//		} catch (IOException e) {
+//			throw new UncheckedIOException(e);
+//		}
+
+		Map<String, String> m;
+		try (var is = seedDataClass.getResourceAsStream("seed-upload.json")) {
+			if (is != null) {
+				var s = new String(is.readAllBytes());
+				m = (Map<String, String>) Json.parse(s);
+			} else
+				m = null;
+		} catch (IOException e) {
+			throw new UncheckedIOException(e);
+		}
+		if (m != null && !m.isEmpty()) {
 			var ud = config.upload().directory();
 			if (ud.startsWith("~"))
 				ud = System.getProperty("user.home") + ud.substring(1);
-			try {
-				var d = Files.createDirectories(Path.of(ud));
-				Files.walkFileTree(s, new SimpleFileVisitor<>() {
-
-					@Override
-					public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) throws IOException {
-						var t = d.resolve(s.relativize(file).toString());
-						Files.copy(file, t, StandardCopyOption.REPLACE_EXISTING);
-						return FileVisitResult.CONTINUE;
-					}
-				});
-			} catch (IOException e) {
-				throw new UncheckedIOException(e);
-			}
+			var d = Path.of(ud);
+			for (var e : m.entrySet())
+				domain.download(e.getValue(), d.resolve(e.getKey()));
 		}
 	}
 

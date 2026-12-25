@@ -26,6 +26,7 @@ package com.janilla.websitetemplate.frontend;
 
 import java.lang.System.Logger;
 import java.lang.System.Logger.Level;
+import java.nio.file.Path;
 import java.util.Map;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
@@ -42,7 +43,7 @@ import com.janilla.websitetemplate.WebsiteDomain;
 
 public class WebsiteFrontend<C extends WebsiteFrontendConfig, D extends WebsiteDomain> extends BlankFrontend<C, D> {
 
-	protected static final String GEIST_FONT_DOWNLOAD = "https://github.com/vercel/geist-font/releases/download/1.8.0/geist-font-1.8.0.zip";
+	protected static final String GEIST_FONT_DOWNLOAD = "https://github.com/vercel/geist-font/releases/download/v1.10.0/geist-font-v1.10.0.zip";
 
 	private static final Logger LOGGER = System.getLogger(WebsiteFrontend.class.getName());
 
@@ -52,7 +53,8 @@ public class WebsiteFrontend<C extends WebsiteFrontendConfig, D extends WebsiteD
 	};
 
 	public static void main(String[] args) {
-		LOGGER.log(Level.DEBUG, "pid={0}", String.valueOf(ProcessHandle.current().pid()));
+		LOGGER.log(Level.INFO, "pid={0}, path={1}", String.valueOf(ProcessHandle.current().pid()),
+				Path.of("").toAbsolutePath());
 
 		var a = new WebApp[1];
 		var f = Ioc.diFactory(diTypes().toList(), () -> a[0]);
@@ -71,7 +73,7 @@ public class WebsiteFrontend<C extends WebsiteFrontendConfig, D extends WebsiteD
 		super.putResourcePrefixes();
 		resourcesProviders.put(new PackageResourcesProvider("com.janilla.blanktemplate.frontend"), "/blank");
 		resourcesProviders.put(new PackageResourcesProvider("com.janilla.websitetemplate.frontend"), "");
-		resourcesProviders.put(diFactory.newInstance(DownloadResourcesProvider.class, Map.of("url", GEIST_FONT_DOWNLOAD)),
-				"");
+		resourcesProviders
+				.put(diFactory.newInstance(DownloadResourcesProvider.class, Map.of("url", GEIST_FONT_DOWNLOAD)), "");
 	}
 }

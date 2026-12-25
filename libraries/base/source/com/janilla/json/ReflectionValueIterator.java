@@ -37,6 +37,7 @@ import java.util.stream.Stream;
 import com.janilla.java.Java;
 import com.janilla.java.JavaReflect;
 import com.janilla.java.Property;
+import com.janilla.java.Type;
 
 public class ReflectionValueIterator extends ValueIterator {
 
@@ -92,7 +93,9 @@ public class ReflectionValueIterator extends ValueIterator {
 
 	@Override
 	protected String toString(Class<?> type) {
-		var t = Modifier.isPublic(type.getModifiers()) ? type : type.getInterfaces()[0];
+		var a = JavaReflect.inheritedAnnotation(type, Type.class);
+		var t = a != null ? a.annotation().value()[0]
+				: Modifier.isPublic(type.getModifiers()) ? type : type.getInterfaces()[0];
 		var r = ((ReflectionJsonIterator) context).typeResolver;
 		return r != null ? r.format(t) : super.toString(t);
 	}

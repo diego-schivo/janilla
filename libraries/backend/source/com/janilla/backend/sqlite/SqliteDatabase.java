@@ -350,7 +350,7 @@ public class SqliteDatabase {
 //			if (write)
 //				IO.println("1 " + LocalDateTime.now());
 			var p = performing.getAndSet(true);
-			var fl = !p ? ((FileChannel) channel.channel()).lock() : null;
+//			var fl = !p ? ((FileChannel) channel.channel()).lock() : null;
 			try {
 				T t = null;
 				var c = false;
@@ -373,7 +373,7 @@ public class SqliteDatabase {
 				return t;
 			} finally {
 				if (!p) {
-					fl.release();
+//					fl.release();
 					performing.set(false);
 				}
 			}

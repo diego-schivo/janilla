@@ -56,13 +56,15 @@ export default class Admin extends CmsAdmin {
         return f;
     }
 
-    headers(entitySlug) {
+    /*
+	headers(entitySlug) {
         switch (entitySlug) {
             case "users":
                 return ["name", "email"];//, "roles"];
         }
         return super.headers(entitySlug);
     }
+	*/
 
     controlTemplate(field) {
         switch (field.type) {
@@ -76,10 +78,12 @@ export default class Admin extends CmsAdmin {
         return super.controlTemplate(field);
     }
 
-    formProperties(field) {
-        const pp = super.formProperties(field);
+    formProperties(field, document) {
+        const pp = super.formProperties(field, document);
+
         if (field.type === "User")
             pp.splice(pp.findIndex(([k, _]) => k === "salt"), 5, ["password", null]);
+
         return pp;
     }
 }

@@ -1,0 +1,8 @@
+{
+	"com.janilla.blanktemplate.backend.BlankBackendInvocationHandlerFactory": "INFO",
+	"com.janilla.http.FrameTransfer": "INFO",
+	"com.janilla.officialwebsite.backend.InvocationHandlerFactoryImpl": "INFO",
+	"com.janilla.officialwebsite.backend.JanillaWebsiteBackend": "INFO",
+	"com.janilla.web.AbstractWebApp": "INFO",
+	"com.janilla.web.DefaultInvocationHandlerFactory": "INFO"
+}

@@ -37,6 +37,10 @@ export default class App extends WebsiteApp {
         return ["/base/app", "/blank/app", "/website/app", "app"];
     }
 
+    static get observedAttributes() {
+        return [];
+    }
+
     async updateDisplaySite() {
         const s = this.customState;
 
@@ -135,7 +139,7 @@ export default class App extends WebsiteApp {
                     $template: "product",
                     //slug: m[1].substring(1),
                     //search: location.search
-					time: new Date().getTime()
+                    time: new Date().getTime()
                 };
 
             {

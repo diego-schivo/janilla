@@ -24,6 +24,6 @@
  */
 package com.janilla.ecommercetemplate.frontend;
 
-record ConfigImpl(Api api, Download download, HttpServer httpServer, Jwt jwt, String key, Boolean liveDemo,
-		String basePath, Stripe stripe, String title) implements EcommerceFrontendConfig {
+record ConfigImpl(Api api, Download download, HttpServer httpServer, Jwt jwt, String key, String basePath,
+		Stripe stripe, String title) implements EcommerceFrontendConfig {
 }

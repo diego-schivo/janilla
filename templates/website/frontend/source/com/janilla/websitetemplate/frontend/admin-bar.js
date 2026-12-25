@@ -34,6 +34,10 @@ export default class AdminBar extends DefaultAdminBar {
         return ["/cms/admin-bar"];
     }
 
+    static get observedAttributes() {
+        return [];
+    }
+
     links() {
         const x = super.links();
         x.splice(2, 0, {

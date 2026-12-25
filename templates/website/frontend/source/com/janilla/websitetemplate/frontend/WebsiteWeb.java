@@ -24,6 +24,8 @@
  */
 package com.janilla.websitetemplate.frontend;
 
+import java.lang.System.Logger;
+import java.lang.System.Logger.Level;
 import java.util.List;
 import java.util.stream.Stream;
 
@@ -42,6 +44,8 @@ import com.janilla.websitetemplate.WebsiteDomain;
 
 public class WebsiteWeb<D extends WebsiteDomain, C extends WebsiteApiClient> extends BlankWeb<D, C> {
 
+	private static final Logger LOGGER = System.getLogger(WebsiteWeb.class.getName());
+
 	public WebsiteWeb(IndexFactory indexFactory, D domain, C apiClient) {
 		super(indexFactory, domain, apiClient);
 	}
@@ -53,7 +57,7 @@ public class WebsiteWeb<D extends WebsiteDomain, C extends WebsiteApiClient> ext
 
 	@Handle(method = "GET", path = "/([\\w\\d-]+)")
 	public Index page(String slug) {
-//		IO.println("WebHandling.page, slug=" + slug);
+		LOGGER.log(Level.DEBUG, "slug={0}", slug);
 		var pp = apiClient.pages().read(slug, 1, tokenCookie());
 		if (pp.totalSize() == 0) {
 			if (slug.equals("home"))
@@ -75,7 +79,7 @@ public class WebsiteWeb<D extends WebsiteDomain, C extends WebsiteApiClient> ext
 
 	@Handle(method = "GET", path = "/posts/([\\w\\d-]+)")
 	public Index post(String slug) {
-//		IO.println("WebHandling.post, slug=" + slug);
+		LOGGER.log(Level.DEBUG, "slug={0}", slug);
 		var pp = apiClient.posts().read(slug, 1, tokenCookie());
 		if (pp.totalSize() == 0)
 			throw new NotFoundException("slug=" + slug);
@@ -88,7 +92,7 @@ public class WebsiteWeb<D extends WebsiteDomain, C extends WebsiteApiClient> ext
 
 	@Handle(method = "GET", path = "/posts")
 	public Index posts() {
-//		IO.println("WebHandling.posts");
+		LOGGER.log(Level.DEBUG, "");
 		var i = indexFactory.newIndex();
 		i.app().state().put("posts", apiClient.posts().read(null, 1, tokenCookie()));
 		Stream.of("card", "posts").map(((WebsiteIndexFactory<?>) indexFactory)::websiteTemplate)
@@ -98,7 +102,7 @@ public class WebsiteWeb<D extends WebsiteDomain, C extends WebsiteApiClient> ext
 
 	@Handle(method = "GET", path = "/search")
 	public Index search(@Bind("q") String query) {
-//		IO.println("WebHandling.search, query=" + query);
+		LOGGER.log(Level.DEBUG, "query={0}", query);
 		var i = indexFactory.newIndex();
 		i.app().state().put("results", apiClient.searchResults().read(query));
 		Stream.of("card", "search").map(((WebsiteIndexFactory<?>) indexFactory)::websiteTemplate)

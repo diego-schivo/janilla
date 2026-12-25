@@ -26,15 +26,12 @@ package com.janilla.ecommercetemplate;
 
 import java.util.List;
 
-import com.janilla.cms.User;
+import com.janilla.websitetemplate.WebsiteUser;
 
-public interface EcommerceUser<ID extends Comparable<ID>> extends User<ID> {
+public interface EcommerceUser<ID extends Comparable<ID>> extends WebsiteUser<ID> {
 
 	List<Cart> carts();
 
 	List<Address> addresses();
 
-//	EcommerceUser<ID> withCarts(List<Cart> carts);
-//
-//	EcommerceUser<ID> withAddresses(List<Address> addresses);
 }

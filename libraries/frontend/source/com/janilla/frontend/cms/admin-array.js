@@ -51,10 +51,9 @@ export default class AdminArray extends WebComponent {
     }
 
     async updateDisplay() {
-        const p = this.dataset.path;
+        const f = this.closest("admin-edit").field(this.dataset.path);
         const s = this.customState;
-        s.field ??= this.closest("admin-edit").field(p);
-        s.nextKey ??= s.field.data?.length ?? 0;
+        s.nextKey ??= f.data?.length ?? 0;
         s.items ??= Array.from({ length: s.nextKey }, (_, i) => ({
             key: i,
             expand: false
@@ -62,7 +61,7 @@ export default class AdminArray extends WebComponent {
         this.appendChild(this.interpolateDom({
             $template: "",
             label: this.dataset.label,
-            items: s.field.data?.map((x, i, xx) => ({
+            items: f.data?.map((x, i, xx) => ({
                 $template: "item",
                 title: x.$type.split(/(?=[A-Z])/).join(" "),
                 options: (() => {
@@ -91,15 +90,15 @@ export default class AdminArray extends WebComponent {
                 checked: s.items[i].expand,
                 field: {
                     //$template: "upload",
-                    $template: s.field.elementTypes[0] === "Long" ? "upload" : "fields",
-                    path: `${p}.${i}`,
+                    $template: f.elementTypes[0] === "Long" ? "upload" : "fields",
+                    path: `${this.dataset.path}.${i}`,
                     updatedAt: this.dataset.updatedAt,
                     arrayKey: s.items[i].key
                 }
             })),
             dialog: s.dialog ? {
                 $template: "dialog",
-                types: s.field.elementTypes.map(x => ({
+                types: f.elementTypes.map(x => ({
                     $template: "type",
                     label: x.split(/(?=[A-Z])/).join(" "),
                     value: x,
@@ -111,42 +110,42 @@ export default class AdminArray extends WebComponent {
 
     handleChange = event => {
         const el = event.target;
+        const a = this.closest("admin-edit");
+        const f = a.field(this.dataset.path);
         const s = this.customState;
-        //if (el.matches("[name]"))
-        if (el.matches("select:not([name])")) {
+        if (el.matches(".array-action-select")) {
             event.stopPropagation();
+            a.syncDocument();
             const li = el.closest("li");
             const i = Array.prototype.indexOf.call(li.parentElement.children, li);
             const swap = (oo, i1, i2) => [oo[i1], oo[i2]] = [oo[i2], oo[i1]];
             switch (el.value) {
                 case "move-down":
-                    swap(s.field.data, i, i + 1);
+                    swap(f.data, i, i + 1);
                     swap(s.items, i, i + 1);
                     break;
                 case "move-up":
-                    swap(s.field.data, i, i - 1);
+                    swap(f.data, i, i - 1);
                     swap(s.items, i, i - 1);
                     break;
                 case "remove":
-                    s.field.data.splice(i, 1);
+                    f.data.splice(i, 1);
                     s.items.splice(i, 1);
                     break;
             }
+            this.requestDisplay(0);
             this.dispatchEvent(new CustomEvent("documentchanged", { bubbles: true }));
-            this.requestDisplay();
         } else if (s.dialog && el.matches('[type="radio"]')) {
             event.stopPropagation();
             delete s.dialog;
-            const a = this.shadowClosest("admin-element");
-            a.initField(s.field);
-            s.field.data.push({ $type: el.value });
-            //console.log("x", s.field.data);
+            this.shadowClosest("admin-element").initField(f);
+            f.data.push({ $type: el.value });
             s.items.push({
                 key: s.nextKey++,
                 expand: true
             });
+            this.requestDisplay(0);
             this.dispatchEvent(new CustomEvent("documentchanged", { bubbles: true }));
-            this.requestDisplay();
         } else if (el.matches('[type="checkbox"]:not([name])')) {
             event.stopPropagation();
             const li = el.closest("li");
@@ -157,34 +156,38 @@ export default class AdminArray extends WebComponent {
 
     handleClick = event => {
         const el = event.target.closest("button");
-        if (el) {
-            event.stopPropagation();
-            const s = this.customState;
-            switch (el.name) {
-                case "add":
-                    if (s.field.elementTypes.length === 1) {
-                        const a = this.shadowClosest("admin-element");
-                        a.initField(s.field);
-                        s.field.data.push({ $type: s.field.elementTypes[0] });
-                        s.items.push({
-                            key: s.nextKey++,
-                            expand: true
-                        });
-                        this.dispatchEvent(new CustomEvent("documentchanged", { bubbles: true }));
-                    } else
-                        s.dialog = true;
-                    break;
-                case "close":
-                    delete s.dialog;
-                    break;
-                case "collapse-all":
-                    s.items.forEach(x => x.expand = false);
-                    break;
-                case "show-all":
-                    s.items.forEach(x => x.expand = true);
-                    break;
-            }
-            this.requestDisplay();
+        if (!el)
+            return;
+
+        event.stopPropagation();
+
+        const s = this.customState;
+        switch (el.name) {
+            case "add":
+                const a = this.closest("admin-edit");
+                const f = a.field(this.dataset.path);
+                if (f.elementTypes.length === 1) {
+                    a.syncDocument();
+                    this.shadowClosest("admin-element").initField(f);
+                    f.data.push({ $type: f.elementTypes[0] });
+                    s.items.push({
+                        key: s.nextKey++,
+                        expand: true
+                    });
+                    this.dispatchEvent(new CustomEvent("documentchanged", { bubbles: true }));
+                } else
+                    s.dialog = true;
+                break;
+            case "close":
+                delete s.dialog;
+                break;
+            case "collapse-all":
+                s.items.forEach(x => x.expand = false);
+                break;
+            case "show-all":
+                s.items.forEach(x => x.expand = true);
+                break;
         }
+        this.requestDisplay();
     }
 }

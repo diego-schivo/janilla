@@ -43,6 +43,7 @@ import com.janilla.http.HttpExchange;
 import com.janilla.java.Copier;
 import com.janilla.java.Direction;
 import com.janilla.java.Flatten;
+import com.janilla.java.Java;
 import com.janilla.java.JavaReflect;
 import com.janilla.json.Jwt;
 import com.janilla.persistence.ListPortion;
@@ -287,12 +288,9 @@ public abstract class AbstractUserApi<ID extends Comparable<ID>, U extends User<
 
 	@Override
 	protected Set<String> updateInclude(U user) {
-//		var nn = Set.of("salt", "hash");
-//		return entity.salt() == null
-//				? JavaReflect.propertyNames(type).filter(x -> !nn.contains(x)).collect(Collectors.toSet())
-//				: null;
-		var nn = Set.of(// "hash", "salt",
-				"resetPasswordExpiration", "resetPasswordToken", "roles");
+		var nn = Java.hashSet("resetPasswordExpiration", "resetPasswordToken", "roles");
+		if (user.hash() == null && user.salt() == null)
+			nn.addAll(Set.of("hash", "salt"));
 		return JavaReflect.propertyNames(type).filter(x -> !nn.contains(x)).collect(Collectors.toSet());
 	}
 

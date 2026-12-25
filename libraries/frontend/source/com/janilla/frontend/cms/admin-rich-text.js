@@ -53,33 +53,43 @@ export default class AdminRichText extends WebComponent {
     }
 
     async updateDisplay() {
-		const s = this.customState;
-        const p = this.dataset.path;
-        s.field ??= this.closest("admin-edit").field(p);
+        const s = this.customState;
+        const n = !s.field;
+        s.field ??= this.closest("admin-edit").field(this.dataset.path);
         const d = this.querySelector("div");
         const i = this.querySelector("input");
+        const c = !n && d ? d.innerHTML : s.field.data;
         const v = i?.value;
         this.appendChild(this.interpolateDom({
             $template: "",
             items: ["type", "heading-1", "heading-2", "heading-3", "heading-4", "bold", "italic", "underline", "link"].map(x => ({
                 $template: "item",
                 name: x,
-                class: ["bold", "italic", "underline"].includes(x) && document.queryCommandState(x) ? "active" : null
+                class: ["bold", "italic", "underline"].includes(x) && document.queryCommandState(x) ? "active" : null,
+                icon: x === "bold" ? "letter-b" : x
             })),
+			
+			// conflicts with editing
+            // content: c,
+            
 			input: {
-				$template: "input",
-				name: p,
-				value: d?.innerHTML ?? s.field.data
-			}
+                $template: "input",
+                name: this.dataset.path,
+                value: c
+            }
         }));
-        if (!d)
-            this.querySelector("div").innerHTML = s.field.data ?? "";
-        if (i && i.value !== v)
-            i.dispatchEvent(new InputEvent("input", {
-                view: window,
-                bubbles: true,
-                cancelable: true
-            }));
+
+        // either put initial content or force content update
+        if (n)
+            this.querySelector("div").innerHTML = c ?? "";
+
+		// notify admin-edit (possibly trigger auto-save)
+		if (i && c != v)
+		    i.dispatchEvent(new InputEvent("input", {
+		        view: window,
+		        bubbles: true,
+		        cancelable: true
+		    }));
     }
 
     handleClick = event => {
@@ -117,18 +127,20 @@ export default class AdminRichText extends WebComponent {
     }
 
     /*
-	handleKeyUp = event => {
+    handleKeyUp = event => {
         const ce = event.target.closest("[contenteditable]");
         if (ce)
             this.requestDisplay();
     }
-	*/
+    */
 
     handleInput = event => {
         const d = event.target.closest("div");
         if (d) {
             if (!d.firstElementChild)
                 document.execCommand("formatBlock", false, "<p>");
+
+            // update hidden input value
             this.requestDisplay();
         }
     }

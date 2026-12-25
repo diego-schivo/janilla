@@ -346,7 +346,7 @@ public class DefaultInvocationHandlerFactory extends AbstractHttpHandlerFactory 
 	}
 
 	protected void render(Renderable<?> renderable, HttpExchange exchange) {
-//		IO.println("DefaultInvocationHandlerFactory.render, renderable=" + renderable);
+		LOGGER.log(Level.DEBUG, "renderable={0}", renderable);
 		var h = rootFactory.newHandler(renderable);
 		if (h != null)
 			h.handle(exchange);

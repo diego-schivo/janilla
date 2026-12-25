@@ -34,6 +34,10 @@ export default class Toaster extends WebComponent {
         return ["toaster"];
     }
 
+    static get observedAttributes() {
+        return [];
+    }
+
     async updateDisplay() {
         this.appendChild(this.interpolateDom({
             $template: "",

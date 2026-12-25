@@ -1,0 +1,20 @@
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero-inner">
+    <!--${richText}-->
+    <div class="quickstart" role="region" aria-label="Quickstart command">
+      <span class="quickstart-label">Quickstart</span>
+      <code>${quickstartCommand}</code>
+    </div>
+    <!--${links}-->
+  </div>
+</section>
+
+<template id="links">
+  <div class="hero-actions">
+    <!--${items}-->
+  </div>
+</template>
+
+<template id="link">
+  <link-element data-document="${document}" data-href="${href}" data-target="${target}" data-class="${class}" data-text="${text}"></link-element>
+</template>

@@ -187,6 +187,32 @@ public class AddLicenseHeader {
 			 * SOFTWARE.
 			 */""";
 
+	private static final String MIT_HOMES = """
+			/*
+			 * MIT License
+			 *
+			 * Copyright (c) 2010-2026 Google LLC. https://angular.dev/license
+			 * Copyright (c) 2024-2026 Diego Schivo
+			 *
+			 * Permission is hereby granted, free of charge, to any person obtaining a copy
+			 * of this software and associated documentation files (the "Software"), to deal
+			 * in the Software without restriction, including without limitation the rights
+			 * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+			 * copies of the Software, and to permit persons to whom the Software is
+			 * furnished to do so, subject to the following conditions:
+			 *
+			 * The above copyright notice and this permission notice shall be included in all
+			 * copies or substantial portions of the Software.
+			 *
+			 * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+			 * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+			 * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+			 * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+			 * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+			 * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+			 * SOFTWARE.
+			 */""";
+
 	private static final String MIT_PAYLOAD = """
 			/*
 			 * MIT License
@@ -241,15 +267,16 @@ public class AddLicenseHeader {
 	public static void main(String[] args) throws Exception {
 		var h = Map.<String, Object>ofEntries(Map.entry("janilla",
 				Map.ofEntries(Map.entry("", GPL2.split("\n")),
-						Map.entry(Path.of("examples/acme-dashboard"), MIT_ACME_DASHBOARD.split("\n")),
-						Map.entry(Path.of("examples/address-book"), MIT_ADDRESS_BOOK.split("\n")),
-						Map.entry(Path.of("examples/com"), MIT.split("\n")),
-						Map.entry(Path.of("examples/conduit"), MIT_CONDUIT.split("\n")),
-						Map.entry(Path.of("examples/new-blank"), MIT_PAYLOAD.split("\n")),
-						Map.entry(Path.of("examples/new-ecommerce"), MIT_PAYLOAD.split("\n")),
-						Map.entry(Path.of("examples/new-website"), MIT_PAYLOAD.split("\n")),
-						Map.entry(Path.of("examples/petclinic"), APACHE2_PETCLINIC.split("\n")),
-						Map.entry(Path.of("examples/todomvc"), MIT_TODOMVC.split("\n")),
+						Map.entry(Path.of("apps/acme-dashboard"), MIT_ACME_DASHBOARD.split("\n")),
+						Map.entry(Path.of("apps/address-book"), MIT_ADDRESS_BOOK.split("\n")),
+						Map.entry(Path.of("apps/conduit"), MIT_CONDUIT.split("\n")),
+						Map.entry(Path.of("apps/homes"), MIT_HOMES.split("\n")),
+						Map.entry(Path.of("apps/new-blank"), MIT_PAYLOAD.split("\n")),
+						Map.entry(Path.of("apps/new-ecommerce"), MIT_PAYLOAD.split("\n")),
+						Map.entry(Path.of("apps/new-website"), MIT_PAYLOAD.split("\n")),
+						Map.entry(Path.of("apps/official-website"), MIT.split("\n")),
+						Map.entry(Path.of("apps/petclinic"), APACHE2_PETCLINIC.split("\n")),
+						Map.entry(Path.of("apps/todomvc"), MIT_TODOMVC.split("\n")),
 						Map.entry(Path.of("templates/blank"), MIT_PAYLOAD.split("\n")),
 						Map.entry(Path.of("templates/ecommerce"), MIT_PAYLOAD.split("\n")),
 						Map.entry(Path.of("templates/website"), MIT_PAYLOAD.split("\n")))));

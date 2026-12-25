@@ -34,6 +34,10 @@ export default class AdminCreateFirstUser extends CmsAdminCreateFirstUser {
         return ["/cms/admin-create-first-user", "admin-create-first-user"];
     }
 
+    static get observedAttributes() {
+        return [];
+    }
+
     fields() {
         return [
             ...super.fields(),

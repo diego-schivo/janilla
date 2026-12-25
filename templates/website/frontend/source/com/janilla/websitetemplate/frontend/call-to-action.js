@@ -34,6 +34,10 @@ export default class CallToAction extends WebComponent {
         return ["call-to-action"];
     }
 
+    static get observedAttributes() {
+        return [];
+    }
+
     async updateDisplay() {
         const a = this.closest("app-element");
         const d = this.closest(".page").findData(this.dataset.path);

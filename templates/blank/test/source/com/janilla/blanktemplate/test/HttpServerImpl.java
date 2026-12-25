@@ -35,14 +35,15 @@ import com.janilla.http.HttpExchange;
 import com.janilla.http.HttpHandler;
 import com.janilla.http.HttpRequest;
 import com.janilla.http.HttpResponse;
+import com.janilla.ioc.DiFactory;
 
 class HttpServerImpl extends DefaultHttpServer {
 
 	protected final BlankFullstack<?, ?> fullstack;
 
-	public HttpServerImpl(SocketAddress endpoint, SSLContext sslContext, HttpHandler handler,
+	public HttpServerImpl(SocketAddress endpoint, SSLContext sslContext, HttpHandler handler, DiFactory diFactory,
 			BlankFullstack<?, ?> fullstack) {
-		super(endpoint, sslContext, handler);
+		super(endpoint, sslContext, handler, diFactory);
 		this.fullstack = fullstack;
 	}
 

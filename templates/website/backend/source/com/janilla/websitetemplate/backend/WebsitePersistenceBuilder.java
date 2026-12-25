@@ -29,14 +29,14 @@ import java.nio.file.Path;
 
 import com.janilla.backend.persistence.Persistence;
 import com.janilla.backend.persistence.PersistenceBuilder;
-import com.janilla.backend.web.BackendConfig;
+import com.janilla.blanktemplate.backend.BlankBackendConfig;
 import com.janilla.ioc.DiFactory;
 
 public class WebsitePersistenceBuilder extends PersistenceBuilder {
 
-	protected final BackendConfig config;
+	protected final BlankBackendConfig config;
 
-	public WebsitePersistenceBuilder(Path databaseFile, BackendConfig config) {
+	public WebsitePersistenceBuilder(Path databaseFile, BlankBackendConfig config) {
 		super(databaseFile);
 		this.config = config;
 	}
@@ -46,7 +46,7 @@ public class WebsitePersistenceBuilder extends PersistenceBuilder {
 		var e = Files.exists(databaseFile);
 		var p = super.build(diFactory);
 		if (!e && config.liveDemo())
-			((WebsitePersistence<?>) p).seed();
+			((WebsitePersistence<?, ?>) p).seed();
 		return p;
 	}
 }

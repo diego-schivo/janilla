@@ -27,7 +27,7 @@ package com.janilla.websitetemplate.backend;
 import com.janilla.blanktemplate.backend.BlankBackendConfig;
 import com.janilla.websitetemplate.WebsiteConfig;
 
-public interface WebsiteBackendConfig extends BlankBackendConfig, WebsiteConfig {
+public interface WebsiteBackendConfig extends WebsiteConfig, BlankBackendConfig {
 
 	Mail mail();
 

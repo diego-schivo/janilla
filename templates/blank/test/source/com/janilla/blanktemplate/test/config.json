@@ -1,5 +1,5 @@
 {
 	"database": {
-		"file": "~/janilla/sample-data/blank-template-test.db"
+		"file": "~/janilla/data/blank-template-test.db"
 	}
 }

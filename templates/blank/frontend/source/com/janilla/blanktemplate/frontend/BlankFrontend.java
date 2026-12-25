@@ -26,6 +26,7 @@ package com.janilla.blanktemplate.frontend;
 
 import java.lang.System.Logger;
 import java.lang.System.Logger.Level;
+import java.nio.file.Path;
 import java.util.Collections;
 import java.util.Map;
 import java.util.function.Consumer;
@@ -45,7 +46,7 @@ import com.janilla.web.WebApp;
 
 public class BlankFrontend<C extends BlankFrontendConfig, D extends BlankDomain> extends AbstractFrontend<C, D> {
 
-	protected static final String LUCIDE_ICONS_DOWNLOAD = "https://github.com/lucide-icons/lucide/releases/download/1.14.0/lucide-icons-1.14.0.zip";
+	protected static final String LUCIDE_ICONS_DOWNLOAD = "https://github.com/lucide-icons/lucide/releases/download/1.95.0/lucide-icons-1.95.0.zip";
 
 	private static final Logger LOGGER = System.getLogger(BlankFrontend.class.getName());
 
@@ -57,7 +58,8 @@ public class BlankFrontend<C extends BlankFrontendConfig, D extends BlankDomain>
 	};
 
 	public static void main(String[] args) {
-		LOGGER.log(Level.DEBUG, "pid={0}", String.valueOf(ProcessHandle.current().pid()));
+		LOGGER.log(Level.INFO, "pid={0}, path={1}", String.valueOf(ProcessHandle.current().pid()),
+				Path.of("").toAbsolutePath());
 
 		var a = new WebApp[1];
 		var f = Ioc.diFactory(diTypes().toList(), () -> a[0]);

@@ -27,7 +27,7 @@ package com.janilla.blanktemplate.frontend;
 import com.janilla.blanktemplate.BlankConfig;
 import com.janilla.frontend.web.FrontendConfig;
 
-public interface BlankFrontendConfig extends FrontendConfig, BlankConfig {
+public interface BlankFrontendConfig extends BlankConfig, FrontendConfig {
 
 	Download download();
 

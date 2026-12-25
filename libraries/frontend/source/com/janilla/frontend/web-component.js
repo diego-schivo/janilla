@@ -70,7 +70,7 @@ export default class WebComponent extends HTMLElement {
             });
 
         this.customState = {};
-        this.requestDisplay();
+        this.requestDisplay(0);
     }
 
     disconnectedCallback() {
@@ -89,7 +89,7 @@ export default class WebComponent extends HTMLElement {
 
     async getDocumentFragment(name) {
         const n0 = name.startsWith("/") ? WebComponent.basePath + name : name;
-		const u = this.constructor.moduleUrl;
+        const u = this.constructor.moduleUrl;
         const n = u ? new URL(n0, u).pathname.substring(1) : n0;
         //console.log(name, this.constructor.moduleUrl, n);
         documentFragments[n] ??= (() => {
@@ -111,7 +111,7 @@ export default class WebComponent extends HTMLElement {
         return await documentFragments[n];
     };
 
-    requestDisplay(delay = 1) {
+    requestDisplay(delay = 10) {
         // console.log(`WebComponent(${this.constructor.name}).requestDisplay`);
         if (this.#displayUpdate.ongoing)
             this.#displayUpdate.repeat = true;
@@ -348,10 +348,16 @@ const compileNode = rootNode => {
                                     }
                                     break;
                                 case "value":
-                                    if (element instanceof HTMLInputElement || element instanceof HTMLSelectElement || element instanceof HTMLTextAreaElement) {
-                                        if (!attributeCopy.ownerElement)
-                                            delete element.value;
-                                        else if (element.value !== attributeCopy.value)
+                                    if (element instanceof HTMLInputElement
+                                        || element instanceof HTMLSelectElement
+                                        || element instanceof HTMLTextAreaElement) {
+                                        if (!attributeCopy.ownerElement) {
+                                            // delete element.value;
+                                            if (element instanceof HTMLSelectElement)
+                                                element.selectedIndex = -1;
+                                            else
+                                                element.value = "";
+                                        } else if (element.value !== attributeCopy.value)
                                             element.value = attributeCopy.value;
                                     }
                                     break;

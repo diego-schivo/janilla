@@ -35,8 +35,7 @@ import com.janilla.web.Handle;
 import com.janilla.web.NotFoundException;
 import com.janilla.websitetemplate.frontend.WebsiteWeb;
 
-public class EcommerceWeb<D extends EcommerceDomain, C extends EcommerceApiClient>
-		extends WebsiteWeb<D, C> {
+public class EcommerceWeb<D extends EcommerceDomain, C extends EcommerceApiClient> extends WebsiteWeb<D, C> {
 
 	protected final EcommerceFrontendConfig config;
 
@@ -61,7 +60,7 @@ public class EcommerceWeb<D extends EcommerceDomain, C extends EcommerceApiClien
 	public Index checkout() {
 //		IO.println("WebHandling.checkout");
 		var i = indexFactory.newIndex();
-		i.scripts().add(new Script(config.stripe().url()));
+		i.scripts().add(new Script(config.stripe().url(), null, null));
 		return i;
 	}
 

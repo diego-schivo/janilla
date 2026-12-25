@@ -41,12 +41,14 @@ export default class AdminFields extends WebComponent {
     async updateDisplay() {
         const a = this.shadowClosest("admin-element");
         const p = this.dataset.path;
-        const f = this.closest("admin-edit").field(p);
+		const ae = this.closest("admin-edit");
+        const f = ae.field(p);
+		const d = ae.customState.document;
         this.appendChild(this.interpolateDom({
             $template: "",
             ...this.dataset,
             lists: (() => {
-                const pp0 = a.formProperties(f);
+                const pp0 = a.formProperties(f, d);
                 let snn = a.sidebar(f.type);
                 return (snn?.length ? [
                     pp0.filter(([k, _]) => !snn.includes(k)),

@@ -34,6 +34,10 @@ export default class RichText extends WebComponent {
         return ["rich-text"];
     }
 
+    static get observedAttributes() {
+        return [];
+    }
+
     async updateDisplay() {
         const d = this.closest(".page").findData(this.dataset.path);
         this.appendChild(this.interpolateDom({
