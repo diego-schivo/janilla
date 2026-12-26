@@ -30,10 +30,14 @@ export default class Footer extends WebsiteFooter {
     }
 
     static get templateNames() {
-        return ["footer"];
+        return ["website/footer", "footer"];
     }
 
     static get observedAttributes() {
         return [];
+    }
+
+    contentData() {
+        return super.contentData().navigation;
     }
 }

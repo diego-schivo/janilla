@@ -39,6 +39,7 @@ export default class Footer extends WebComponent {
     }
 
     async updateDisplay() {
+        const a = this.closest("app-element");
         this.appendChild(this.interpolateDom({
             $template: "",
             content: this.contentData()
@@ -48,17 +49,20 @@ export default class Footer extends WebComponent {
     contentData() {
         const a = this.closest("app-element");
         return {
-            $template: "logo",
-            navigation: a.customState.footer?.navItems?.length ? {
-                $template: "navigation",
-                items: a.customState.footer.navItems.map(x => ({
-                    $template: "link",
-                    ...x,
-                    document: x.type.name === "REFERENCE" ? `${x.document.$type}:${x.document.slug}` : null,
-                    href: x.type.name === "CUSTOM" ? x.uri : null,
-                    target: x.newTab ? "_blank" : null
-                }))
-            } : null
+            $template: "content",
+            logo: {
+                $template: "logo",
+                navigation: a.customState.footer?.navItems?.length ? {
+                    $template: "navigation",
+                    items: a.customState.footer.navItems.map(x => ({
+                        $template: "link",
+                        ...x,
+                        document: x.type.name === "REFERENCE" ? `${x.document.$type}:${x.document.slug}` : null,
+                        href: x.type.name === "CUSTOM" ? x.uri : null,
+                        target: x.newTab ? "_blank" : null
+                    }))
+                } : null
+            }
         };
     }
 }

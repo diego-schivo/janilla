@@ -64,44 +64,7 @@
 			"backend": "com.janilla.ecommercetemplate.backend.EcommerceBackend"
 		}
 	],
-	"categories": [
-		{
-			"$type": "Category",
-			"id": 1,
-			"title": "Technology",
-			"slug": "technology"
-		},
-		{
-			"$type": "Category",
-			"id": 2,
-			"title": "News",
-			"slug": "news"
-		},
-		{
-			"$type": "Category",
-			"id": 3,
-			"title": "Finance",
-			"slug": "finance"
-		},
-		{
-			"$type": "Category",
-			"id": 4,
-			"title": "Design",
-			"slug": "design"
-		},
-		{
-			"$type": "Category",
-			"id": 5,
-			"title": "Software",
-			"slug": "software"
-		},
-		{
-			"$type": "Category",
-			"id": 6,
-			"title": "Engineering",
-			"slug": "engineering"
-		}
-	],
+	"categories": [],
 	"footer": {
 		"$type": "Footer",
 		"id": 1,
@@ -112,8 +75,9 @@
 					"$type": "LinkType",
 					"name": "CUSTOM"
 				},
-				"uri": "/admin",
-				"text": "Admin"
+				"uri": "https://github.com/diego-schivo/janilla/blob/main/README.md",
+				"text": "Documentation",
+				"newTab": true
 			},
 			{
 				"$type": "Link",
@@ -121,8 +85,9 @@
 					"$type": "LinkType",
 					"name": "CUSTOM"
 				},
-				"uri": "https://github.com/diego-schivo/janilla/tree/main/templates/website",
-				"text": "Source Code"
+				"uri": "https://github.com/diego-schivo/janilla",
+				"text": "GitHub",
+				"newTab": true
 			},
 			{
 				"$type": "Link",
@@ -130,67 +95,14 @@
 					"$type": "LinkType",
 					"name": "CUSTOM"
 				},
-				"uri": "https://janilla.com/",
-				"text": "Janilla"
+				"uri": "https://github.com/diego-schivo/janilla/blob/main/LICENSE",
+				"text": "License",
+				"newTab": true
 			}
 		]
 	},
 	"formSubmissions": [],
-	"forms": [
-		{
-			"$type": "Form",
-			"id": 1,
-			"title": "Contact Form",
-			"fields": [
-				{
-					"$type": "TextField",
-					"name": "full-name",
-					"label": "Full Name",
-					"width": 100,
-					"required": true
-				},
-				{
-					"$type": "EmailField",
-					"name": "email",
-					"label": "Email",
-					"width": 100,
-					"required": true
-				},
-				{
-					"$type": "NumberField",
-					"name": "phone",
-					"label": "Phone",
-					"width": 100,
-					"required": false
-				},
-				{
-					"$type": "TextAreaField",
-					"name": "message",
-					"label": "Message",
-					"width": 100,
-					"required": true
-				}
-			],
-			"submitButtonLabel": "Submit",
-			"confirmationType": {
-				"$type": "FormConfirmationType",
-				"name": "MESSAGE"
-			},
-			"confirmationMessage": "<h2>The contact form has been submitted successfully.</h2>",
-			"emails": [
-				{
-					"$type": "Email",
-					"emailTo": "${email}",
-					"cc": "",
-					"bcc": "",
-					"replyTo": "",
-					"emailFrom": "\"Janilla\" <diego.schivo@janilla.com>",
-					"subject": "You've received a new message.",
-					"message": "Your contact form submission was successfully received."
-				}
-			]
-		}
-	],
+	"forms": [],
 	"header": {
 		"$type": "Header",
 		"id": 1,
@@ -235,48 +147,7 @@
 			}
 		]
 	},
-	"media": [
-		{
-			"$type": "Media",
-			"id": 1,
-			"file": {
-				"$type": "File",
-				"name": "image-post1.webp"
-			},
-			"alt": "Curving abstract shapes with an orange and blue gradient",
-			"caption": "<p>Photo by <a href=\"https://unsplash.com/@kirp\" rel=\"noopener noreferrer\" target=\"_blank\">Andrew Kliatskyi</a> on Unsplash.</p>"
-		},
-		{
-			"$type": "Media",
-			"id": 2,
-			"file": {
-				"$type": "File",
-				"name": "image-post2.webp"
-			},
-			"alt": "Curving abstract shapes with an orange and blue gradient",
-			"caption": "<p>Photo by <a href=\"https://unsplash.com/@kirp\" rel=\"noopener noreferrer\" target=\"_blank\">Andrew Kliatskyi</a> on Unsplash.</p>"
-		},
-		{
-			"$type": "Media",
-			"id": 3,
-			"file": {
-				"$type": "File",
-				"name": "image-post3.webp"
-			},
-			"alt": "Curving abstract shapes with an orange and blue gradient",
-			"caption": "<p>Photo by <a href=\"https://unsplash.com/@kirp\" rel=\"noopener noreferrer\" target=\"_blank\">Andrew Kliatskyi</a> on Unsplash.</p>"
-		},
-		{
-			"$type": "Media",
-			"id": 4,
-			"file": {
-				"$type": "File",
-				"name": "image-hero1.webp"
-			},
-			"alt": "Straight metallic shapes with a blue gradient",
-			"caption": ""
-		}
-	],
+	"media": [],
 	"pages": [
 		{
 			"$type": "Page",
@@ -365,36 +236,6 @@
 				}
 			},
 			"slug": "home",
-			"documentStatus": {
-				"$type": "Document.Status",
-				"name": "PUBLISHED"
-			}
-		},
-		{
-			"$type": "Page",
-			"id": 2,
-			"title": "Contact",
-			"hero": {
-				"$type": "Hero",
-				"type": {
-					"$type": "HeroType",
-					"name": "NONE"
-				},
-				"richText": "",
-				"links": []
-			},
-			"layout": [
-				{
-					"$type": "FormBlock",
-					"form": {
-						"$type": "Form",
-						"id": 1
-					},
-					"introContent": "<h3>Example contact form:</h3>",
-					"enableIntro": "true"
-				}
-			],
-			"slug": "contact",
 			"documentStatus": {
 				"$type": "Document.Status",
 				"name": "PUBLISHED"
