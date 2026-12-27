@@ -51,8 +51,8 @@ Follow these steps to run the project locally on your machine.
 
 4. **Run the app**
    ```bash
-   mvn install -pl examples/foo-bar/fullstack -am
-   mvn exec:exec -pl examples/foo-bar/fullstack
+   mvn install -pl apps/foo-bar/fullstack -am
+   mvn exec:exec -pl apps/foo-bar/fullstack
    ```
 
 Open <http://localhost:8080> in your browser to see the app.

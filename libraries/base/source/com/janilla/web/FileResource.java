@@ -35,7 +35,7 @@ public record FileResource(String path, long size) implements Resource {
 
 	@Override
 	public URI uri() {
-		return URI.create("file://" + path);
+		return Path.of(path).toUri();
 	}
 
 	@Override
@@ -46,4 +46,5 @@ public record FileResource(String path, long size) implements Resource {
 			throw new UncheckedIOException(e);
 		}
 	}
+
 }
