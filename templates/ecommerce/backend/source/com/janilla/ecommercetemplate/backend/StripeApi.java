@@ -97,8 +97,8 @@ public class StripeApi extends PaymentApi {
 			rq.setBasicAuthorization(config.stripe().secretKey() + ":");
 			var bb = new UriQueryBuilder().append("email", user != null ? user.email() : guestEmail).toString()
 					.getBytes();
-			rq.setHeaderValue("content-type", "application/x-www-form-urlencoded");
-			rq.setHeaderValue("content-length", String.valueOf(bb.length));
+			rq.setHeaderValue("Content-Type", "application/x-www-form-urlencoded");
+			rq.setHeaderValue("Content-Length", String.valueOf(bb.length));
 			rq.setBody(Channels.newChannel(new ByteArrayInputStream(bb)));
 			c = new DefaultHttpClient().send(rq,
 					HttpClient.JSON.andThen(x -> new DefaultConverter().convert(x, C.class)));
@@ -120,8 +120,8 @@ public class StripeApi extends PaymentApi {
 					.append("metadata[shippingAddress]", Json.format(shippingAddress, true)).toString();
 //			IO.println("q=" + q);
 			var bb = q.getBytes();
-			rq.setHeaderValue("content-type", "application/x-www-form-urlencoded");
-			rq.setHeaderValue("content-length", String.valueOf(bb.length));
+			rq.setHeaderValue("Content-Type", "application/x-www-form-urlencoded");
+			rq.setHeaderValue("Content-Length", String.valueOf(bb.length));
 			rq.setBody(Channels.newChannel(new ByteArrayInputStream(bb)));
 			pi = new DefaultHttpClient().send(rq,
 					HttpClient.JSON.andThen(x -> new DefaultConverter().convert(x, PI.class)));

@@ -55,7 +55,7 @@ public class DefaultExceptionHandlerFactory extends AbstractHttpHandlerFactory i
 		var c = error != null ? error.code() : 500;
 		LOGGER.log(Level.DEBUG, "c={0}", c);
 		rs.setHeaderValue(":status", String.valueOf(c));
-		rs.setHeaderValue("cache-control", "no-cache");
+		rs.setHeaderValue("Cache-Control", "no-cache");
 		return true;
 	}
 

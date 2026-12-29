@@ -63,12 +63,12 @@ public class JsonHandlerFactory extends AbstractHttpHandlerFactory {
 		LOGGER.log(Level.DEBUG, "object={0}", object);
 
 		var rs = exchange.response();
-		rs.setHeaderValue("content-type", "application/json");
+		rs.setHeaderValue("Content-Type", "application/json");
 
 		var s = Json.format(buildJsonIterator(object, exchange));
 //		IO.println("JsonHandlerFactory.render, s=" + s);
 		var bb = s.getBytes();
-		rs.setHeaderValue("content-length", String.valueOf(bb.length));
+		rs.setHeaderValue("Content-Length", String.valueOf(bb.length));
 		try {
 			var n = ((WritableByteChannel) rs.getBody()).write(ByteBuffer.wrap(bb));
 			if (n != bb.length)

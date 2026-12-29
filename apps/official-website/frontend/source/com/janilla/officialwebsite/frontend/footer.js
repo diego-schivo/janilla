@@ -38,6 +38,6 @@ export default class Footer extends WebsiteFooter {
     }
 
     contentData() {
-        return super.contentData().navigation;
+        return super.contentData().logo;
     }
 }

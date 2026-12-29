@@ -119,7 +119,7 @@ public abstract class AbstractWebApp<C extends WebAppConfig, D extends Domain> i
 			var s = Files.readString(file);
 			o = Json.parse(s);
 		} catch (IOException e) {
-			throw new UncheckedIOException(e);
+			throw new UncheckedIOException(file.toAbsolutePath().toString(), e);
 		}
 		return (Map<?, ?>) o;
 	}

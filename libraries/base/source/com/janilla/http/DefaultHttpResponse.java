@@ -34,4 +34,17 @@ public class DefaultHttpResponse extends AbstractHttpMessage implements HttpResp
 //	public void setStatus(int status) {
 //		setHeaderValue(":status", status != 0 ? String.valueOf(status) : null);
 //	}
+
+	@Override
+	public void addHeader(HeaderField header) {
+		super.addHeader(header);
+		if (header.name().equals(":status")) {
+			var hh = getHeaders();
+			var i = hh.indexOf(header);
+			if (i != 0) {
+				hh.remove(i);
+				hh.add(0, header);
+			}
+		}
+	}
 }

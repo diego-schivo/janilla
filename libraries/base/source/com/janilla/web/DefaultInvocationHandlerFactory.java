@@ -130,13 +130,13 @@ public class DefaultInvocationHandlerFactory extends AbstractHttpHandlerFactory 
 			;
 		else if (invocation.method().getReturnType() == Void.TYPE) {
 			rs.setHeaderValue(":status", "204");
-			rs.setHeaderValue("cache-control", "no-cache");
+			rs.setHeaderValue("Cache-Control", "no-cache");
 		} else if (o instanceof Path x && invocation.method().isAnnotationPresent(Attachment.class)) {
 			rs.setHeaderValue(":status", "200");
-			rs.setHeaderValue("cache-control", "max-age=3600");
+			rs.setHeaderValue("Cache-Control", "max-age=3600");
 			rs.setHeaderValue("Content-Disposition", "attachment; filename=\"" + x.getFileName() + "\"");
 			try {
-				rs.setHeaderValue("content-length", String.valueOf(Files.size(x)));
+				rs.setHeaderValue("Content-Length", String.valueOf(Files.size(x)));
 			} catch (IOException e) {
 				throw new UncheckedIOException(e);
 			}
@@ -149,12 +149,12 @@ public class DefaultInvocationHandlerFactory extends AbstractHttpHandlerFactory 
 		} else if (o instanceof URI x) {
 //			rs.setStatus(307);
 			rs.setHeaderValue(":status", "303");
-			rs.setHeaderValue("cache-control", "no-cache");
-			rs.setHeaderValue("location", x.toString());
+			rs.setHeaderValue("Cache-Control", "no-cache");
+			rs.setHeaderValue("Location", x.toString());
 		} else {
 			rs.setHeaderValue(":status", "200");
 			if (rs.getHeader("cache-control") == null)
-				rs.setHeaderValue("cache-control", "no-cache");
+				rs.setHeaderValue("Cache-Control", "no-cache");
 			var r = renderableFactory != null
 					? renderableFactory.createRenderable(invocation.method().getAnnotatedReturnType(), o)
 					: new Renderable<>(o, null);

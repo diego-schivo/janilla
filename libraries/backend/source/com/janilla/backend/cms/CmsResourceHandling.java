@@ -94,7 +94,7 @@ public class CmsResourceHandling {
 			throw new NotFoundException();
 
 		response.setHeaderValue(":status", "200");
-		response.setHeaderValue("cache-control", "max-age=3600");
+		response.setHeaderValue("Cache-Control", "max-age=3600");
 		{
 			var i = n.lastIndexOf('.');
 			var e = i != -1 ? n.substring(i + 1).toLowerCase() : null;
@@ -104,9 +104,9 @@ public class CmsResourceHandling {
 			default -> null;
 			} : null;
 			if (t != null)
-				response.setHeaderValue("content-type", t);
+				response.setHeaderValue("Content-Type", t);
 		}
-		response.setHeaderValue("content-length", String.valueOf(bb.length));
+		response.setHeaderValue("Content-Length", String.valueOf(bb.length));
 
 		try {
 			((WritableByteChannel) response.getBody()).write(ByteBuffer.wrap(bb));

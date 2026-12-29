@@ -43,7 +43,7 @@ class VisitApiClient {
 
 	public Visit create(Visit visit) {
 		var rq = new DefaultHttpRequest("POST", URI.create(config.api().url() + "/visits"));
-		rq.setHeaderValue("content-type", "application/json");
+		rq.setHeaderValue("Content-Type", "application/json");
 		rq.setBody(Channels.newChannel(new ByteArrayInputStream(Json.format(visit, true).getBytes())));
 		var o = httpClient.send(rq, HttpClient.JSON);
 		return new DefaultConverter().convert(o, Visit.class);

@@ -70,7 +70,7 @@ public class DefaultResourceHandlerFactory extends AbstractHttpHandlerFactory im
 
 		var rs = exchange.response();
 		rs.setHeaderValue(":status", "200");
-		rs.setHeaderValue("cache-control", "max-age=3600");
+		rs.setHeaderValue("Cache-Control", "max-age=3600");
 		{
 			var i = resource.path().lastIndexOf('.');
 			var e = i != -1 ? resource.path().substring(i + 1).toLowerCase() : null;
@@ -83,9 +83,9 @@ public class DefaultResourceHandlerFactory extends AbstractHttpHandlerFactory im
 			default -> null;
 			} : null;
 			if (t != null)
-				rs.setHeaderValue("content-type", t);
+				rs.setHeaderValue("Content-Type", t);
 		}
-		rs.setHeaderValue("content-length", String.valueOf(resource.size()));
+		rs.setHeaderValue("Content-Length", String.valueOf(resource.size()));
 
 		var bb = resource instanceof ZipEntryResource r && r.archive() instanceof FileResource
 				? bodies.computeIfAbsent(r, _ -> {

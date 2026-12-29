@@ -59,13 +59,13 @@ public class DefaultTemplateHandlerFactory extends AbstractHttpHandlerFactory im
 		if (rs.getHeaderValue(":status") == null)
 			rs.setHeaderValue(":status", "200");
 		if (rs.getHeader("cache-control") == null)
-			rs.setHeaderValue("cache-control", "no-cache");
+			rs.setHeaderValue("Cache-Control", "no-cache");
 		if (rs.getHeader("content-type") == null)
-			rs.setHeaderValue("content-type", "text/html");
+			rs.setHeaderValue("Content-Type", "text/html");
 		var s = renderable.get();
 		if (s != null) {
 			var bb = s.getBytes();
-			rs.setHeaderValue("content-length", String.valueOf(bb.length));
+			rs.setHeaderValue("Content-Length", String.valueOf(bb.length));
 			try {
 				var n = ((WritableByteChannel) rs.getBody()).write(ByteBuffer.wrap(bb));
 				if (n != bb.length)

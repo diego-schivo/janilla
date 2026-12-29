@@ -47,7 +47,7 @@ class OwnerApiClient {
 
 	public Owner create(Owner owner) {
 		var rq = new DefaultHttpRequest("POST", URI.create(config.api().url() + "/owners"));
-		rq.setHeaderValue("content-type", "application/json");
+		rq.setHeaderValue("Content-Type", "application/json");
 		rq.setBody(Channels.newChannel(new ByteArrayInputStream(Json.format(owner, true).getBytes())));
 		var o = httpClient.send(rq, HttpClient.JSON);
 		return new DefaultConverter().convert(o, Owner.class);
@@ -74,7 +74,7 @@ class OwnerApiClient {
 	public Owner update(Long id, Owner owner) {
 		IO.println("FrontendOwnerApi.update, id=" + id + ", owner=" + owner);
 		var rq = new DefaultHttpRequest("PUT", URI.create(config.api().url() + "/owners/" + id));
-		rq.setHeaderValue("content-type", "application/json");
+		rq.setHeaderValue("Content-Type", "application/json");
 		rq.setBody(Channels.newChannel(new ByteArrayInputStream(Json.format(owner, true).getBytes())));
 		var o = httpClient.send(rq, HttpClient.JSON);
 		return new DefaultConverter().convert(o, Owner.class);

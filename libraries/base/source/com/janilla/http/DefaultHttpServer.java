@@ -24,6 +24,7 @@
  */
 package com.janilla.http;
 
+import java.io.BufferedOutputStream;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -39,6 +40,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.zip.GZIPOutputStream;
 
 import javax.net.ssl.SSLContext;
 
@@ -177,10 +179,27 @@ public class DefaultHttpServer extends AbstractServer implements HttpServer {
 				}
 				try (var rs = new DefaultHttpResponse()) {
 //					rs.setStatus(0);
-					var baos = new ByteArrayOutputStream();
-					rs.setBody(Channels.newChannel(baos));
 
-					exchange(rq, rs);
+					byte[] bb;
+					{
+						var baos = new ByteArrayOutputStream();
+						rs.setBody(Channels.newChannel(baos));
+						exchange(rq, rs);
+						bb = baos.toByteArray();
+					}
+
+					var c = rq.getHeaderValues("Accept-Encoding")
+							.flatMap(x -> Arrays.stream(x.split(",")).map(y -> y.trim()))
+							.anyMatch(x -> x.equalsIgnoreCase("gzip"));
+					if (c) {
+						rs.setHeaderValue("Content-Encoding", "gzip");
+						var baos = new ByteArrayOutputStream();
+						try (var gzip = new GZIPOutputStream(baos)) {
+							gzip.write(bb);
+						}
+						bb = baos.toByteArray();
+						rs.setHeaderValue("Content-Length", String.valueOf(bb.length));
+					}
 
 					ll.clear();
 					ll.add("HTTP/1.1 " + rs.getHeaderValue(":status") + " OK");
@@ -197,7 +216,6 @@ public class DefaultHttpServer extends AbstractServer implements HttpServer {
 						while (transfer.out().hasRemaining());
 						transfer.out().clear();
 					}
-					var bb = baos.toByteArray();
 					for (var i = 0; i < bb.length;) {
 						var n = Math.min(transfer.out().remaining(), bb.length - i);
 						transfer.out().put(bb, i, n);
@@ -330,7 +348,11 @@ public class DefaultHttpServer extends AbstractServer implements HttpServer {
 			rq.setBody(Channels.newChannel(new ByteArrayInputStream(dbb.array())));
 			try (var rs = new DefaultHttpResponse()) {
 //				rs.setStatus(0);
-				rs.setBody(new WritableByteChannel() {
+
+				var c = rq.getHeaderValues("Accept-Encoding")
+						.flatMap(x -> Arrays.stream(x.split(",")).map(y -> y.trim()))
+						.anyMatch(x -> x.equalsIgnoreCase("gzip"));
+				var bos = new BufferedOutputStream(Channels.newOutputStream(new WritableByteChannel() {
 
 					private boolean closed;
 
@@ -343,41 +365,43 @@ public class DefaultHttpServer extends AbstractServer implements HttpServer {
 
 					@Override
 					public void close() throws IOException {
-//						IO.println("DefaultHttpServer.handleStream, close");
+//				IO.println("DefaultHttpServer.handleStream, close");
 						if (closed)
 							return;
-						transfer.writeFrame(
-								written == 0 ? new HeadersFrame(false, true, true, id, false, 0, 0, rs.getHeaders())
-										: new DataFrame(false, true, id, new byte[0]));
-//						var bb = encoder.encodeFrame(f);
-//						writeFrame(transfer, bb);
+						if (written == 0) {
+							if (c) {
+								rs.setHeaderValue("Content-Encoding", "gzip");
+								rs.setHeaderValue("Content-Length", null);
+							}
+							transfer.writeFrame(new HeadersFrame(false, true, true, id, false, 0, 0, rs.getHeaders()));
+						} else
+							transfer.writeFrame(new DataFrame(false, true, id, new byte[0]));
 						closed = true;
 					}
 
 					@Override
 					public int write(ByteBuffer src) throws IOException {
-//						IO.println("DefaultHttpServer.handleStream, WritableByteChannel.write");
+//				IO.println("DefaultHttpServer.handleStream, WritableByteChannel.write");
 						if (closed)
 							throw new IOException("closed");
-						var w = written;
-						while (src.hasRemaining()) {
-							var n = Math.min(src.remaining(), 16384);
-							if (written == 0) {
-								transfer.writeFrame(
-										new HeadersFrame(false, true, false, id, false, 0, 0, rs.getHeaders()));
-//								writeFrame(transfer, encoder.encodeFrame(f));
+						if (written == 0) {
+							if (c) {
+								rs.setHeaderValue("Content-Encoding", "gzip");
+								rs.setHeaderValue("Content-Length", null);
 							}
-							var bb = new byte[n];
-							src.get(bb);
-							transfer.writeFrame(new DataFrame(false, false, id, bb));
-//							writeFrame(transfer, encoder.encodeFrame(f));
-							written += n;
+							transfer.writeFrame(new HeadersFrame(false, true, false, id, false, 0, 0, rs.getHeaders()));
 						}
-						var n = (int) (written - w);
-//						IO.println("DefaultHttpServer.handleStream, WritableByteChannel.write, n=" + n);
-						return n;
+						var bb = new byte[src.remaining()];
+						src.get(bb);
+						transfer.writeFrame(new DataFrame(false, false, id, bb));
+						written += bb.length;
+//				IO.println("DefaultHttpServer.handleStream, WritableByteChannel.write, n=" + n);
+						return bb.length;
 					}
-				});
+				}), 16384);
+				var os = c ? new GZIPOutputStream(bos) : bos;
+				rs.setBody(Channels.newChannel(os));
+
 				exchange(rq, rs);
 //				IO.println("DefaultHttpServer.handleStream, " + rq.getMethod() + " " + rq.getScheme() + "://"
 //						+ rq.getAuthority() + rq.getTarget() + " " + rs.getStatus());

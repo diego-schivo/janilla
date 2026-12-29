@@ -110,7 +110,7 @@ public abstract class AbstractUserHttpExchange<U extends User<?>> extends Defaul
 		var c = HttpCookie.of(config.jwt().cookie(), value);
 		c = copier.copy(m, c);
 
-		response().setHeaderValue("set-cookie", c.format());
+		response().setHeaderValue("Set-Cookie", c.format());
 	}
 
 	@Override

@@ -1,6 +1,7 @@
 {
 	"com.janilla.fullstack.web.AbstractFullstack": "INFO",
 	"com.janilla.http.DirectHttpClient": "INFO",
+	"com.janilla.http.FrameTransfer": "DEBUG",
 	"com.janilla.officialwebsite.AppResolution": "INFO",
 	"com.janilla.officialwebsite.frontend.ExceptionHandlerFactoryImpl": "INFO",
 	"com.janilla.officialwebsite.fullstack.JanillaWebsiteFullstack": "INFO",

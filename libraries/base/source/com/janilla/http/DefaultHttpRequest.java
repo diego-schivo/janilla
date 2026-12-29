@@ -79,11 +79,11 @@ public class DefaultHttpRequest extends AbstractHttpMessage implements HttpReque
 
 	@Override
 	public void setBasicAuthorization(String credentials) {
-		setHeaderValue("authorization", "Basic " + Base64.getEncoder().encodeToString(credentials.getBytes()));
+		setHeaderValue("Authorization", "Basic " + Base64.getEncoder().encodeToString(credentials.getBytes()));
 	}
 
 	@Override
 	public void setCookie(String cookie) {
-		setHeaderValue("cookie", cookie);
+		setHeaderValue("Cookie", cookie);
 	}
 }

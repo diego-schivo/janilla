@@ -44,7 +44,7 @@ class PetApiClient {
 
 	public Pet create(Pet pet) {
 		var rq = new DefaultHttpRequest("POST", URI.create(config.api().url() + "/pets"));
-		rq.setHeaderValue("content-type", "application/json");
+		rq.setHeaderValue("Content-Type", "application/json");
 		rq.setBody(Channels.newChannel(new ByteArrayInputStream(Json.format(pet, true).getBytes())));
 		var o = httpClient.send(rq, HttpClient.JSON);
 		return new DefaultConverter().convert(o, Pet.class);
@@ -60,7 +60,7 @@ class PetApiClient {
 	public Pet update(Long id, Pet pet) {
 //		IO.println("PetApiImpl.update, id=" + id + ", pet=" + pet);
 		var rq = new DefaultHttpRequest("PUT", URI.create(config.api().url() + "/pets/" + id));
-		rq.setHeaderValue("content-type", "application/json");
+		rq.setHeaderValue("Content-Type", "application/json");
 		rq.setBody(Channels.newChannel(new ByteArrayInputStream(Json.format(pet, true).getBytes())));
 		var o = httpClient.send(rq, HttpClient.JSON);
 		return new DefaultConverter().convert(o, Pet.class);

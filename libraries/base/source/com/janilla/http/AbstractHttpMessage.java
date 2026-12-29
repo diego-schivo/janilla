@@ -78,19 +78,18 @@ public abstract class AbstractHttpMessage implements HttpMessage {
 	@Override
 	public void setHeader(HeaderField header) {
 		if (header.value() != null) {
-			if (headers == null)
-				headers = new ArrayList<>();
-			else {
-				var i = 0;
+			var i = 0;
+			if (headers != null)
 				for (var x : headers) {
-					if (x.name().equalsIgnoreCase(header.name())) {
-						headers.set(i, header);
-						return;
-					}
+					if (x.name().equalsIgnoreCase(header.name()))
+						break;
 					i++;
 				}
-			}
-			headers.add(header);
+			var s = headers != null ? headers.size() : 0;
+			if (i < s)
+				headers.set(i, header);
+			else
+				addHeader(header);
 		} else if (headers != null)
 			headers.removeIf(x -> x.name().equalsIgnoreCase(header.name()));
 	}
